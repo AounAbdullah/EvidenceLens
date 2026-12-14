@@ -72,3 +72,21 @@ Handbook; baseline_v4 original code (optional now); Phase 1 files; Colab runs; h
 1. (done) Demo committed; local venv pins huggingface-hub<1.0 (gradio had upgraded it and broken transformers 4.48.3).
 2. Write README (setup, structure, reproduction), report skeleton (IEEE), video scripts, viva notes, filling in only measured numbers.
 3. On GPU results: comparison, blind AI judging, error analysis, report numbers.
+
+## Handbook (DS-462_GenAI_Project_Handout.pdf, read 2026-12-14)
+- Printed deadline: Sun 13 Dec 2026, which is before today; the user is working to their own 44–48 h window.
+- Track 1 (Scientific Literature Q&A).
+- Marks:
+  - P1 Transformers 10; P2 RAG 10; P3 PEFT 10; Evaluation 10; IEEE report 5; videos 30 (demo/eval 10 + code 20); viva 25.
+  - Bonus +10: hybrid BM25+dense (+4), Gradio UI (+3) and claim-level citation verification (+3). All three are built.
+- REQUIRED and MISSING: Phase 1. Three from-scratch Transformers:
+  - Encoder classifies abstracts NLP/CV/ML; decoder is a next-token LM on abstracts; encoder–decoder writes 1-line TL;DRs.
+  - Own attention, masks, PE, FFN, LN; no nn.Transformer.
+  - d_model 128–256, 2–4 layers, 2–4 heads, seq 128–256.
+  - Loss curves plus 3 qualitative checks per variant. The groupmate has not done it.
+- P3 requires "manually verify a validation split": the HUMAN review of datasets/v2 validation is REQUIRED.
+- P3 ablation table must include format compliance, citation accuracy, and ROUGE/BERTScore/LLM-as-judge faithfulness. ROUGE-L still to add.
+- Track 1 evaluation: section-level Recall@k, [PaperID, Sec] citation precision and cross-paper conflation errors. Still to add: section-level recall and a conflation count.
+- WP3 asks for an ablation over chunking strategies and top-k. Hybrid/BM25/dense is done; a top-k sweep is cheap.
+- Videos: each 7–10 min (hard cap 12). Video 2: every member explains code THEY wrote, on camera. Rubric penalises reading AI comments off a script.
+- Folders phase1_transformers/, phase2_rag/, phase3_peft/; requirements.txt, README.md.
