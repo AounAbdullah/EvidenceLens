@@ -1,0 +1,122 @@
+{
+ "Q01": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q02": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q03": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q04": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q07": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q09": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q10": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q11": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q13": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q14": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q16": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q17": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q18": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q19": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q21": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q22": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q23": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q24": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q25": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q26": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q27": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q28": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q29": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q30": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q32": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q33": {
+  "X": "adapter",
+  "Y": "base"
+ },
+ "Q35": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q38": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q39": {
+  "X": "base",
+  "Y": "adapter"
+ },
+ "Q40": {
+  "X": "adapter",
+  "Y": "base"
+ }
+}

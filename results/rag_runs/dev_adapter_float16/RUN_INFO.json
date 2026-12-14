@@ -1,0 +1,30 @@
+{
+  "system": "adapter",
+  "precision": "float16",
+  "adapter": "/content/drive/MyDrive/EvidenceLens/runs/qlora_v2_r16/adapter_best",
+  "adapter_sha256": "e2c777698b4d02430719262748a5ef46afe541e1cbbfaec5422436564dab5d4c",
+  "split": "dev",
+  "pipeline": "baseline_v4 reconstruction (phase2_rag/rag_v4.py); retry prompt reconstructed, unverified",
+  "completed": true,
+  "questions": [
+    "Q05",
+    "Q06",
+    "Q08",
+    "Q12",
+    "Q15",
+    "Q20",
+    "Q31",
+    "Q34",
+    "Q36",
+    "Q37"
+  ],
+  "wall_seconds_this_session": 32.4,
+  "peak_gpu_mem_gb": 6.71,
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.6.0",
+    "peft": "0.22.0",
+    "sentence_transformers": "6.3.0"
+  }
+}

@@ -1,0 +1,2455 @@
+{
+ "question": "How were PubLayNet annotations generated?",
+ "paper_ids": null,
+ "config": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "min_cosine": 0.55,
+  "threshold_calibrated": false,
+  "max_input_tokens": 4096,
+  "max_new_tokens": 180,
+  "decoding": "greedy; do_sample=False",
+  "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+  "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+  "gpu": null,
+  "versions": {},
+  "index_build_versions": {
+   "numpy": "2.4.6",
+   "faiss-cpu": "1.10.0",
+   "sentence-transformers": "3.4.1",
+   "transformers": "4.48.3",
+   "torch": "2.14.1+cpu"
+  },
+  "pipeline": "baseline_v4 reconstruction (phase2_rag/rag_v4.py); retry prompt reconstructed, unverified",
+  "verifier_model": "cross-encoder/nli-deberta-v3-base",
+  "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "nli_threshold": 0.8,
+  "nli_threshold_calibrated": false,
+  "max_attempts": 2,
+  "retrieval_section_boost": 1.15,
+  "comparison_retrieval": "per-paper aspect query",
+  "max_claims": 3,
+  "max_words_per_claim": 60,
+  "max_candidate_units": 32,
+  "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+  "dependency_versions": {},
+  "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+  "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged",
+  "reconstruction": "phase2_rag/rag_v4.py (see docs/RAG_V4_RECONSTRUCTION.md)",
+  "system": "adapter",
+  "precision": "float16",
+  "adapter": "/content/drive/MyDrive/EvidenceLens/runs/qlora_v2_r16/adapter_best",
+  "adapter_sha256": "e2c777698b4d02430719262748a5ef46afe541e1cbbfaec5422436564dab5d4c",
+  "split": "test"
+ },
+ "retrieval": [
+  {
+   "paper_id": null,
+   "retrieval_query": "How were PubLayNet annotations generated?",
+   "candidates": [
+    {
+     "chunk_id": "P029_V2_C00027",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "INTRODUCTION",
+     "page": 2,
+     "text": "500K ground-truth pages. These sizes were achieved by leveraging an automation approach. The benefit of automated ground-truth generation is obvious: one can generate large ground-truth datasets at virtually no cost. However, the automation introduces a constraint on the variability in the dataset, because corresponding structured source data must be available. PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources. Those scientific documents present a limited variability in their layouts, because they are typeset in uniform templates provided by the publishers. Obviously, documents such as technical manuals, annual company reports, legal text, government tenders, etc. have very different and partially unique layouts. As a consequence, the layout predictions obtained from models trained on PubLayNet or DocBank is very reasonable when applied on scientific documents. However, for more artistic or free-style layouts, we see sub-par prediction quality from these models, which we demonstrate in Section 5. In this paper, we present the DocLayNet dataset. It provides pageby-page layout annotation ground-truth using bounding-boxes for 11 distinct class labels on 80863 unique document pages, of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community. It distinguishes itself in the following",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 1,
+     "mode": "hybrid",
+     "score": 0.03225806451612903,
+     "bm25_score": 10.386194194004112,
+     "cosine_similarity": 0.7896768450737,
+     "bm25_rank": 2,
+     "dense_rank": 2,
+     "adjusted_rank_score": 0.03225806451612903
+    },
+    {
+     "chunk_id": "P027_V2_C00049",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 7,
+     "text": "TABLE V: Comparison of the performance of ﬁne tuning different pre-trained F-RCNN and M-RCNN models on the SPD documents. The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis. Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals. For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles. Furthermore, this",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 2,
+     "mode": "hybrid",
+     "score": 0.031746031746031744,
+     "bm25_score": 9.06989148836269,
+     "cosine_similarity": 0.7737873792648315,
+     "bm25_rank": 3,
+     "dense_rank": 3,
+     "adjusted_rank_score": 0.031746031746031744
+    },
+    {
+     "chunk_id": "P029_V2_C00028",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "INTRODUCTION",
+     "page": 2,
+     "text": "of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community. It distinguishes itself in the following aspects: (1) Human Annotation: In contrast to PubLayNet and DocBank, we relied on human annotation instead of automation approaches to generate the data set. (2) Large Layout Variability: We include diverse and complex layouts from a large variety of public sources. (3) Detailed Label Set: We define 11 class labels to distinguish layout features in high detail. PubLayNet provides 5 labels; DocBank provides 13, although not a superset of ours. (4) Redundant Annotations: A fraction of the pages in the DocLayNet data set carry more than one human annotation. 1https://developer.ibm.com/exchanges/data/all/doclaynet This enables experimentation with annotation uncertainty and quality control analysis. (5) Pre-defined Train-, Test- & Validation-set: Like DocBank, we provide fixed train-, test- & validation-sets to ensure proportional representation of the class-labels. Further, we prevent leakage of unique layouts across sets, which has a large effect on model accuracy scores. All aspects outlined above are detailed in Section 3. In Section 4, we will elaborate on how we designed and executed this large-scale human annotation campaign. We will also share key insights and lessons learned that might prove helpful for",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 3,
+     "mode": "hybrid",
+     "score": 0.031544957774465976,
+     "bm25_score": 8.525041753899895,
+     "cosine_similarity": 0.7898249626159668,
+     "bm25_rank": 6,
+     "dense_rank": 1,
+     "adjusted_rank_score": 0.031544957774465976
+    },
+    {
+     "chunk_id": "P027_V2_C00050",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 7,
+     "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles. Furthermore, this dataset is shown to be helpful to pre-train object detection algorithms to identify tables and different document layout objects in health insurance documents. These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet. As future work, we plan to exploit PMCOA for the automatic generation of large datasets to solve other document analysis problems with deep learning models. For example, PubLayNet does not contain relationships between the layout elements, e.g., a paragraph and a section title. Such information is available in the XML representation and can be exploit to automatically create a dataset of the logical structure of documents. ACKNOWLEDGMENT We thank Manoj Gambhir for relevant feedback on this work and for his work in the development of the SPD data set and Shaila Pervin for her work in the development of the SPD data set.",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 4,
+     "mode": "hybrid",
+     "score": 0.03125,
+     "bm25_score": 8.994727460455726,
+     "cosine_similarity": 0.7630330324172974,
+     "bm25_rank": 4,
+     "dense_rank": 4,
+     "adjusted_rank_score": 0.03125
+    },
+    {
+     "chunk_id": "P027_V2_C00038",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 4,
+     "text": "which is an extremely high standard to control the noise in PubLayNet at a low level. The format of title pages of different journals varies substantially. Miscellaneous information, such as manuscript history (dates of submission, revision, acceptance), copyright statement, editorial details, etc, is often included in title pages, but formatted differently from the XML representation and therefore missed in the annotations. To include adequate title pages, we set the threshold of annotation quality to 90% for title pages. C. Data partition The annotated PDF pages are partitioned into training, development, and testing sets at journal level to maximize the differences between the sets. This allows better evaluation of how well a model generalizes to unseen paper templates. The journals that contain ≤2000 pages, ≥320 ﬁgures, ≥140 tables, and ≥20 lists are extracted to generate the development and testing sets. This avoids the development and testing sets from being dominated by a particular journal with a large number of pages, and ensures the development and testing sets have an adequate number instances of ﬁgures, tables, and lists. Half of these journals are randomly drawn to generate the development set. The development set consists of all pages with a list in these journals, as well as 2000 title pages, 3000 pages with a table, 3000 pages with a ﬁgure, and 2000 plain",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 5,
+     "mode": "hybrid",
+     "score": 0.029083245521601686,
+     "bm25_score": 5.7089672056561955,
+     "cosine_similarity": 0.7595605850219727,
+     "bm25_rank": 13,
+     "dense_rank": 5,
+     "adjusted_rank_score": 0.029083245521601686
+    },
+    {
+     "chunk_id": "P029_V2_C00054",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "EXPERIMENTS",
+     "page": 7,
+     "text": "Title 77 81 All 72 84 78 87 lists in PubLayNet (grouped list-items) versus DocLayNet (separate list-items), the label set of size 4 is the closest to PubLayNet, in the assumption that the List is down-mapped to Text in PubLayNet. The results in Table 3 show that the prediction accuracy on the remaining class labels does not change significantly when other classes are merged into them. The overall macro-average improves by around 5%, in particular when Page-footer and Page-header are excluded. Impact of Document Split in Train and Test Set Many documents in DocLayNet have a unique styling. In order to avoid overfitting on a particular style, we have split the train-, test- and validation-sets of DocLayNet on document boundaries, i.e. every document contributes pages to only one set. To the best of our knowledge, this was not considered in PubLayNet or DocBank. To quantify how this affects model performance, we trained and evaluated a Mask R-CNN R50 model on a modified dataset version. Here, the train-, test- and validation-sets were obtained by a randomised draw over the individual pages. As can be seen in Table 4, the difference in model performance is surprisingly large: pagewise splitting gains ˜10% in mAP over the document-wise splitting. Thus, random page-wise splitting of DocLayNet can easily lead to accidental overestimation of model performance",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 6,
+     "mode": "hybrid",
+     "score": 0.02782608695652174,
+     "bm25_score": 5.688809084404971,
+     "cosine_similarity": 0.7380939722061157,
+     "bm25_rank": 15,
+     "dense_rank": 9,
+     "adjusted_rank_score": 0.02782608695652174
+    },
+    {
+     "chunk_id": "P029_V2_C00053",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "EXPERIMENTS",
+     "page": 7,
+     "text": "the model performance. We investigate this by either down-mapping labels into more common ones (e.g. Caption→Text) or excluding them from the annotations entirely. Furthermore, it must be stressed that all mappings and exclusions were performed on the data before model training. In Table 3, we present the mAP scores for a Mask R-CNN R50 network on different label sets. Where a label is down-mapped, we show its corresponding label, otherwise it was excluded. We present three different label sets, with 6, 5 and 4 different labels respectively. The set of 5 labels contains the same labels as PubLayNet. However, due to the different definition of Table 4: Performance of a Mask R-CNN R50 network with document-wise and page-wise split for different label sets. Naive page-wise split will result in ~10% point improvement. Class-count 11 5 Split Doc Page Doc Page Caption 68 83 Footnote 71 84 Formula 60 66 List-item 81 88 82 88 Page-footer 62 89 Page-header 72 90 Picture 72 82 72 82 Section-header 68 83 69 83 Table 82 89 82 90 Text 85 91 84 90 Title 77 81 All 72 84 78 87 lists in PubLayNet (grouped list-items) versus DocLayNet (separate list-items), the label set of size 4 is the closest to PubLayNet, in the assumption that the List is down-mapped to Text in PubLayNet.",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 7,
+     "mode": "hybrid",
+     "score": 0.027583600982429624,
+     "bm25_score": 7.740330167027947,
+     "cosine_similarity": 0.7243149876594543,
+     "bm25_rank": 7,
+     "dense_rank": 19,
+     "adjusted_rank_score": 0.027583600982429624
+    },
+    {
+     "chunk_id": "P027_V2_C00043",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 5,
+     "text": "using the M-RCNN model. As implied by the high MAP, the model is able to generate accurate layout. Fig. 5 illustrates some of the rare errors made by the M-RCNN model. We think some of the errors are attributed to the noise in PubLayNet. We will continue improving the quality of PubLayNet. 6Other ICDAR competitions require annotations of document layout categories not available in PubLayNet and the size of the development sets is too small for effective training. 7https://github.com/Belval/pdf2image 8http://cocodataset.org/#detection-eval B. Table detection The ICDAR 2013 Table Competition [21] is one of the most prestigious competitions on table detection in PDF documents from European government sources. We created a table detection dataset by extracting from our training set the PDF pages that contain one or more tables, and remove non-table instances from the annotations. We trained a F-RCNN model and a M-RCNN model on this table detection dataset under the same conﬁguration described in Section IV-A. Then the models are ﬁne-tuned with the 170 example PDF pages provided by the competition. For ﬁne-tuning, we used a base learning rate 0.001, which was decreased by 10 at the 100th iteration out of 200 total iterations. The minimum conﬁdence score for a detection is decided by a 5-fold cross-validation on the 170 training pages. The ﬁne-tuned model was evaluated on the formal",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 8,
+     "mode": "hybrid",
+     "score": 0.02662057044079516,
+     "bm25_score": 8.680783462239996,
+     "cosine_similarity": 0.7129956483840942,
+     "bm25_rank": 5,
+     "dense_rank": 29,
+     "adjusted_rank_score": 0.02662057044079516
+    },
+    {
+     "chunk_id": "P027_V2_C00039",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 4,
+     "text": "are randomly drawn to generate the development set. The development set consists of all pages with a list in these journals, as well as 2000 title pages, 3000 pages with a table, 3000 pages with a ﬁgure, and 2000 plain pages, which are randomly drawn from these journals. The testing set is generated using the same procedure on the rest half of the journals. To further reduce the noise in the development and testing sets and make more valid evaluation of models, the development and testing sets are curated by human, where profound erroneous pages are removed and moderate erroneous pages are corrected. The journals that do not satisfy the criteria above are used to generate the training set. To ensure diversity of the training data, from each of the journals, we randomly drawn at most 200 pages with a list, 50 pages with a table, 50 pages with a ﬁgure, 50 title pages, and 25 plain pages. The statistics of the training, development, and testing sets are depicted in detail in Table II. TABLE II: Statistics of training, development, and testing sets in PubLayNet. PubLayNet is one to two orders of magnitude larger than any existing document layout dataset. Training Development Testing Pages Plain pages 87,608 1,138 1,121 Title pages 46,480 2,059+ 2,021+ Pages with lists 53,793 2,984 3,207",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 9,
+     "mode": "hybrid",
+     "score": 0.026470588235294117,
+     "bm25_score": 7.3131883696478965,
+     "cosine_similarity": 0.7177550792694092,
+     "bm25_rank": 8,
+     "dense_rank": 25,
+     "adjusted_rank_score": 0.026470588235294117
+    },
+    {
+     "chunk_id": "P027_V2_C00036",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 4,
+     "text": "5) Generation of instance segmentation: For text, title, and list instances, we automatically generate segmentations from the texelines of the PDF elements, which allows us to train the Mask-RCNN model [5]. As shown in Fig. 3, the top edge of the top textline and the bottom edge of the bottom textline in the PDF elements forms the top and bottom edge of the segmentation, respectively. The right edge of the textlines are scanned from top to bottom to form the right side of the segmentation. -shape edges are inserted if the right edge of a textline is on the left of the right edge of the textline above it. Otherwise, -shape edges are inserted. The left side of the segmentation is generated by scanning the left edge of the textlines from bottom to top using the same principle. For ﬁgure and table instances, the bounding box is reused as the segmentation, since almost all these instances are rectangular. Fig. 1d illustrates the annotations for the PDF page in Fig. 1a. Textline Textline Textline Segmentation Textline Fig. 3: Example of generating layout segmentation based on textlines. The segmentation is a regular polygon, consisting of only horizontal and vertical edges. The shape of the segmentation is decided by the position of adjacent textlines. 6) Quality control: There are several sources that can",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 10,
+     "mode": "hybrid",
+     "score": 0.026234567901234566,
+     "bm25_score": 5.748969079711559,
+     "cosine_similarity": 0.7227263450622559,
+     "bm25_rank": 12,
+     "dense_rank": 21,
+     "adjusted_rank_score": 0.026234567901234566
+    },
+    {
+     "chunk_id": "P027_V2_C00048",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 6,
+     "text": "hand, titles are identiﬁed as text in ICDAR competitions and titles could be merged with the text category in this set up. The documents in PubLayNet are all scientiﬁc literature, which is domain speciﬁc and limits the heterogeneity of layout. We took several methods in developing and partition PubLayNet to utilize as much variation in PMCOA as possible and prevent PubLayNet from being dominated by a certain journal. With over 6,500 journals included in PMCOA, our experiment shows that the training set is heterogeneous enough",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 11,
+     "mode": "hybrid",
+     "score": 0.025989268947015427,
+     "bm25_score": 6.380920859205875,
+     "cosine_similarity": 0.7180336713790894,
+     "bm25_rank": 11,
+     "dense_rank": 24,
+     "adjusted_rank_score": 0.025989268947015427
+    },
+    {
+     "chunk_id": "P029_V2_C00002",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "ABSTRACT",
+     "page": 1,
+     "text": "Accurate document layout analysis is a key requirement for highquality PDF document conversion. With the recent availability of public, large ground-truth datasets such as PubLayNet and DocBank, deep-learning models have proven to be very effective at layout detection and segmentation. While these datasets are of adequate size to train such models, they severely lack in layout variability since they are sourced from scientific article repositories such as PubMed and arXiv only. Consequently, the accuracy of the layout segmentation drops significantly when these models are applied on more challenging and diverse layouts. In this paper, we present DocLayNet, a new, publicly available, document-layout annotation dataset in COCO format. It contains 80863 manually annotated pages from diverse data sources to represent a wide variability in layouts. For each PDF page, the layout annotations provide labelled bounding-boxes with a choice of 11 distinct classes. DocLayNet also provides a subset of double- and triple-annotated pages to determine the inter-annotator agreement. In multiple experiments, we provide baseline accuracy scores (in mAP) for a set of popular object detection models. We also demonstrate that these models fall approximately 10% behind the inter-annotator agreement. Furthermore, we provide evidence that DocLayNet is of sufficient size. Lastly, we compare models trained on PubLayNet, DocBank and DocLayNet, showing that layout predictions of the DocLayNettrained models are more robust and thus",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 12,
+     "mode": "hybrid",
+     "score": 0.025987006496751626,
+     "bm25_score": 6.76196061591335,
+     "cosine_similarity": 0.7143498063087463,
+     "bm25_rank": 9,
+     "dense_rank": 27,
+     "adjusted_rank_score": 0.025987006496751626
+    },
+    {
+     "chunk_id": "P027_V2_C00037",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 4,
+     "text": "layout segmentation based on textlines. The segmentation is a regular polygon, consisting of only horizontal and vertical edges. The shape of the segmentation is decided by the position of adjacent textlines. 6) Quality control: There are several sources that can lead to discrepancies between the PDF parsing results and the corresponding XML. When discrepancies are over the threshold dmax, the annotation algorithm may not be able to identify all elements in a document page. For example, PDFminer parses some complex inline formulas completely differently from the XML, which leads to a large Levenshtein distance and failure to match PDF elements with XML nodes. Hence we need a way to evaluate how well a PDF page is annotated and eliminate poorly annotated pages from PubLayNet. The annotation quality of a PDF page is deﬁned as the ratio of the area of textboxes, images, and geometric shapes that are annotated to the area of textboxes, images, and geometric shapes within the main text box of the page. Non-title pages of which the annotation quality is less than 99% are excluded from PubLayNet, which is an extremely high standard to control the noise in PubLayNet at a low level. The format of title pages of different journals varies substantially. Miscellaneous information, such as manuscript history (dates of submission, revision, acceptance), copyright statement, editorial",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 13,
+     "mode": "hybrid",
+     "score": 0.025158227848101268,
+     "bm25_score": 5.342256961411291,
+     "cosine_similarity": 0.7233141660690308,
+     "bm25_rank": 19,
+     "dense_rank": 20,
+     "adjusted_rank_score": 0.025158227848101268
+    },
+    {
+     "chunk_id": "P027_V2_C00047",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 6,
+     "text": "detects tables more accurately than ﬁne tuning pre-trained PubLayNet F-RCNN model. In addition, the improvement on table detection by ﬁne tuning pre-trained PubLayNet MRCNN model is relatively low to that on text and list detection. We think this is because the difference of table styles between SPD and the PubMed Central™articles and more substantial than that of text and list styles, and therefore less knowledge can be transferred to the ﬁne tuned model. V. DISCUSSION PMCOA provides a large set of documents available at the same time in PDF and XML format. The methodology proposed in this work to generate a large dataset of article pages automatically annotated with the location of document layout components using the PMCOA documents. The quality assurance has shown that the automatically generated annotations are of high quality. In addition, existing state-of-the-art object detection algorithms reproduce successfully the annotations from the automatically annotated set. The title category seems to be the weakest one. The identiﬁcation of titles is challenging due to the different ways in which titles are present in the documents. On the other hand, titles are identiﬁed as text in ICDAR competitions and titles could be merged with the text category in this set up. The documents in PubLayNet are all scientiﬁc literature, which is domain speciﬁc and limits the heterogeneity of layout.",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 14,
+     "mode": "hybrid",
+     "score": 0.01639344262295082,
+     "bm25_score": 11.92982982024116,
+     "cosine_similarity": 0.7057122588157654,
+     "bm25_rank": 1,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.01639344262295082
+    },
+    {
+     "chunk_id": "P029_V2_C00044",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 5,
+     "text": "scope for this paper. Nevertheless, it will be made publicly available alongside with DocLayNet for future reference. Phase 3: Training. After a first trial with a small group of people, we realised that providing the annotation guideline and a set of random practice pages did not yield the desired quality level for layout annotation. Therefore we prepared a subset of pages with two different complexity levels, each with a practice and an exam part. 974 pages were reference-annotated by one proficient core team member. Annotation staff were then given the task to annotate the same subsets (blinded from the reference). By comparing the annotations of each staff member with the reference annotations, we could quantify how closely their annotations matched the reference. Only after passing two exam levels with high annotation quality, staff were admitted into the production phase. Practice iterations Compliant with guidelines Plausible but invalid alternative A 1ef23f5e6d7f10d393f9947e8208285dce9ae87250ac483ac4b4a59d51b4e037 B 03c31a2ee1ed1b583c28957f475ee545d144e1b5a264dc4dd068c8d2f6a64860 C 1a5cd524f1844c1260c8e8c073e1f442423c264583212b0d0b6626fc780e6ed4 Borderline case: Two guideline-compliant alternatives D 05237a14f2524e3f53c8454b074409d05078038a6a36b770fcc8ec7e540deae0 Figure 4: Examples of plausible annotation alternatives for the same page. Criteria in our annotation guideline can resolve cases A to C, while the case D remains ambiguous. were carried out over a timeframe of 12 weeks, after which 8 of the 40 initially allocated annotators did not pass the bar. Phase 4: Production annotation. The previously selected 80K",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 15,
+     "mode": "hybrid",
+     "score": 0.015151515151515152,
+     "bm25_score": 4.272624684108067,
+     "cosine_similarity": 0.7580466270446777,
+     "bm25_rank": null,
+     "dense_rank": 6,
+     "adjusted_rank_score": 0.015151515151515152
+    },
+    {
+     "chunk_id": "P029_V2_C00045",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 5,
+     "text": "A to C, while the case D remains ambiguous. were carried out over a timeframe of 12 weeks, after which 8 of the 40 initially allocated annotators did not pass the bar. Phase 4: Production annotation. The previously selected 80K pages were annotated with the defined 11 class labels by 32 annotators. This production phase took around three months to complete. All annotations were created online through CCS, which visualises the programmatic PDF text-cells as an overlay on the page. The page annotation are obtained by drawing rectangular bounding-boxes, as shown in Figure 3. With regard to the annotation practices, we implemented a few constraints and capabilities on the tooling level. First, we only allow non-overlapping, vertically oriented, rectangular boxes. For the large majority of documents, this constraint was sufficient and it speeds up the annotation considerably in comparison with arbitrary segmentation shapes. Second, annotator staff were not able to see each other’s annotations. This was enforced by design to avoid any bias in the annotation, which could skew the numbers of the inter-annotator agreement (see Table 1). We wanted",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 16,
+     "mode": "hybrid",
+     "score": 0.014925373134328358,
+     "bm25_score": 3.9170859517340286,
+     "cosine_similarity": 0.7537212371826172,
+     "bm25_rank": null,
+     "dense_rank": 7,
+     "adjusted_rank_score": 0.014925373134328358
+    },
+    {
+     "chunk_id": "P029_V2_C00042",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 5,
+     "text": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis KDD ’22, August 14–18, 2022, Washington, DC, USA the textual content of an element, which goes beyond visual layout recognition, in particular outside the Scientific Articles category. At first sight, the task of visual document-layout interpretation appears intuitive enough to obtain plausible annotations in most cases. However, during early trial-runs in the core team, we observed many cases in which annotators use different annotation styles, especially for documents with challenging layouts. For example, if a figure is presented with subfigures, one annotator might draw a single figure bounding-box, while another might annotate each subfigure separately. The same applies for lists, where one might annotate all list items in one block or each list item separately. In essence, we observed that challenging layouts would be annotated in different but plausible ways. To illustrate this, we show in Figure 4 multiple examples of plausible but inconsistent annotations on the same pages. Obviously, this inconsistency in annotations is not desirable for datasets which are intended to be used for model training. To minimise these inconsistencies, we created a detailed annotation guideline. While perfect consistency across 40 annotation staff members is clearly not possible to achieve, we saw a huge improvement in annotation consistency after the introduction of our annotation guideline. A few selected, non-trivial highlights",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 17,
+     "mode": "hybrid",
+     "score": 0.014705882352941176,
+     "bm25_score": 4.202732952726562,
+     "cosine_similarity": 0.7485193014144897,
+     "bm25_rank": null,
+     "dense_rank": 8,
+     "adjusted_rank_score": 0.014705882352941176
+    },
+    {
+     "chunk_id": "P008_V2_C00020",
+     "paper_id": "P008",
+     "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+     "section": "3.2 Data Collection and Labeling",
+     "page": 5,
+     "text": "Form Templates Forms are usually used to collect information in different business scenarios. In order to avoid the sensitive information leak with the real-world documents, we collect the documents publicly available on the internet and remove the content within the documents while only keeping the templates to manually ﬁll in synthetic information. We collect form templates in 7 languages from the internet. After that, the human annotators manually ﬁll synthetic information into these form templates following corresponding requirements. Each template is allowed to be used only once, which means each form is different from the others. Besides, since the original FUNSD documents contain both digitally ﬁlled-out forms and handwritten forms, we also ask annotators to ﬁll in the forms by typing or handwriting. The completed forms are ﬁnally scanned into document images for further OCR processing and key-value labeling. Key-value Pairs Key-value pairs are also annotated by human annotators. Equipped with the synthetic forms, we use Microsoft Read API5 to generate OCR tokens with bounding boxes. With a GUI annotation tool, annotators are shown the original document images and the bounding boxes visualization of all OCR tokens. The annotators are asked to group the discrete tokens into entities and assign pre-deﬁned labels to the entities. Also, if two entities are related, they should be linked together as a key-value pair.",
+     "source_url": "https://arxiv.org/abs/2104.08836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "196bfd15c845c64d1a2fb821858c05a82c561b46a1b1d6e8373cbd30a9ca9f00",
+     "rank": 18,
+     "mode": "hybrid",
+     "score": 0.014285714285714285,
+     "bm25_score": 0.0,
+     "cosine_similarity": 0.7346788644790649,
+     "bm25_rank": null,
+     "dense_rank": 10,
+     "adjusted_rank_score": 0.014285714285714285
+    },
+    {
+     "chunk_id": "P027_V2_C00046",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 6,
+     "text": "Text Title Table Figure List Fig. 4: Representative examples of the document layout analysis results using the M-RCNN model. As implied by the high MAP, the model is able to generate accurate layout. Text Title Table Figure List Fig. 5: Erroneous document layout predictions made by the M-RCNN model. taken to compare different pre-trained F-RCNN and M-RCNN models for ﬁne tuning. We evaluated three ﬁne tuning approaches: 1) initializing the backbone with pre-trained ImageNet model, 2) initializing the whole model with pre-trained COCO model, and 3) initializing the whole model with pre-trained PubLayNet model. We also tested the zero-shot performance of the pre-trained PubLayNet model. The comparison of the performance of the approaches is illustrated in Table V. The performance of the zero-shot PubLayNet model is considerably worse than the ﬁne-tuned models, which demonstrates the distinct difference between the layout of SPD documents and PubMed Central™articles. Fine tuning the pre-trained PubLayNet model can substantially outperform other ﬁne-tuned models. This demonstrates the advantage of using PubLayNet for document layout analysis. The only exception is that ﬁne tuning pre-trained COCO F-RCNN model detects tables more accurately than ﬁne tuning pre-trained PubLayNet F-RCNN model. In addition, the improvement on table detection by ﬁne tuning pre-trained PubLayNet MRCNN model is relatively low to that on text and list detection. We think this is because",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 19,
+     "mode": "hybrid",
+     "score": 0.014285714285714285,
+     "bm25_score": 6.439783257695599,
+     "cosine_similarity": 0.6823456883430481,
+     "bm25_rank": 10,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.014285714285714285
+    },
+    {
+     "chunk_id": "P029_V2_C00029",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "INTRODUCTION",
+     "page": 2,
+     "text": "All aspects outlined above are detailed in Section 3. In Section 4, we will elaborate on how we designed and executed this large-scale human annotation campaign. We will also share key insights and lessons learned that might prove helpful for other parties planning to set up annotation campaigns. In Section 5, we will present baseline accuracy numbers for a variety of object detection methods (Faster R-CNN, Mask R-CNN and YOLOv5) trained on DocLayNet. We further show how the model performance is impacted by varying the DocLayNet dataset size, reducing the label set and modifying the train/test-split. Last but not least, we compare the performance of models trained on PubLayNet, DocBank and DocLayNet and demonstrate that a model trained on DocLayNet provides overall more robust layout recovery. 2",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 20,
+     "mode": "hybrid",
+     "score": 0.014084507042253521,
+     "bm25_score": 3.6625407182399266,
+     "cosine_similarity": 0.7341876029968262,
+     "bm25_rank": null,
+     "dense_rank": 11,
+     "adjusted_rank_score": 0.014084507042253521
+    },
+    {
+     "chunk_id": "P026_V2_C00004",
+     "paper_id": "P026",
+     "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+     "section": "1. Introduction",
+     "page": 1,
+     "text": "structures found in presented tables. Recently, there has been a shift in the research literature from traditional rule-based methods [4,11,18] for TE to data-driven methods based on deep learning (DL) [14,17,22]. The primary advantage of DL methods is that they can learn to be more robust to the wide variety of table presentation formats. However, manually annotating tables for TSR is a difﬁcult and time-consuming process [7]. To overcome this, researchers have turned recently to crowd-sourcing to construct larger datasets [9,22,23]. These datasets are assembled from tables appearing in documents created by thousands of authors, where an annotation for each table’s structure and content is available in a markup format such as HTML, XML, or LaTeX. While crowd-sourcing solves the problem of dataset size, repurposing annotations originally unintended for TE and automatically converting these to ground truth presents its own set of challenges with respect to completeness, consistency, and quality. This includes not only what information is present but how explicitly this information is represented. 1",
+     "source_url": "https://arxiv.org/abs/2110.00061",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+     "rank": 21,
+     "mode": "hybrid",
+     "score": 0.013888888888888888,
+     "bm25_score": 2.7836346938748973,
+     "cosine_similarity": 0.7316989898681641,
+     "bm25_rank": null,
+     "dense_rank": 12,
+     "adjusted_rank_score": 0.013888888888888888
+    },
+    {
+     "chunk_id": "P029_V2_C00032",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "3 THE DOCLAYNET DATASET",
+     "page": 3,
+     "text": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis KDD ’22, August 14–18, 2022, Washington, DC, USA Scientific 17% Financial 32% Patents 8% 6% 21% 16% Manuals Tenders Laws Figure 2: Distribution of DocLayNet pages across document categories. to a minimum, since they introduce difficulties in annotation (see Section 4). As a second condition, we focussed on medium to large documents (> 10 pages) with technical content, dense in complex tables, figures, plots and captions. Such documents carry a lot of information value, but are often hard to analyse with high accuracy due to their challenging layouts. Counterexamples of documents not included in the dataset are receipts, invoices, hand-written documents or photographs showing “text in the wild\". The pages in DocLayNet can be grouped into six distinct categories, namely Financial Reports, Manuals, Scientific Articles, Laws & Regulations, Patents and Government Tenders. Each document category was sourced from various repositories. For example, Financial Reports contain both free-style format annual reports2 which expose company-specific, artistic layouts as well as the more formal SEC filings. The two largest categories (Financial Reports and Manuals) contain a large amount of free-style layouts in order to obtain maximum variability. In the other four categories, we boosted the variability by mixing documents from independent providers, such as different government websites or publishers. In Figure 2, we show the",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 22,
+     "mode": "hybrid",
+     "score": 0.0136986301369863,
+     "bm25_score": 0.0,
+     "cosine_similarity": 0.7299538254737854,
+     "bm25_rank": null,
+     "dense_rank": 13,
+     "adjusted_rank_score": 0.0136986301369863
+    },
+    {
+     "chunk_id": "P003_V2_C00035",
+     "paper_id": "P003",
+     "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+     "section": "3.4 Fine-tuning on a Vision Task",
+     "page": 7,
+     "text": "until the last layer of the model by randomly masking out a portion of input image patches and reconstructing them in the output [22]. Comparing the results of model #3 and model #2, the MIM objective benefits CORD and RVL-CDIP. As simply using linear image embedding has improved FUNSD, MIM does not further contribute to FUNSD. By incorporating the MIM objective in training, the loss converges when fine-tuning PubLayNet as shown in Figure 4, and we obtain a desirable mAP score. The results indicate that MIM can help regularize the training. Thus MIM is critical for vision tasks like document layout analysis on PubLayNet. Effect of WPA pre-training objective. By comparing models #3 and #4 in Table 3, we observe that the WPA objective consistently improves all tasks. Moreover, the WPA objective decreases the loss of the vision task on PubLayNet in Figure 4. These results confirm the effectiveness of WPA not only in cross-modal representation learning, but also in image representation learning. Figure 4: Loss convergence curves of fine-tuning the ablated models of LayoutLMv3 on PubLayNet dataset. The loss of model #2 did not converge. By incorporating the MIM objective, the loss converges normally. The WPA objective further decreases the loss. Best viewed in color. with our pre-training stage. We do not use relative positions in selfattention networks as",
+     "source_url": "https://arxiv.org/abs/2204.08387",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "107b2d233c3fb40ed893654bb0796dc6c240492370e35c007d104581f4d6def6",
+     "rank": 23,
+     "mode": "hybrid",
+     "score": 0.013513513513513514,
+     "bm25_score": 5.688809084404971,
+     "cosine_similarity": 0.6169778108596802,
+     "bm25_rank": 14,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013513513513513514
+    },
+    {
+     "chunk_id": "P029_V2_C00057",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "EXPERIMENTS",
+     "page": 8,
+     "text": "we trained only on Picture and Table clusters of each dataset. We had to exclude Text because successive paragraphs are often grouped together into a single object in DocBank. This paragraph grouping is incompatible with the individual paragraphs of DocLayNet. As can be seen in Table 5, DocLayNet trained models yield better performance compared to the previous datasets. It is noteworthy that the models trained on PubLayNet and DocBank perform very well on their own test set, but have a much lower performance on the foreign datasets. While this also applies to DocLayNet, the difference is far less pronounced. Thus we conclude that DocLayNet trained models are overall more robust and will produce better results for challenging, unseen layouts. Example Predictions To conclude this section, we illustrate the quality of layout predictions one can expect from DocLayNet-trained models by providing a selection of examples without any further post-processing applied. Figure 6 shows selected layout predictions on pages from the test-set of DocLayNet. Results look decent in general across document categories, however one can also observe mistakes such as overlapping clusters of different classes, or entirely missing boxes due to low confidence. 6",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 24,
+     "mode": "hybrid",
+     "score": 0.013513513513513514,
+     "bm25_score": 3.1215660805042003,
+     "cosine_similarity": 0.7296126484870911,
+     "bm25_rank": null,
+     "dense_rank": 14,
+     "adjusted_rank_score": 0.013513513513513514
+    },
+    {
+     "chunk_id": "P026_V2_C00015",
+     "paper_id": "P026",
+     "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+     "section": "3. PubTables-1M",
+     "page": 4,
+     "text": "labels, such as the row header for each table, are not annotated at all. The basic approach we take to overcome these issues is ﬁrst we attempt to reliably infer as much missing annotation information as possible (for instance, the spatial location of each table) from the information that is present, then we verify that each annotation meets certain requirements for consistency. In some cases, we correct an annotation to attempt to make it more consistent, such as merging cells that are oversegmented. We consider certain requirements for tables to be strict and samples whose annotations violate these are removed. This provides a set of conditions for quality and consistency that the annotations are guaranteed to meet. In the rest of this section, we describe these conditions and the steps we take to derive ground truth that meets them. Alignment Text in a PDF document has spatial location [xmin, ymin, xmax, ymax], while text in an XML document appears inside semantically labeled tags. Because the correspondence between these is not given, the ﬁrst step in creating PubTables-1M is to match the text content from both. We process the PDF document into a sequence of characters each with their associated bounding box and use the Needleman-Wunsch algorithm [10] to align this with the character sequence for the text extracted from each",
+     "source_url": "https://arxiv.org/abs/2110.00061",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+     "rank": 25,
+     "mode": "hybrid",
+     "score": 0.013333333333333334,
+     "bm25_score": 3.7548838281053474,
+     "cosine_similarity": 0.725673496723175,
+     "bm25_rank": null,
+     "dense_rank": 15,
+     "adjusted_rank_score": 0.013333333333333334
+    },
+    {
+     "chunk_id": "P027_V2_C00041",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 5,
+     "text": "recognize document layout of PubLayNet; 2) if the F-RCNN and M-RCNN models pre-trained on PubLayNet can be ﬁne-tuned to tackle the ICDAR 2013 Table Recognition Competition6; 3) if the F-RCNN and M-RCNN models pre-trained on PubLayNet are better initializations than those pre-trained on the ImageNet and COCO datasets for analyzing documents in a different domain. A. Document layout recognition using deep learning We trained a F-RCNN model and a M-RCNN model on PubLayNet using the Detectron implementation [20]. PDF pages are converted to images using the pdf2image package7. Each model was trained for 180k iterations with a base learning rate of 0.01. The learning rate was reduced by a factor of 10 at the 120k iteration and the 160k iteration. The models were trained on 8 GPUs with one image per GPU, which yields an effective mini-batch size of 8. Both models use the ResNeXt-101-64x4d model as the backbone, which was initialized with the model pre-trained on ImageNet. The performance of the F-RCNN and the M-RCNN models on our development and testing sets are depicted in Table III. The evaluation metric is the mean average precision (MAP) @ intersection over union (IOU) [0.50:0.95] of bounding boxes, which is used in the COCO competition8. Both models can generate accurate (MAP > 0.9) document layout, where M-RCNN shows a small advantage over",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 26,
+     "mode": "hybrid",
+     "score": 0.013157894736842105,
+     "bm25_score": 5.645635960279602,
+     "cosine_similarity": 0.6900907754898071,
+     "bm25_rank": 16,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013157894736842105
+    },
+    {
+     "chunk_id": "P029_V2_C00024",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "1 Indicative dates only, subject to change/Board conﬁrmation",
+     "page": 1,
+     "text": "2022. DocLayNet: A Large Human-Annotated Dataset for Document- Layout Analysis. In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD ’22), August 14–18, 2022, Washington, DC, USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/ 3534678.3539043",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 27,
+     "mode": "hybrid",
+     "score": 0.013157894736842105,
+     "bm25_score": 0.0,
+     "cosine_similarity": 0.7252620458602905,
+     "bm25_rank": null,
+     "dense_rank": 16,
+     "adjusted_rank_score": 0.013157894736842105
+    },
+    {
+     "chunk_id": "P029_V2_C00043",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 5,
+     "text": "we created a detailed annotation guideline. While perfect consistency across 40 annotation staff members is clearly not possible to achieve, we saw a huge improvement in annotation consistency after the introduction of our annotation guideline. A few selected, non-trivial highlights of the guideline are: (1) Every list-item is an individual object instance with class label List-item. This definition is different from PubLayNet and DocBank, where all list-items are grouped together into one List object. (2) A List-item is a paragraph with hanging indentation. Singleline elements can qualify as List-item if the neighbour elements expose hanging indentation. Bullet or enumeration symbols are not a requirement. (3) For every Caption, there must be exactly one corresponding Picture or Table. (4) Connected sub-pictures are grouped together in one Picture object. (5) Formula numbers are included in a Formula object. (6) Emphasised text (e.g. in italic or bold) at the beginning of a paragraph is not considered a Section-header, unless it appears exclusively on its own line. The complete annotation guideline is over 100 pages long and a detailed description is obviously out of scope for this paper. Nevertheless, it will be made publicly available alongside with DocLayNet for future reference. Phase 3: Training. After a first trial with a small group of people, we realised that providing the annotation guideline and a set",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 28,
+     "mode": "hybrid",
+     "score": 0.012987012987012988,
+     "bm25_score": 2.9344050495039005,
+     "cosine_similarity": 0.724456250667572,
+     "bm25_rank": null,
+     "dense_rank": 17,
+     "adjusted_rank_score": 0.012987012987012988
+    },
+    {
+     "chunk_id": "P029_V2_C00052",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "EXPERIMENTS",
+     "page": 7,
+     "text": "error-bar on the metrics, we ran the training five times on the entire data-set. This resulted in a 1% error-bar, depicted by the shaded area in Figure 5. In the inset of Figure 5, we show the exact same data-points, but with a logarithmic scale on the x-axis. As is expected, the mAP score increases linearly as a function of the data-size in the inset. The curve ultimately flattens out between the 80% and 100% mark, with the 80% mark falling within the error-bars of the 100% mark. This provides a good indication that the model would not improve significantly by yet increasing the data size. Rather, it would probably benefit more from improved data consistency (as discussed in Section 3), data augmentation methods [23], or the addition of more document categories and styles. Impact of Class Labels The choice and number of labels can have a significant effect on the overall model performance. Since PubLayNet, DocBank and DocLayNet all have different label sets, it is of particular interest to understand and quantify this influence of the label set on the model performance. We investigate this by either down-mapping labels into more common ones (e.g. Caption→Text) or excluding them from the annotations entirely. Furthermore, it must be stressed that all mappings and exclusions were performed on the data before model",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 29,
+     "mode": "hybrid",
+     "score": 0.012987012987012988,
+     "bm25_score": 5.577895137518581,
+     "cosine_similarity": 0.6717947721481323,
+     "bm25_rank": 17,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.012987012987012988
+    },
+    {
+     "chunk_id": "P003_V2_C00033",
+     "paper_id": "P003",
+     "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+     "section": "3.4 Fine-tuning on a Vision Task",
+     "page": 7,
+     "text": "Table 3: Ablation study on image embeddings and pre-training objectives on typical text-centric tasks (form and receipt understanding on FUNSD and CORD) and image-centric tasks (document image classification on RVL-CDIP and document layout analysis on PubLayNet). All models were trained at BASE size on 1 million data for 150,000 steps with learning rate 3𝑒−4. # Image Parameters Pre-training FUNSD CORD RVL-CDIP PubLayNet Embed Objective(s) F1↑ F1↑ Accuracy↑ MAP↑ 1 None 125M MLM 88.64 96.27 95.33 Not Applicable 2 Linear 126M MLM 89.39 96.11 95.00 Loss Divergence 3 Linear 132M MLM+MIM 89.19 96.30 95.42 94.38 4 Linear 133M MLM+MIM+WPA 89.78 96.49 95.53 94.43 #2 with MIM and WPA objectives step by step and denote the new models as #3 and #4, respectively. In Figure 4, we visualize losses of models #2, #3, and #4 when fine-tuned on the PubLayNet dataset with a batch size of 16 and a learning rate of 2𝑒−4. We have tried to train the model #2 with learning rates of {1𝑒−4, 2𝑒−4, 4𝑒−4} combined with batch sizes of {16, 32}, but the loss of model #2 did not converge and the mAP score on PubLayNet is near zero. Effect of Linear Image Embedding. We observe that model #1 without image embedding has achieved good results on some tasks. This suggests that language modality, including text and layout",
+     "source_url": "https://arxiv.org/abs/2204.08387",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "107b2d233c3fb40ed893654bb0796dc6c240492370e35c007d104581f4d6def6",
+     "rank": 30,
+     "mode": "hybrid",
+     "score": 0.01282051282051282,
+     "bm25_score": 5.384126533272243,
+     "cosine_similarity": 0.6923446655273438,
+     "bm25_rank": 18,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.01282051282051282
+    }
+   ]
+  }
+ ],
+ "candidate_units": [
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "However, the automation introduces a constraint on the variability in the dataset, because corresponding structured source data must be available. PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources.",
+   "start_char": 217,
+   "end_char": 499,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E01"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources. Those scientific documents present a limited variability in their layouts, because they are typeset in uniform templates provided by the publishers.",
+   "start_char": 364,
+   "end_char": 648,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E02"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "It provides pageby-page layout annotation ground-truth using bounding-boxes for 11 distinct class labels on 80863 unique document pages, of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community.",
+   "start_char": 1146,
+   "end_char": 1508,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E03"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00028",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community.",
+   "start_char": 0,
+   "end_char": 225,
+   "source_chunk_sha256": "379a7afb8370acb12593a074be0b5284d3ec21426f21227eafd9e966cb4f04d2",
+   "evidence_id": "P029_E04"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00028",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "PubLayNet provides 5 labels; DocBank provides 13, although not a superset of ours. (4) Redundant Annotations: A fraction of the pages in the DocLayNet data set carry more than one human annotation.",
+   "start_char": 631,
+   "end_char": 828,
+   "source_chunk_sha256": "379a7afb8370acb12593a074be0b5284d3ec21426f21227eafd9e966cb4f04d2",
+   "evidence_id": "P029_E05"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "Obviously, documents such as technical manuals, annual company reports, legal text, government tenders, etc. have very different and partially unique layouts. As a consequence, the layout predictions obtained from models trained on PubLayNet or DocBank is very reasonable when applied on scientific documents.",
+   "start_char": 649,
+   "end_char": 958,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E06"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "As a consequence, the layout predictions obtained from models trained on PubLayNet or DocBank is very reasonable when applied on scientific documents. However, for more artistic or free-style layouts, we see sub-par prediction quality from these models, which we demonstrate in Section 5.",
+   "start_char": 808,
+   "end_char": 1096,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E07"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "In this paper, we present the DocLayNet dataset. It provides pageby-page layout annotation ground-truth using bounding-boxes for 11 distinct class labels on 80863 unique document pages, of which a fraction carry double- or triple-annotations.",
+   "start_char": 1097,
+   "end_char": 1339,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E08"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+   "start_char": 1195,
+   "end_char": 1362,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E01"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+   "start_char": 1199,
+   "end_char": 1512,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E02"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00050",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+   "start_char": 0,
+   "end_char": 302,
+   "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+   "evidence_id": "P027_E03"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+   "start_char": 122,
+   "end_char": 370,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E04"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+   "start_char": 241,
+   "end_char": 370,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E05"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+   "start_char": 371,
+   "end_char": 1036,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E06"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+   "start_char": 1037,
+   "end_char": 1198,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E07"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00050",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+   "start_char": 481,
+   "end_char": 681,
+   "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+   "evidence_id": "P027_E08"
+  }
+ ],
+ "selected_units": [
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "However, the automation introduces a constraint on the variability in the dataset, because corresponding structured source data must be available. PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources.",
+   "start_char": 217,
+   "end_char": 499,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E01"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources. Those scientific documents present a limited variability in their layouts, because they are typeset in uniform templates provided by the publishers.",
+   "start_char": 364,
+   "end_char": 648,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E02"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "It provides pageby-page layout annotation ground-truth using bounding-boxes for 11 distinct class labels on 80863 unique document pages, of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community.",
+   "start_char": 1146,
+   "end_char": 1508,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E03"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00028",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community.",
+   "start_char": 0,
+   "end_char": 225,
+   "source_chunk_sha256": "379a7afb8370acb12593a074be0b5284d3ec21426f21227eafd9e966cb4f04d2",
+   "evidence_id": "P029_E04"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00028",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "PubLayNet provides 5 labels; DocBank provides 13, although not a superset of ours. (4) Redundant Annotations: A fraction of the pages in the DocLayNet data set carry more than one human annotation.",
+   "start_char": 631,
+   "end_char": 828,
+   "source_chunk_sha256": "379a7afb8370acb12593a074be0b5284d3ec21426f21227eafd9e966cb4f04d2",
+   "evidence_id": "P029_E05"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "Obviously, documents such as technical manuals, annual company reports, legal text, government tenders, etc. have very different and partially unique layouts. As a consequence, the layout predictions obtained from models trained on PubLayNet or DocBank is very reasonable when applied on scientific documents.",
+   "start_char": 649,
+   "end_char": 958,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E06"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "As a consequence, the layout predictions obtained from models trained on PubLayNet or DocBank is very reasonable when applied on scientific documents. However, for more artistic or free-style layouts, we see sub-par prediction quality from these models, which we demonstrate in Section 5.",
+   "start_char": 808,
+   "end_char": 1096,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E07"
+  },
+  {
+   "paper_id": "P029",
+   "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+   "chunk_id": "P029_V2_C00027",
+   "section": "INTRODUCTION",
+   "page": 2,
+   "text": "In this paper, we present the DocLayNet dataset. It provides pageby-page layout annotation ground-truth using bounding-boxes for 11 distinct class labels on 80863 unique document pages, of which a fraction carry double- or triple-annotations.",
+   "start_char": 1097,
+   "end_char": 1339,
+   "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+   "evidence_id": "P029_E08"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+   "start_char": 1195,
+   "end_char": 1362,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E01"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+   "start_char": 1199,
+   "end_char": 1512,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E02"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00050",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+   "start_char": 0,
+   "end_char": 302,
+   "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+   "evidence_id": "P027_E03"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+   "start_char": 122,
+   "end_char": 370,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E04"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+   "start_char": 241,
+   "end_char": 370,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E05"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+   "start_char": 371,
+   "end_char": 1036,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E06"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00049",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+   "start_char": 1037,
+   "end_char": 1198,
+   "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+   "evidence_id": "P027_E07"
+  },
+  {
+   "paper_id": "P027",
+   "title": "PubLayNet: largest dataset ever for document layout analysis",
+   "chunk_id": "P027_V2_C00050",
+   "section": "4 NATURE COMMUNICATIONS| 8:  437",
+   "page": 7,
+   "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+   "start_char": 481,
+   "end_char": 681,
+   "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+   "evidence_id": "P027_E08"
+  }
+ ],
+ "attempts": [
+  {
+   "raw_generation": "INSUFFICIENT_EVIDENCE",
+   "input_tokens": 607,
+   "output_tokens": 7,
+   "hit_token_cap": false,
+   "generation_seconds": 0.873,
+   "prompt_sha256": "486c93c914d4e6d1b867076bd628e5f292337311c8ca5e45566bb2dfb65d9463",
+   "paper_id": "P029",
+   "attempt": 1,
+   "checks": [],
+   "status": "model_abstained"
+  },
+  {
+   "raw_generation": "PubLayNet was automatically generated by the authors.",
+   "input_tokens": 761,
+   "output_tokens": 12,
+   "hit_token_cap": false,
+   "generation_seconds": 1.421,
+   "prompt_sha256": "bc17678b574e78a51215a0250469beeef664f7839849d91ba0b7b8867724486f",
+   "paper_id": "P027",
+   "attempt": 1,
+   "checks": [
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00021687579283025116,
+      "entailment": 0.7541438341140747,
+      "neutral": 0.24563930928707123
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 3.9189930248539895e-05,
+      "entailment": 0.005560153629630804,
+      "neutral": 0.9944005608558655
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00012977721053175628,
+      "entailment": 0.0036544217728078365,
+      "neutral": 0.9962157607078552
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0005931350169703364,
+      "entailment": 9.844631131272763e-05,
+      "neutral": 0.9993084669113159
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0006698794313706458,
+      "entailment": 0.00011688927770592272,
+      "neutral": 0.9992132186889648
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.046700116246938705,
+      "entailment": 0.0002999646821990609,
+      "neutral": 0.953000009059906
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.003272179514169693,
+      "entailment": 0.0001555870403535664,
+      "neutral": 0.9965722560882568
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.007104784715920687,
+      "entailment": 0.00013118913921061903,
+      "neutral": 0.9927639365196228
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0009513114928267896,
+      "entailment": 0.0012557604350149632,
+      "neutral": 0.9977929592132568
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0032018241472542286,
+      "entailment": 0.0027908531483262777,
+      "neutral": 0.9940072298049927
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00015654743765480816,
+      "entailment": 0.0037171451840549707,
+      "neutral": 0.9961263537406921
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00010171451867790893,
+      "entailment": 0.019865551963448524,
+      "neutral": 0.9800326228141785
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0012661904329434037,
+      "entailment": 0.0014595098327845335,
+      "neutral": 0.9972742199897766
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0004987216670997441,
+      "entailment": 0.011538172140717506,
+      "neutral": 0.987963080406189
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E01",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+       "start_char": 1195,
+       "end_char": 1362,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E01"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 3.091086546191946e-05,
+      "entailment": 0.0013779785949736834,
+      "neutral": 0.9985910058021545
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02",
+      "P027_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.009319047443568707,
+      "entailment": 0.012170284055173397,
+      "neutral": 0.9785106182098389
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02",
+      "P027_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 8.505343430442736e-05,
+      "entailment": 0.003053567837923765,
+      "neutral": 0.9968613386154175
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02",
+      "P027_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 6.423778540920466e-05,
+      "entailment": 0.008492632769048214,
+      "neutral": 0.9914430975914001
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02",
+      "P027_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00036226611700840294,
+      "entailment": 0.0007405256037600338,
+      "neutral": 0.9988971948623657
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02",
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00022101326612755656,
+      "entailment": 0.006421161349862814,
+      "neutral": 0.9933578372001648
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E02",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 1199,
+       "end_char": 1512,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E02"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 2.7997397410217673e-05,
+      "entailment": 0.0012030494399368763,
+      "neutral": 0.9987689852714539
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E03",
+      "P027_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0001512184680905193,
+      "entailment": 0.0027984974440187216,
+      "neutral": 0.9970502853393555
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E03",
+      "P027_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00013436666631605476,
+      "entailment": 0.0035955295898020267,
+      "neutral": 0.9962701797485352
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E03",
+      "P027_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0005668512312695384,
+      "entailment": 0.0008167594787664711,
+      "neutral": 0.9986163377761841
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E03",
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00031191884772852063,
+      "entailment": 0.0030339022632688284,
+      "neutral": 0.9966541528701782
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E03",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles.",
+       "start_char": 0,
+       "end_char": 302,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E03"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 5.0007383833872154e-05,
+      "entailment": 0.00048621228779666126,
+      "neutral": 0.9994637370109558
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E04",
+      "P027_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0004601053078658879,
+      "entailment": 8.311475539812818e-05,
+      "neutral": 0.9994567036628723
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E04",
+      "P027_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0015471138758584857,
+      "entailment": 0.00020331259293016046,
+      "neutral": 0.9982494711875916
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E04",
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.002830289537087083,
+      "entailment": 0.00020805188978556544,
+      "neutral": 0.9969615340232849
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E04",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The performance scores are MAP @ IOU [0.50:0.95] evaluated via a 5-fold cross-document-validation on 20 SPD documents. The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 122,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E04"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0017273600678890944,
+      "entailment": 0.00023922765103634447,
+      "neutral": 0.998033344745636
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E05",
+      "P027_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.012041326612234116,
+      "entailment": 0.0002082422433886677,
+      "neutral": 0.9877503514289856
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E05",
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0017472440376877785,
+      "entailment": 0.00011973689834121615,
+      "neutral": 0.99813312292099
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E05",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "The results demonstrate the advantage of PubLayNet over general image datasets in domain adaptation for document layout analysis.",
+       "start_char": 241,
+       "end_char": 370,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E05"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0014741710620000958,
+      "entailment": 0.0002923798165284097,
+      "neutral": 0.998233437538147
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E06",
+      "P027_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.006101011298596859,
+      "entailment": 0.0002969854394905269,
+      "neutral": 0.9936019778251648
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E06",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "Category Method Initialization F-RCNN M-RCNN zero-shot PubLayNet 0.482 0.468 ﬁne tuning PubLayNet 0.701 0.708 ﬁne tuning COCO 0.651 0.661 ﬁne tuning ImageNet 0.622 0.629 Text zero-shot PubLayNet 0.508 0.510 ﬁne tuning PubLayNet 0.681 0.684 ﬁne tuning COCO 0.622 0.611 ﬁne tuning ImageNet 0.603 0.603 List zero-shot PubLayNet 0.422 0.419 ﬁne tuning PubLayNet 0.541 0.596 ﬁne tuning COCO 0.560 0.588 ﬁne tuning ImageNet 0.528 0.573 Table zero-shot PubLayNet 0.470 0.465 ﬁne tuning PubLayNet 0.641 0.663 ﬁne tuning COCO 0.611 0.620 ﬁne tuning ImageNet 0.584 0.602 Macro average to train deep learning models that can accurately recognize the layout of unseen journals.",
+       "start_char": 371,
+       "end_char": 1036,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E06"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.001834152964875102,
+      "entailment": 0.00014686121721751988,
+      "neutral": 0.9980189800262451
+     }
+    },
+    {
+     "claim": "PubLayNet was automatically generated by the authors.",
+     "evidence_ids": [
+      "P027_E07",
+      "P027_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00049",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "For documents in a distant domain, e.g., government documents and SPD documents, we demonstrated the value of using PubLayNet in a transfer learning setting. VI.",
+       "start_char": 1037,
+       "end_char": 1198,
+       "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+       "evidence_id": "P027_E07"
+      },
+      {
+       "paper_id": "P027",
+       "title": "PubLayNet: largest dataset ever for document layout analysis",
+       "chunk_id": "P027_V2_C00050",
+       "section": "4 NATURE COMMUNICATIONS| 8:  437",
+       "page": 7,
+       "text": "These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet.",
+       "start_char": 481,
+       "end_char": 681,
+       "source_chunk_sha256": "bc88bbc4b7de5de93a9fbdf3baf86307516567c9a68e37d3fb1597057ecb27d3",
+       "evidence_id": "P027_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0009369574254378676,
+      "entailment": 0.00035543361445888877,
+      "neutral": 0.99870765209198
+     }
+    }
+   ],
+   "status": "support_check_failed"
+  },
+  {
+   "raw_generation": "INSUFFICIENT_EVIDENCE",
+   "input_tokens": 786,
+   "output_tokens": 7,
+   "hit_token_cap": false,
+   "generation_seconds": 1.122,
+   "prompt_sha256": "3f9fc6b7c6daa03477385502e9c034d58605f84fa61a3f4cf0be2a77ea5409bb",
+   "paper_id": "P027",
+   "attempt": 2,
+   "checks": [],
+   "status": "model_abstained"
+  }
+ ],
+ "claims": [],
+ "human_verified": false,
+ "section_labels_reviewed": false,
+ "automated_support_check_passed": false,
+ "status": "support_check_failed",
+ "reason": "required_answer_not_verified",
+ "answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+ "elapsed_seconds": 4.545,
+ "question_id": "Q27"
+}

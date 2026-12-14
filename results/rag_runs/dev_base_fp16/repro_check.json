@@ -1,0 +1,157 @@
+{
+ "summary": {
+  "attempt1_compared": 12,
+  "attempt1_prompt_identical": 12,
+  "attempt1_generation_identical": 12,
+  "final_status_identical": 10,
+  "questions": 10
+ },
+ "rows": [
+  {
+   "q": "Q05",
+   "paper": "P005",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "LiLT decouples the text and layout information in pre-training and re-couples them for fine-tuning, ",
+   "new": "LiLT decouples the text and layout information in pre-training and re-couples them for fine-tuning, "
+  },
+  {
+   "q": "Q05",
+   "paper": "P008",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "LayoutXLM captures common layout invariance across different languages and transfers this knowledge ",
+   "new": "LayoutXLM captures common layout invariance across different languages and transfers this knowledge "
+  },
+  {
+   "q": "Q05",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q06",
+   "paper": "P006",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "BROS employs relative positions between text blocks to explicitly encode spatial relations, providin",
+   "new": "BROS employs relative positions between text blocks to explicitly encode spatial relations, providin"
+  },
+  {
+   "q": "Q06",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q08",
+   "paper": "P008",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "The XFUND dataset introduced with LayoutXLM covers 7 languages including Chinese, Japanese, Spanish,",
+   "new": "The XFUND dataset introduced with LayoutXLM covers 7 languages including Chinese, Japanese, Spanish,"
+  },
+  {
+   "q": "Q08",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q12",
+   "paper": "P012",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Nougat produces a markup language from academic documents, converting images of document pages into ",
+   "new": "Nougat produces a markup language from academic documents, converting images of document pages into "
+  },
+  {
+   "q": "Q12",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q15",
+   "paper": "P015",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "DePlot produces a linearized table as an intermediate representation before reasoning.",
+   "new": "DePlot produces a linearized table as an intermediate representation before reasoning."
+  },
+  {
+   "q": "Q15",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q20",
+   "paper": "P020",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Qwen-VL represents bounding boxes in its output using special tokens <box> and </box>, and marks the",
+   "new": "Qwen-VL represents bounding boxes in its output using special tokens <box> and </box>, and marks the"
+  },
+  {
+   "q": "Q20",
+   "paper": "P021",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q20",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q31",
+   "paper": "P015",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_Evidence",
+   "new": "INSUFFICIENT_Evidence"
+  },
+  {
+   "q": "Q31",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q34",
+   "paper": "P005",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "LiLT achieves higher F1 scores than LayoutXLM on both SER and RE tasks across multiple languages usi",
+   "new": "LiLT achieves higher F1 scores than LayoutXLM on both SER and RE tasks across multiple languages usi"
+  },
+  {
+   "q": "Q34",
+   "paper": "P008",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Insufficient evidence",
+   "new": "Insufficient evidence"
+  },
+  {
+   "q": "Q34",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q36",
+   "status_frozen": "insufficient_evidence",
+   "status_new": "insufficient_evidence"
+  },
+  {
+   "q": "Q37",
+   "paper": "P011",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q37",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  }
+ ]
+}

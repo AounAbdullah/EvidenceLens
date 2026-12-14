@@ -1,0 +1,30 @@
+{
+  "system": "base",
+  "precision": "float16",
+  "adapter": null,
+  "adapter_sha256": null,
+  "split": "dev",
+  "pipeline": "baseline_v4 reconstruction (phase2_rag/rag_v4.py); retry prompt reconstructed, unverified",
+  "completed": true,
+  "questions": [
+    "Q05",
+    "Q06",
+    "Q08",
+    "Q12",
+    "Q15",
+    "Q20",
+    "Q31",
+    "Q34",
+    "Q36",
+    "Q37"
+  ],
+  "wall_seconds_this_session": 36.0,
+  "peak_gpu_mem_gb": 6.54,
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.6.0",
+    "peft": "0.22.0",
+    "sentence_transformers": "6.3.0"
+  }
+}

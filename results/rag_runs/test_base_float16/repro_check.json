@@ -1,0 +1,537 @@
+{
+ "summary": {
+  "attempt1_compared": 47,
+  "attempt1_prompt_identical": 47,
+  "attempt1_generation_identical": 47,
+  "final_status_identical": 28,
+  "questions": 30
+ },
+ "rows": [
+  {
+   "q": "Q01",
+   "paper": "P001",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Three benchmark datasets, FUNSD and RVL-CDIP, were used as downstream tasks to evaluate the performa",
+   "new": "Three benchmark datasets, FUNSD and RVL-CDIP, were used as downstream tasks to evaluate the performa"
+  },
+  {
+   "q": "Q01",
+   "paper": "P008",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Downstream tasks used to evaluate LayoutXLM include SER and RE, and it also performs well in cross-l",
+   "new": "Downstream tasks used to evaluate LayoutXLM include SER and RE, and it also performs well in cross-l"
+  },
+  {
+   "q": "Q01",
+   "paper": "P002",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Downstream tasks used to evaluate LayoutLM included DocVQA on the DocVQA validation set.",
+   "new": "Downstream tasks used to evaluate LayoutLM included DocVQA on the DocVQA validation set."
+  },
+  {
+   "q": "Q01",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q02",
+   "paper": "P007",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "LayoutLMv2 introduces an additional task of incorporating visual information into the fine-tuning st",
+   "new": "LayoutLMv2 introduces an additional task of incorporating visual information into the fine-tuning st"
+  },
+  {
+   "q": "Q02",
+   "paper": "P008",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "LayoutLMv2 introduces two additional pretraining tasks: image-text matching and image masking predic",
+   "new": "LayoutLMv2 introduces two additional pretraining tasks: image-text matching and image masking predic"
+  },
+  {
+   "q": "Q02",
+   "paper": "P002",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "LayoutLMv2 introduces the visual module but maintains the same pre-training strategy, as shown in th",
+   "new": "LayoutLMv2 introduces the visual module but maintains the same pre-training strategy, as shown in th"
+  },
+  {
+   "q": "Q02",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q03",
+   "paper": "P003",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Image patches are embedded in LayoutLMv3 by being aligned with corresponding text words through a Wo",
+   "new": "Image patches are embedded in LayoutLMv3 by being aligned with corresponding text words through a Wo"
+  },
+  {
+   "q": "Q03",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q04",
+   "paper": "P004",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "DocFormer shares spatial weights across vision and language in each layer to learn cross-modal spati",
+   "new": "DocFormer shares spatial weights across vision and language in each layer to learn cross-modal spati"
+  },
+  {
+   "q": "Q04",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q07",
+   "paper": "P007",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Cells in StructuralLM contribute to form understanding by helping the model know which words surroun",
+   "new": "Cells in StructuralLM contribute to form understanding by helping the model know which words surroun"
+  },
+  {
+   "q": "Q07",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q09",
+   "paper": "P009",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of",
+   "new": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of"
+  },
+  {
+   "q": "Q09",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q10",
+   "paper": "P010",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "SynthDoG is used in Donut training to enable the utilization of synthetic data, making it easier to ",
+   "new": "SynthDoG is used in Donut training to enable the utilization of synthetic data, making it easier to "
+  },
+  {
+   "q": "Q10",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q11",
+   "paper": "P011",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "In TrOCR, the encoder processes the image patches and generates visual features, while the decoder g",
+   "new": "In TrOCR, the encoder processes the image patches and generates visual features, while the decoder g"
+  },
+  {
+   "q": "Q11",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q13",
+   "paper": "P013",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Pix2Struct is pretrianed on the task of reading by first learning to decode the original text.",
+   "new": "Pix2Struct is pretrianed on the task of reading by first learning to decode the original text."
+  },
+  {
+   "q": "Q13",
+   "paper": "P014",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Pix2Struct pretrains with a masked webpage screenshot parsing task and variable-resolution input rep",
+   "new": "Pix2Struct pretrains with a masked webpage screenshot parsing task and variable-resolution input rep"
+  },
+  {
+   "q": "Q13",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q14",
+   "paper": "P014",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "The two pretraining tasks introduced by MatCha are predicting the underlying data tables and code gi",
+   "new": "The two pretraining tasks introduced by MatCha are predicting the underlying data tables and code gi"
+  },
+  {
+   "q": "Q14",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q16",
+   "paper": "P016",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Insufficient evidence",
+   "new": "Insufficient evidence"
+  },
+  {
+   "q": "Q16",
+   "status_frozen": "answered",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q17",
+   "paper": "P017",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "DocLLM incorporates layout by focusing on bounding box information and using a disentangled attentio",
+   "new": "DocLLM incorporates layout by focusing on bounding box information and using a disentangled attentio"
+  },
+  {
+   "q": "Q17",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q18",
+   "paper": "P018",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "The types of instruction data combined to train mPLUG-DocOwl include Visual Question Answering (VQA)",
+   "new": "The types of instruction data combined to train mPLUG-DocOwl include Visual Question Answering (VQA)"
+  },
+  {
+   "q": "Q18",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q19",
+   "paper": "P019",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping",
+   "new": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping"
+  },
+  {
+   "q": "Q19",
+   "paper": "P018",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q19",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q21",
+   "paper": "P021",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Dynamic resolution addresses the problem of processing images of varying resolutions into different ",
+   "new": "Dynamic resolution addresses the problem of processing images of varying resolutions into different "
+  },
+  {
+   "q": "Q21",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q22",
+   "paper": "P023",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "DocVQA and VisualMRC describe QA types indicating the document object a question is based on, while ",
+   "new": "DocVQA and VisualMRC describe QA types indicating the document object a question is based on, while "
+  },
+  {
+   "q": "Q22",
+   "paper": "P022",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "DocVQA describes 50, 000 questions categorized by their reasoning requirements and includes document",
+   "new": "DocVQA describes 50, 000 questions categorized by their reasoning requirements and includes document"
+  },
+  {
+   "q": "Q22",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q23",
+   "paper": "P023",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "InfographicVQA questions require methods to jointly reason over the document layout, textual content",
+   "new": "InfographicVQA questions require methods to jointly reason over the document layout, textual content"
+  },
+  {
+   "q": "Q23",
+   "paper": "P024",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Infographic questions require more than text recognition because they involve visually rich elements",
+   "new": "Infographic questions require more than text recognition because they involve visually rich elements"
+  },
+  {
+   "q": "Q23",
+   "paper": "P022",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Infographic questions in DocVQA require more than text recognition due to their complexity involving",
+   "new": "Infographic questions in DocVQA require more than text recognition due to their complexity involving"
+  },
+  {
+   "q": "Q23",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q24",
+   "paper": "P024",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "The proposed multi-page DocVQA model, Hi-VT5, aggregates page information by summarizing the most re",
+   "new": "The proposed multi-page DocVQA model, Hi-VT5, aggregates page information by summarizing the most re"
+  },
+  {
+   "q": "Q24",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q25",
+   "paper": "P006",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes",
+   "new": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes"
+  },
+  {
+   "q": "Q25",
+   "paper": "P003",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"",
+   "new": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \""
+  },
+  {
+   "q": "Q25",
+   "paper": "P007",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "FUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer",
+   "new": "FUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer"
+  },
+  {
+   "q": "Q25",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q26",
+   "paper": "P026",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "PubTables-1M canonicalization addresses a significant source of ground truth inconsistency called ov",
+   "new": "PubTables-1M canonicalization addresses a significant source of ground truth inconsistency called ov"
+  },
+  {
+   "q": "Q26",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q27",
+   "paper": "P029",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "PubLayNet and DocBank were generated from scientific document repositories (PubMed and arXiv) provid",
+   "new": "PubLayNet and DocBank were generated from scientific document repositories (PubMed and arXiv) provid"
+  },
+  {
+   "q": "Q27",
+   "paper": "P027",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "PubLayNet annotations were automatically generated by the authors, exploiting redundancy in PCMOA, t",
+   "new": "PubLayNet annotations were automatically generated by the authors, exploiting redundancy in PCMOA, t"
+  },
+  {
+   "q": "Q27",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q28",
+   "paper": "P028",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "Token labels were obtained through weak supervision by obtaining fine-grained labeled documents with",
+   "new": "Token labels were obtained through weak supervision by obtaining fine-grained labeled documents with"
+  },
+  {
+   "q": "Q28",
+   "paper": "P029",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q28",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q29",
+   "paper": "P029",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "DocLayNet uses human annotation across varied document sources because it introduces fewer difficult",
+   "new": "DocLayNet uses human annotation across varied document sources because it introduces fewer difficult"
+  },
+  {
+   "q": "Q29",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q30",
+   "paper": "P030",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "ColPali identifies the most relevant document image patches for each term in a user query and comput",
+   "new": "ColPali identifies the most relevant document image patches for each term in a user query and comput"
+  },
+  {
+   "q": "Q30",
+   "status_frozen": "answered",
+   "status_new": "answered"
+  },
+  {
+   "q": "Q32",
+   "paper": "P029",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q32",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q33",
+   "paper": "P026",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "PubTables-1M and PubLayNet both obtain annotations from scientific articles in the PubMed Central Op",
+   "new": "PubTables-1M and PubLayNet both obtain annotations from scientific articles in the PubMed Central Op"
+  },
+  {
+   "q": "Q33",
+   "paper": "P029",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "PubTables-1M and PubLayNet both rely on human annotations but differ in their label sets and variabi",
+   "new": "PubTables-1M and PubLayNet both rely on human annotations but differ in their label sets and variabi"
+  },
+  {
+   "q": "Q33",
+   "status_frozen": "answered",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q35",
+   "paper": "P014",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q35",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q38",
+   "paper": "P023",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q38",
+   "paper": "P019",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_Evidence",
+   "new": "INSUFFICIENT_Evidence"
+  },
+  {
+   "q": "Q38",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q39",
+   "paper": "P004",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q39",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  },
+  {
+   "q": "Q40",
+   "paper": "P019",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_EVIDENCE",
+   "new": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "q": "Q40",
+   "paper": "P028",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_Evidence",
+   "new": "INSUFFICIENT_Evidence"
+  },
+  {
+   "q": "Q40",
+   "paper": "P017",
+   "prompt_same": true,
+   "gen_same": true,
+   "frozen": "INSUFFICIENT_Evidence",
+   "new": "INSUFFICIENT_Evidence"
+  },
+  {
+   "q": "Q40",
+   "status_frozen": "support_check_failed",
+   "status_new": "support_check_failed"
+  }
+ ]
+}

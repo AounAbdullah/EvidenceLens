@@ -1,0 +1,369 @@
+{
+ "split": "test",
+ "n_questions": 30,
+ "systems": {
+  "base": {
+   "dir": "colab_results/extracted/rag_runs/test_base_float16",
+   "mechanical": {
+    "status_counts": {
+     "answered": 23,
+     "support_check_failed": 7
+    },
+    "answerable_n": 27,
+    "unanswerable_n": 3,
+    "answered_on_answerable": 23,
+    "false_withholding": 4,
+    "correct_withholding_on_unanswerable": 3,
+    "attempt1_n": 47,
+    "attempt1_format_ok": 46,
+    "attempt1_refusal_token": 7,
+    "attempt1_format_problems": {
+     "more_than_one_sentence": 1
+    },
+    "questions_needing_retry": 8,
+    "released_claims": 30,
+    "cited_spans": 38,
+    "citation_integrity_failures": [],
+    "recall_at6": 0.43209876543209874,
+    "mrr_at6": 0.31790123456790126,
+    "mean_generation_seconds_per_attempt": 1.3490689655172412,
+    "mean_output_tokens_per_attempt": 24.517241379310345
+   }
+  },
+  "adapter": {
+   "dir": "colab_results/extracted/rag_runs/test_adapter_float16",
+   "mechanical": {
+    "status_counts": {
+     "support_check_failed": 7,
+     "answered": 23
+    },
+    "answerable_n": 27,
+    "unanswerable_n": 3,
+    "answered_on_answerable": 22,
+    "false_withholding": 5,
+    "correct_withholding_on_unanswerable": 2,
+    "attempt1_n": 47,
+    "attempt1_format_ok": 47,
+    "attempt1_refusal_token": 17,
+    "attempt1_format_problems": {},
+    "questions_needing_retry": 5,
+    "released_claims": 25,
+    "cited_spans": 26,
+    "citation_integrity_failures": [],
+    "recall_at6": 0.43209876543209874,
+    "mrr_at6": 0.31790123456790126,
+    "mean_generation_seconds_per_attempt": 1.9433461538461538,
+    "mean_output_tokens_per_attempt": 15.923076923076923
+   }
+  }
+ },
+ "retrieval_identical_all": true,
+ "status_transitions": {
+  "answered -> support_check_failed": 3,
+  "answered -> answered": 20,
+  "support_check_failed -> answered": 3,
+  "support_check_failed -> support_check_failed": 4
+ },
+ "per_question": [
+  {
+   "id": "Q01",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "support_check_failed",
+   "base_answer": "Three benchmark datasets, FUNSD and RVL-CDIP, were used as downstream tasks to evaluate the performance of the pre-trained LayoutLM model. [P001, INTRODUCTION, p. 2; P001_V2_C00008]",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  },
+  {
+   "id": "Q02",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "LayoutLMv2 introduces two additional pretraining tasks: image-text matching and image masking prediction. [P008, Introduction, p. 1; P008_V2_C00005]\n\nLayoutLMv2 introduces the visual module but maintains the same pre-training strategy, as shown in the ablation study conducted in the paper. [P002, 3.4 Ablation Studies, p. 7; P002_V2_C00028]",
+   "adapter_answer": "LayoutLMv2 introduces two new training objectives in addition to the masked visual-language model: image-text matching and image-masking prediction. [P008, Introduction, p. 1; P008_V2_C00005]"
+  },
+  {
+   "id": "Q03",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "Image patches are embedded in LayoutLMv3 by being aligned with corresponding text words through a Word-Patch Alignment (WPA) objective, which predicts if the image patch corresponding to a text word is masked. [P003, 2.1 Model Architecture, p. 3; P003_V2_C00011]",
+   "adapter_answer": "LayoutLMv3 embeds x-axis, y-axis, width and height features separately into embedding layers. [P003, 2.1 Model Architecture, p. 3; P003_V2_C00012]"
+  },
+  {
+   "id": "Q04",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "Sharing spatial weights across modalities in each layer gives DocFormer an opportunity to learn cross-modal spatial interactions while also reducing the number of parameters. [P004, 3.1. Model Architecture, p. 4; P004_V2_C00020]",
+   "adapter_answer": "DocFormer shares spatial attention weights across vision and language in each layer. [P004, 3.1. Model Architecture, p. 4; P004_V2_C00019]"
+  },
+  {
+   "id": "Q07",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout. [P007, 3.6 Case Study, p. 7; P007_V2_C00029] [P007, 2.3 Pre-training StructuralLM, p. 4; P007_V2_C00013]",
+   "adapter_answer": "StructuralLM uses cell-level layout embeddings to understand which words surrounding a masked token are in the same cell and which are in adjacent cells. [P007, 2.3 Pre-training StructuralLM, p. 4; P007_V2_C00013]"
+  },
+  {
+   "id": "Q09",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer. [P009, 1. Introduction, p. 2; P009_V2_C00007]",
+   "adapter_answer": "UDOP combines text, image and layout into a uniform layout-induced representation. [P009, Abstract, p. 1; P009_V2_C00003]"
+  },
+  {
+   "id": "Q10",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "SynthDoG is used in Donut training to enable the utilization of synthetic data, making it easier to extend to a multi-lingual setting and realizing domain and language flexibility during pre-training. [P010, Introduction, p. 3; P010_V2_C00008]",
+   "adapter_answer": "Donut's SynthDoG generator enables easy extension to a multi-lingual setting without retraining an off-the-shelf OCR engine. [P010, Introduction, p. 3; P010_V2_C00008]"
+  },
+  {
+   "id": "Q11",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "In TrOCR, the encoder processes the image patches and generates visual features, while the decoder generates the wordpiece sequence guided by these visual features and previous predictions. [P011, 2. TrOCR achieves state-of-the-art results with a stan-, p. 2; P011_V2_C00008]",
+   "adapter_answer": "TrOCR uses a pre-trained image Transformer as its encoder and a pre-trained text Transformer as its decoder. [P011, Introduction, p. 2; P011_V2_C00006]"
+  },
+  {
+   "id": "Q13",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "Pix2Struct is pretrianed on the task of reading by first learning to decode the original text. [P013, 2.4. Warming up with a reading curriculum, p. 4; P013_V2_C00016]\n\nPix2Struct pretrains with a masked webpage screenshot parsing task and variable-resolution input representation. [P014, Introduction, p. 1; P014_V2_C00004]",
+   "adapter_answer": "Pix2Struct is pretrained on the screenshot parsing task. [P013, 2.4. Warming up with a reading curriculum, p. 4; P013_V2_C00016]\n\nPix2Struct is pretrained on a novel masked webpage screenshot parsing task. [P014, Introduction, p. 1; P014_V2_C00004]"
+  },
+  {
+   "id": "Q14",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "The two pretraining tasks introduced by MatCha are predicting the underlying data tables and code given chart images and decoding the answers of math questions rendered in the form of images. [P014, Conclusion, p. 9; P014_V2_C00040]",
+   "adapter_answer": "MatCha introduces two pretraining tasks: predicting underlying data tables and code from chart images and decoding math question answers rendered as images. [P014, Conclusion, p. 9; P014_V2_C00040]"
+  },
+  {
+   "id": "Q16",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "answered",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "Dessurt receives a document image and task string as input and generates arbitrary text autoregressively. [P016, 2 Adobe Research, USA {bprice,tensmeye,wigingto,morariu}@adobe.com, p. 1; P016_V2_C00002]"
+  },
+  {
+   "id": "Q17",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "DocLLM incorporates layout by focusing on bounding box information and using a disentangled attention approach to capture the spatial layout structure without relying on a visual image encoder. [P017, Conclusions, p. 12; P017_V2_C00048]",
+   "adapter_answer": "DocLLM avoids expensive image encoders and focuses exclusively on bounding-box information to incorporate spatial-layout structure. [P017, ABSTRACT, p. 1; P017_V2_C00002]"
+  },
+  {
+   "id": "Q18",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "The types of instruction data combined to train mPLUG-DocOwl include Visual Question Answering (VQA), Information Extraction (IE), Natural Language Inference (NLI), and Image Captioning (IC). [P018, 3.2 Instruction Tuning Data, p. 3; P018_V2_C00011]",
+   "adapter_answer": "mPLUG-DocOwl combines various downstream document understanding tasks in the same instruction format. [P018, Introduction, p. 2; P018_V2_C00004]"
+  },
+  {
+   "id": "Q19",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact. [P019, 5.1 Implementation Details, p. 9; P019_V2_C00037] [P019, Introduction, p. 3; P019_V2_C00006]",
+   "adapter_answer": "The H-Reducer accumulates neighborhood visual features through convolution to keep relative positional relationships. [P019, Introduction, p. 3; P019_V2_C00006]"
+  },
+  {
+   "id": "Q21",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "Dynamic resolution addresses the problem of processing images of varying resolutions into different numbers of visual tokens, enabling more efficient and accurate visual representations. [P021, Abstract, p. 1; P021_V2_C00002]",
+   "adapter_answer": "Qwen2-VL introduces naive dynamic resolution support to enable the model to dynamically convert images of varying resolutions into different numbers of visual tokens. [P021, 2.1 Model Architecture, p. 4; P021_V2_C00012]"
+  },
+  {
+   "id": "Q22",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "DocVQA and VisualMRC describe QA types indicating the document object a question is based on, while DROP dataset defines answer types and categorizes questions by required discrete operations. InfographicVQA collects QA types under Answer-source, Evidence, and Operation categories. [P023, 3.1. Collecting images and question-answer pairs, p. 3; P023_V2_C00014]\n\nDocVQA describes 50, 000 questions categorized by their reasoning requirements and includes document images from various types and content. [P022, 1. Introduction, p. 2; P022_V2_C00005]",
+   "adapter_answer": "The InfographicVQA paper collects QA types into three categories: Answer-source, Evidence and Operation. [P023, 3.1. Collecting images and question-answer pairs, p. 3; P023_V2_C00014]"
+  },
+  {
+   "id": "Q23",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "support_check_failed",
+   "base_answer": "InfographicVQA questions require methods to jointly reason over the document layout, textual content, graphical elements, and data visualizations, as more than 70% of the answers are taken verbatim from the text present in the image. [P023, 6. Conclusion, p. 10; P023_V2_C00048] [P023, Abstract, p. 1; P023_V2_C00002]\n\nInfographic questions require more than text recognition because they involve visually rich elements and can have non-extractive numerical answers or abstractive open-domain answers. [P024, 2. Related Work, p. 2; P024_V2_C00008]",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  },
+  {
+   "id": "Q24",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "The proposed multi-page DocVQA model, Hi-VT5, aggregates page information by summarizing the most relevant information from each page and then using this summary for the decoder to generate the final answer. [P024, Abstract, p. 1; P024_V2_C00002]",
+   "adapter_answer": "The proposed multi-page DocVQA model aggregates page information by summarizing the most relevant information from each page and passing it to the decoder. [P024, Abstract, p. 1; P024_V2_C00002]"
+  },
+  {
+   "id": "Q25",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples. [P006, Related Work, p. 5; P006_V2_C00021]\n\nFUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\". [P003, 3.3 Fine-tuning on Multimodal Tasks, p. 5; P003_V2_C00026]\n\nFUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer, header, or other. [P007, 3.2 Fine-tuning on Form Understanding, p. 5; P007_V2_C00020]",
+   "adapter_answer": "FUNSD provides orders of text blocks related to target classes in both training and testing examples. [P006, Related Work, p. 5; P006_V2_C00021]\n\nFUNSD assigns each word to one of four pre-defined categories: question, answer, header or other. [P007, 3.2 Fine-tuning on Form Understanding, p. 5; P007_V2_C00020]"
+  },
+  {
+   "id": "Q26",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "PubTables-1M canonicalization addresses a significant source of ground truth inconsistency called oversegmentation in markup annotations. [P026, 6. Conclusion, p. 8; P026_V2_C00037]",
+   "adapter_answer": "PubTables-1M addresses a significant source of ground-truth inconsistency observed in prior datasets called oversegmentation. [P026, Abstract, p. 1; P026_V2_C00002]"
+  },
+  {
+   "id": "Q27",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "support_check_failed",
+   "base_answer": "PubLayNet and DocBank were generated from scientific document repositories (PubMed and arXiv) providing XML or LATEX sources with uniform templates, leading to limited variability in their layouts. [P029, INTRODUCTION, p. 2; P029_V2_C00027]\n\nPubLayNet annotations were automatically generated by the authors, exploiting redundancy in PCMOA, to create the largest document layout annotation dataset. [P027, 4 NATURE COMMUNICATIONS| 8:  437, p. 7; P027_V2_C00049]",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  },
+  {
+   "id": "Q28",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "Token labels were obtained through weak supervision by obtaining fine-grained labeled documents with minimal effort for the DocBank dataset. [P028, Introduction, p. 2; P028_V2_C00005]",
+   "adapter_answer": "DocBank uses color-coded labels to obtain fine-grained token-level annotations. [P028, Introduction, p. 2; P028_V2_C00005]"
+  },
+  {
+   "id": "Q29",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "DocLayNet uses human annotation across varied document sources because it introduces fewer difficulties compared to automation approaches and ensures reliable layout ground-truth on diverse publication and typesetting styles. [P029, 3 THE DOCLAYNET DATASET, p. 3; P029_V2_C00032] [P029, CONCLUSION, p. 8; P029_V2_C00058]",
+   "adapter_answer": "DocLayNet uses human annotation because it aims to obtain reliable layout ground-truth on a wide variety of publication- and typesetting styles. [P029, CONCLUSION, p. 8; P029_V2_C00058]"
+  },
+  {
+   "id": "Q30",
+   "kind": "single",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "answered",
+   "adapter_status": "answered",
+   "base_answer": "ColPali identifies the most relevant document image patches for each term in a user query and computes a query-to-page matching score based on these patches. [P030, 7 Pool Factor, p. 9; P030_V2_C00040] [P030, 2 PROBLEM FORMULATION & RELATED WORK, p. 2; P030_V2_C00006]",
+   "adapter_answer": "ColPali identifies the most relevant document image patches for each query term and computes a query-to-page matching score. [P030, 7 Pool Factor, p. 9; P030_V2_C00040]"
+  },
+  {
+   "id": "Q32",
+   "kind": "comparison",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "support_check_failed",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  },
+  {
+   "id": "Q33",
+   "kind": "comparison",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "answered",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "DocLayNet includes redundant annotations on a fraction of its pages, enabling experimentation with annotation uncertainty and quality control analysis. [P029, INTRODUCTION, p. 2; P029_V2_C00028]"
+  },
+  {
+   "id": "Q35",
+   "kind": "comparison",
+   "answerable": "yes",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "support_check_failed",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  },
+  {
+   "id": "Q38",
+   "kind": "refusal",
+   "answerable": "no",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "support_check_failed",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  },
+  {
+   "id": "Q39",
+   "kind": "refusal",
+   "answerable": "no",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "answered",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark. [P004, 4.1. Sequence Labeling Task, p. 5; P004_V2_C00027] [P004, 6.6. FUNSD Vizualizations, p. 10; P004_V2_C00050]"
+  },
+  {
+   "id": "Q40",
+   "kind": "refusal",
+   "answerable": "no",
+   "retrieval_identical": true,
+   "base_status": "support_check_failed",
+   "adapter_status": "support_check_failed",
+   "base_answer": "No complete answer passed the support checks. Inspect saved attempts and passages.",
+   "adapter_answer": "No complete answer passed the support checks. Inspect saved attempts and passages."
+  }
+ ]
+}

@@ -1,0 +1,1442 @@
+{
+ "question": "What exact score does DocFormer report on the fictional NebulaForms-2040 benchmark?",
+ "paper_ids": null,
+ "config": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "min_cosine": 0.55,
+  "threshold_calibrated": false,
+  "max_input_tokens": 4096,
+  "max_new_tokens": 180,
+  "decoding": "greedy; do_sample=False",
+  "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+  "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+  "gpu": null,
+  "versions": {},
+  "index_build_versions": {
+   "numpy": "2.4.6",
+   "faiss-cpu": "1.10.0",
+   "sentence-transformers": "3.4.1",
+   "transformers": "4.48.3",
+   "torch": "2.14.1+cpu"
+  },
+  "pipeline": "baseline_v4 reconstruction (phase2_rag/rag_v4.py); retry prompt reconstructed, unverified",
+  "verifier_model": "cross-encoder/nli-deberta-v3-base",
+  "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "nli_threshold": 0.8,
+  "nli_threshold_calibrated": false,
+  "max_attempts": 2,
+  "retrieval_section_boost": 1.15,
+  "comparison_retrieval": "per-paper aspect query",
+  "max_claims": 3,
+  "max_words_per_claim": 60,
+  "max_candidate_units": 32,
+  "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+  "dependency_versions": {},
+  "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+  "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged",
+  "reconstruction": "phase2_rag/rag_v4.py (see docs/RAG_V4_RECONSTRUCTION.md)",
+  "system": "adapter",
+  "precision": "float16",
+  "adapter": "/content/drive/MyDrive/EvidenceLens/runs/qlora_v2_r16/adapter_best",
+  "adapter_sha256": "e2c777698b4d02430719262748a5ef46afe541e1cbbfaec5422436564dab5d4c",
+  "split": "test"
+ },
+ "retrieval": [
+  {
+   "paper_id": null,
+   "retrieval_query": "What exact score does DocFormer report on the fictional NebulaForms-2040 benchmark?",
+   "candidates": [
+    {
+     "chunk_id": "P004_V2_C00051",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 10,
+     "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 1,
+     "mode": "hybrid",
+     "score": 0.03252247488101534,
+     "bm25_score": 9.900659796888872,
+     "cosine_similarity": 0.6614596843719482,
+     "bm25_rank": 2,
+     "dense_rank": 1,
+     "adjusted_rank_score": 0.03252247488101534
+    },
+    {
+     "chunk_id": "P004_V2_C00027",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4.1. Sequence Labeling Task",
+     "page": 5,
+     "text": "FUNSD [18] dataset is a form understanding task. It contains 199 noisy documents (149 train, 50 test) which are scanned and annotated. We focus on the semantic entity-labeling task (i.e., group tokens which belong to the same class). We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages. FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 2,
+     "mode": "hybrid",
+     "score": 0.031544957774465976,
+     "bm25_score": 10.032824661754358,
+     "cosine_similarity": 0.5933252573013306,
+     "bm25_rank": 1,
+     "dense_rank": 6,
+     "adjusted_rank_score": 0.031544957774465976
+    },
+    {
+     "chunk_id": "P004_V2_C00050",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.6. FUNSD Vizualizations",
+     "page": 10,
+     "text": "DocFormer achieves state-of-the-art performance of 83.34% F1-score (see Section 4.1) on FUNSD [18] dataset amongst other multi-modal models its size. In this subsection we look at more visualizations by DocFormer on the test-set. One important aspect of this VDU we would like to mention is the OCR is not in human reading-order. Please note that, we search for and present cases where mistakes were made by DocFormer with the aim of understanding mistakes. Legend for the colors used in images is, Header-label: Red, Question: Blue, Answer: Green, Other: Grey color. Please see Figures 8, 9, 10. In Figure 11, we show one speciﬁc pattern that Doc- Former learns through its novel multi-modal self-attention. We show that DocFormer automatically learns repetitive local patterns even though it was not explicitly taught this.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 3,
+     "mode": "hybrid",
+     "score": 0.030309988518943745,
+     "bm25_score": 8.798333203179125,
+     "cosine_similarity": 0.6070523858070374,
+     "bm25_rank": 7,
+     "dense_rank": 5,
+     "adjusted_rank_score": 0.030309988518943745
+    },
+    {
+     "chunk_id": "P004_V2_C00029",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4.1. Sequence Labeling Task",
+     "page": 6,
+     "text": "more than 2x more data. creasing number of pre-training samples. As seen in Figure 4, our base model achieves state-of-the-art performance of 83.34 F1-score in-spite of being pre-trained with only 5M documents. Previous SOTA needed more than 2x pretraining documents (11M) to achieve (82.76). Also Doc- Former converges faster. DocFormer performance without images: Please note DocFormer -base T+S model which was pre-trained with (I+T+S) but was ﬁne-tuned on FUNSD without Images gives F1 of 80.54 which is +1.88% higher than a LayoutLMv1 (78.66%) which was purely pre-trained and ﬁnetuned on T+S. We hypothesize that DocFormer was infused with visual features during pre-training and is better than text-only pre-trained models.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 4,
+     "mode": "hybrid",
+     "score": 0.030158730158730156,
+     "bm25_score": 8.415787315174615,
+     "cosine_similarity": 0.6273043155670166,
+     "bm25_rank": 10,
+     "dense_rank": 3,
+     "adjusted_rank_score": 0.030158730158730156
+    },
+    {
+     "chunk_id": "P004_V2_C00038",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4.5. Ablation Study",
+     "page": 8,
+     "text": "(a) Ground Truth (b) Text + Spatial model [56] (c) DocFormer multi-modal Figure 5: DocFormer Qualitative Examples: From DocFormer on FUNSD test-set DocFormer 83.34 F1 vs LayoutLMv1 78.66 F1. Legend: Red: Header-label, Blue: Question, Green: Answer. Row 1: “TARGET” is a Header-label which is very visual in nature. DocFormer correctly classiﬁes it whereas a text + spatial model misses such visual cues. Row 2: This is a challenging scenario. Notice the word “Research” behind the signature. Text + spatial model gets confused and mis-classiﬁes “Research” as Header, whereas DocFormer ﬁgured out that “Research” is part of “Marketing Research Director” in spite of visual occlusions. Row 3: Notice “Approvals” is partially hidden behind DATE. In spite of that DocFormer correctly labelled “APPROVALS” as Question, where as text+spatial model incorrectly labels it as Header. Best viewed in color and digitally. Snippets are from FUNSD ﬁle 86079776 9777, 89856243, and 87125460. performance. The contribution also seem to vary depending on the nature of the downstream task. Pre-training task FUNSD (F1) CORD (F1) DocFormer + MLM 72.40 90.58 DocFormer + MM-MLM 73.91 (+1.51) 90.98 (+0.4) + Learn to Reconstruct (LTR) 74.68 (+0.77) 92.61 (+1.63) + Text describes Image (TDI) 76.90 (+2.23) 93.36 (+0.75) ﬁnal (DocFormer ) 76.90 93.36 Table 8: Ablation on pre-training tasks: We show the impact of various pre-training tasks on two",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 5,
+     "mode": "hybrid",
+     "score": 0.028177225029148854,
+     "bm25_score": 6.477054115532207,
+     "cosine_similarity": 0.6321182250976562,
+     "bm25_rank": 23,
+     "dense_rank": 2,
+     "adjusted_rank_score": 0.028177225029148854
+    },
+    {
+     "chunk_id": "P004_V2_C00059",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 16,
+     "text": "(a) Ground Truth (left) and DocFormer predictions (right) Figure 12: DocFormer predictions on CORD: For ﬁle receipt 00053 (a) shows both ground-truth and predictions. DocFormer predicted correctly all the entity regions in the image. Best if viewed digitally and in color. (a) Ground Truth (left) and DocFormer predictions (right) Figure 13: DocFormer predictions on CORD: For ﬁle receipt 00044. Best if viewed digitally and in color.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 6,
+     "mode": "hybrid",
+     "score": 0.02761904761904762,
+     "bm25_score": 6.7426481544204755,
+     "cosine_similarity": 0.5903452634811401,
+     "bm25_rank": 15,
+     "dense_rank": 10,
+     "adjusted_rank_score": 0.02761904761904762
+    },
+    {
+     "chunk_id": "P004_V2_C00055",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 13,
+     "text": "(a) Ground Truth (b) DocFormer predictions Figure 9: DocFormer slightly bad predictions for 82250337 0338 testﬁle on FUNSD dataset: Based on the predictions on the right (b), we can see that DocFormer was able to classify most of the sequence correctly. However, if we look at the orange bounding boxes we can spot the errors. ”(Indicate Distributor’s Cost per Carton)” is tagged as Other text in ground-truth but DocFormer incorrectly classiﬁed part of the tokens as Question. Best if viewed digitally and in color.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 7,
+     "mode": "hybrid",
+     "score": 0.026988636363636364,
+     "bm25_score": 6.338350100669442,
+     "cosine_similarity": 0.6093235015869141,
+     "bm25_rank": 28,
+     "dense_rank": 4,
+     "adjusted_rank_score": 0.026988636363636364
+    },
+    {
+     "chunk_id": "P004_V2_C00054",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 12,
+     "text": "(a) Ground Truth (b) DocFormer predictions Figure 8: DocFormer perfect predictions for 82837252 testﬁle of FUNSD dataset: Left image shows GT and right image is the prediction made by DocFormer which perfectly matches with GT. Best viewed in color.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 8,
+     "mode": "hybrid",
+     "score": 0.026397515527950312,
+     "bm25_score": 6.46489214119071,
+     "cosine_similarity": 0.5909861922264099,
+     "bm25_rank": 24,
+     "dense_rank": 9,
+     "adjusted_rank_score": 0.026397515527950312
+    },
+    {
+     "chunk_id": "P004_V2_C00060",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 17,
+     "text": "(a) Ground Truth (left) and DocFormer predictions (right) Figure 14: DocFormer predictions on CORD: For ﬁle receipt 00072. Best if viewed digitally and in color. (a) Ground Truth (b) DocFormer predictions Figure 15: DocFormer perfect predictions on CORD dataset: Left image shows GT and right image is the prediction for ﬁle receipt 00004 made by DocFormer which perfectly matches with the GT despite the presence of distortion and background text.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 9,
+     "mode": "hybrid",
+     "score": 0.02631578947368421,
+     "bm25_score": 6.732377325294402,
+     "cosine_similarity": 0.5837723016738892,
+     "bm25_rank": 16,
+     "dense_rank": 16,
+     "adjusted_rank_score": 0.02631578947368421
+    },
+    {
+     "chunk_id": "P004_V2_C00062",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 19,
+     "text": "(a) Ground Truth (b) DocFormer predictions Figure 17: DocFormer Partially correct predictions on CORD dataset: Left image shows GT and right image is the prediction for ﬁle receipt 00085 made by DocFormer with a misclassiﬁcation of tokens of category SUBTOTAL with TOTAL items. This could be due to the rarity of SUBTOTAL tokens appearing below TOTAL tokens which DocFormer may not have encountered during training.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 10,
+     "mode": "hybrid",
+     "score": 0.026013513513513515,
+     "bm25_score": 6.537581995169781,
+     "cosine_similarity": 0.5848948359489441,
+     "bm25_rank": 20,
+     "dense_rank": 14,
+     "adjusted_rank_score": 0.026013513513513515
+    },
+    {
+     "chunk_id": "P004_V2_C00061",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 18,
+     "text": "(a) Ground Truth (b) DocFormer predictions Figure 16: DocFormer perfect predictions on CORD dataset: Left image shows GT and right image is the prediction for ﬁle receipt 00051 made by DocFormer which perfectly matches with GT. Note that the faded out text which is hard to OCR is correctly classiﬁed due to multi-modal self-attention features.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 11,
+     "mode": "hybrid",
+     "score": 0.025816993464052286,
+     "bm25_score": 6.28113839603669,
+     "cosine_similarity": 0.5921030044555664,
+     "bm25_rank": 30,
+     "dense_rank": 8,
+     "adjusted_rank_score": 0.025816993464052286
+    },
+    {
+     "chunk_id": "P004_V2_C00026",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4. Experiments",
+     "page": 5,
+     "text": "text and spatial DocFormer by pre-training DocFormer multi-modally but ﬁne-tuning with only text and spatial features. We do this to show the ﬂexibility of our model and show that during pretraining visual features were infused into DocFormer leading it to do better than pure text and spatial models.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 12,
+     "mode": "hybrid",
+     "score": 0.023973585989089864,
+     "bm25_score": 6.3870372248454474,
+     "cosine_similarity": 0.5754474401473999,
+     "bm25_rank": 26,
+     "dense_rank": 21,
+     "adjusted_rank_score": 0.023973585989089864
+    },
+    {
+     "chunk_id": "P009_V2_C00034",
+     "paper_id": "P009",
+     "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+     "section": "5.2. Downstream Evaluations",
+     "page": 6,
+     "text": "We report the results on FUNSD [18], CORD [34], RVL- CDIP [13], and DocVQA [33] in Table 3 and describe their respective settings in below. We also report the results on 7 datasets of DUE-Benchmark [2] in Table 2. Finetuning training details are available in Appendix D.6 and performance variance is available in Table 9 and Table 10. Note that for all downstream tasks, we use the original OCR annotations provided in the datasets. FUNSD (Form Understanding in Noisy Scanned Documents [18]) has 149 and 50 samples for train and test. We",
+     "source_url": "https://arxiv.org/abs/2212.02623",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+     "rank": 13,
+     "mode": "hybrid",
+     "score": 0.015873015873015872,
+     "bm25_score": 9.428740801502936,
+     "cosine_similarity": 0.5451182723045349,
+     "bm25_rank": 3,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.015873015873015872
+    },
+    {
+     "chunk_id": "P003_V2_C00049",
+     "paper_id": "P003",
+     "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+     "section": "5 CONCLUSION AND FUTURE WORK",
+     "page": 9,
+     "text": "label among ten pre-defined categories. The training and test sets contain 1,183 and 311 images, respectively. We fine-tune LayoutLMv3-Chinese for 100 epochs. The batch size is 16, and the learning rate is 5𝑒−5 with linear warmup over the first epoch. We report F1 scores for this task and report results in Table 4. The LayoutLMv3-Chinese shows superior performance on most metrics and achieves a SOTA mean F1 score of 99.21%. The results show that LayoutLMv3 significantly benefits the VIE task in Chinese.",
+     "source_url": "https://arxiv.org/abs/2204.08387",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "107b2d233c3fb40ed893654bb0796dc6c240492370e35c007d104581f4d6def6",
+     "rank": 14,
+     "mode": "hybrid",
+     "score": 0.015625,
+     "bm25_score": 9.356562219563695,
+     "cosine_similarity": 0.5075438618659973,
+     "bm25_rank": 4,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.015625
+    },
+    {
+     "chunk_id": "P012_V2_C00027",
+     "paper_id": "P012",
+     "title": "Nougat: Neural Optical Understanding for Academic Documents",
+     "section": "5 Results & Evaluation",
+     "page": 6,
+     "text": "model. For an example see Fig. 5 or go to Sec. B. The model focuses only on the important content relevant features of the page. The box around the equations is skipped. 5.1 Metrics We report the following metrics on our test set. Edit distance The edit distance, or Levenshtein distance [39], measures the number of character manipulations (insertions, deletions, substitutions) it takes to get from one string to another. In this work we consider the normalized edit distance, where we divide by the total number of characters. BLEU The BLEU [42] metric was originally introduced for measuring the quality of text that has been machinetranslated from one language to another. The metric computes a score based on the number of matching n-grams between the candidate and reference sentence. METEOR Another machine-translating metric with a focus on recall instead of precision, introduced in [43]. F-measure We also compute the F1-score and report the precision and recall. 6",
+     "source_url": "https://arxiv.org/abs/2308.13418",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "877a8c343ddb4d8137e62281ac5d129dba99f2f8aba8e79086aa8441a8bc0ed9",
+     "rank": 15,
+     "mode": "hybrid",
+     "score": 0.015384615384615385,
+     "bm25_score": 9.241128576009777,
+     "cosine_similarity": 0.491300493478775,
+     "bm25_rank": 5,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.015384615384615385
+    },
+    {
+     "chunk_id": "P014_V2_C00022",
+     "paper_id": "P014",
+     "title": "MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering",
+     "section": "4.1 Experimental Setups",
+     "page": 5,
+     "text": "experiments but replacing the initial checkpoint with MATCHA. See Lee et al. (2023) for more experimental details. Metrics. For ChartQA and PlotQA, following previous works (Masry et al., 2022; Methani et al., 2020; Lee et al., 2023), we use relaxed correctness (exact match but tolerating 5% of numerical error). For Chart-to-Text, we use BLEU4. For all Pix2Struct experiments, we use identical metrics introduced in Lee et al. (2023). Training and inference details. We save checkpoint every 200 steps and keep the checkpoint that produces the highest validation score. Following Lee et al. (2023), we finetune models on the ChartQA aug. and human sets together (i.e., one checkpoint for two sets) and use the checkpoint selected on human val set as the final checkpoint for testing. For PlotQA and Chart-to-Text, we train standalone models for v1, v2, Pew, and Statista sets. For pretraining, we use a batch size of 512 and max sequence length of 192. We pretrain for 100k steps and the final MATCHA checkpoint is selected at the 90k step (where the average exact match validation score is the highest). For downstream tasks finetuning, we use a batch size of 256 and max sequence length of 128. For ChartQA and Chart-to-Text we finetune for 10k steps and for PlotQA we finetune for 20k steps (since it is significantly larger).",
+     "source_url": "https://arxiv.org/abs/2212.09662",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "3443f324a90fa28f7a6153dd8cc7c033cc24d0c595fa31d6ee6065d9e94dd3b0",
+     "rank": 16,
+     "mode": "hybrid",
+     "score": 0.015151515151515152,
+     "bm25_score": 8.926281809513508,
+     "cosine_similarity": 0.5541607141494751,
+     "bm25_rank": 6,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.015151515151515152
+    },
+    {
+     "chunk_id": "P013_V2_C00031",
+     "paper_id": "P013",
+     "title": "Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding",
+     "section": "4.4. Documents",
+     "page": 6,
+     "text": "et al., 2021) achieves ANLS of 81 on DocVQA and 46.1 on InfographicVQA. This is in part due to the text-heavy nature of the data (especially DocVQA) where visual context plays a lesser role, and the more mature pretrained text-based encoders can do the heavy lifting. Common trends Overall, Pix2Struct outperforms Donut in all tasks, underscoring the effectiveness of our 7from the UCSF Industry Documents Library https:// www.industrydocuments.ucsf.edu 6",
+     "source_url": "https://arxiv.org/abs/2210.03347",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "31dcc8ffaa81aeeec5b41104c9e57ea4ca5cbaac3189143753ae4f7164ae2d58",
+     "rank": 17,
+     "mode": "hybrid",
+     "score": 0.014925373134328358,
+     "bm25_score": 0.0,
+     "cosine_similarity": 0.5931069850921631,
+     "bm25_rank": null,
+     "dense_rank": 7,
+     "adjusted_rank_score": 0.014925373134328358
+    },
+    {
+     "chunk_id": "P026_V2_C00032",
+     "paper_id": "P026",
+     "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+     "section": "5. Experiments",
+     "page": 7,
+     "text": "In this section, we report the results of training the proposed models on data derived from PubTables-1M. For TD, we train two models: DETR and Faster R-CNN. We report the results in Tab. 3. For table detection, DETR slightly outperforms Faster R-CNN on AP50 but signiﬁcantly outperforms on AP. We interpret this to mean that while both models are able to learn to detect tables, DETR precisely localizes tables much better than Faster R-CNN. For TSR and FA, we train three models: Faster R-CNN and DETR on the canonicalized data, and DETR on the original, non-canonical (NC) annotations (DETR-NC). We report the results using object detection metrics for the models trained on canonical data in Tab. 3, which measures performance jointly on TSR and FA, and report results for all models using TSR-only metrics in Tab. 4. For TSR only, we also evaluate DETR-NC on both the canonical and the original non-canonical test data. For assessing TSR performance, we report the table content accuracy metric (AccCont), which is the percentage of tables whose text content matches the ground truth exactly for every cell, as well as several metrics for partial table correctness, which use different strategies to give credit for correct cells when not all cells are correct. For partial correctness, we use the F-score of the standard adjacent cell",
+     "source_url": "https://arxiv.org/abs/2110.00061",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+     "rank": 18,
+     "mode": "hybrid",
+     "score": 0.014705882352941176,
+     "bm25_score": 8.688954359539824,
+     "cosine_similarity": 0.512275755405426,
+     "bm25_rank": 8,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.014705882352941176
+    },
+    {
+     "chunk_id": "P004_V2_C00032",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4.3. Entity Extraction Task",
+     "page": 6,
+     "text": "We report performance on two different entity extraction datasets: CORD Dataset [47]: consists of receipts. It deﬁnes 30 ﬁelds under 4 categories. The task is to label each word to the right ﬁeld. The evaluation metric is entity-level F1. We use the provided OCR annotations and bounding boxes for ﬁne-tuning (Table 3). DocFormer -base achieves 96.33% F1 on this dataset besting all prior *-base and virtually all *-large variants tying with TILT-large [41] which has higher number of parameters. DocFormer -large achieves 96.99% besting all other *-large variants achieving SOTA. Kleister-NDA [17]: dataset consists of legal NDA documents. The task with Kleister-NDA data is to extract the values of four ﬁxed labels. The approach needs to learn to ignore unrelated text. This dataset is challenging since it",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 19,
+     "mode": "hybrid",
+     "score": 0.014492753623188406,
+     "bm25_score": 8.589839923651926,
+     "cosine_similarity": 0.5271391868591309,
+     "bm25_rank": 9,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.014492753623188406
+    },
+    {
+     "chunk_id": "P003_V2_C00030",
+     "paper_id": "P003",
+     "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+     "section": "3.3 Fine-tuning on Multimodal Tasks",
+     "page": 6,
+     "text": "and use heuristics to find given answers in the extracted text as in LayoutLMv2. We fine-tune LayoutLMv3BASE for 100,000 steps with a batch size of 128, a learning rate of 3𝑒−5, and a warmup ratio of 0.048. For LayoutLMv3LARGE, the step size, batch size, learning rate and warmup ratio are 200,000, 32, 1𝑒−5, and 0.1, respectively. We report the commonly-used edit distance-based metric ANLS (also known as Average Normalized Levenshtein Similarity). The LayoutLMv3BASE improves the ANLS score of LayoutLMv2BASE from 78.08 to 78.76, with much simpler image embedding (i.e., from ResNeXt101-FPN to Linear embedding). The LayoutLMv3LARGE further gains an absolute ANLS score of 4.61 over LayoutLMv3BASE. The results show that LayoutLMv3 is effective for the document visual question answering task. 3.4",
+     "source_url": "https://arxiv.org/abs/2204.08387",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "107b2d233c3fb40ed893654bb0796dc6c240492370e35c007d104581f4d6def6",
+     "rank": 20,
+     "mode": "hybrid",
+     "score": 0.014084507042253521,
+     "bm25_score": 8.02515056837,
+     "cosine_similarity": 0.5069020390510559,
+     "bm25_rank": 11,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.014084507042253521
+    },
+    {
+     "chunk_id": "P004_V2_C00025",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4. Experiments",
+     "page": 5,
+     "text": "DocFormer: Vision and Language Transformer 1st layer Text tokens ... CLS Customer [Mask] Number 23878 City SF Bounding boxes spatial embedding ... (0,0)1 (x,y)2 (x,y)3 (x,y)4 (x,y)5 (x,y)511 (x,y)512 Visual tokens ... V1 V2 V3 V4 V5 V511 V512 Linear layer extractor feature Image OCR Figure 3: DocFormer pre-training methodology. High level overview. Note: First bounding box token corresponding to [CLS], is meant for entire page coordinates. phasize the importance of warm-up steps and learning rate scale. We found that these settings have a non-trivial impact on pre-training result as well as downstream task performance. We used Pytorch [40] and the Huggingface library [52]. Models: We employ the commonly used terminology for transformer encoder models - base with 12 transformer layers (768 hidden state and 12 attention heads) and large with 24 transformer layers (1024 hidden state and 16 attention heads). We show that DocFormer -base gets SOTA for three of the 4 tasks beating even large models and for the 4th task is close to a large model. In addition to the multi-modal DocFormer , we also present a text and spatial DocFormer by pre-training DocFormer multi-modally but ﬁne-tuning with only text and spatial features. We do this to show the ﬂexibility of our model and show that during pretraining visual features were infused into DocFormer leading it to",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 21,
+     "mode": "hybrid",
+     "score": 0.014084507042253521,
+     "bm25_score": 6.0794831118009025,
+     "cosine_similarity": 0.5897010564804077,
+     "bm25_rank": null,
+     "dense_rank": 11,
+     "adjusted_rank_score": 0.014084507042253521
+    },
+    {
+     "chunk_id": "P004_V2_C00057",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 15,
+     "text": "(a) Example FUNSD document with Ground Truth overlays (b) DocFormer prediction self-attention heatmap (last encoder layer, 2nd head). DocFormer has up to 512 tokens in each layer. Each point on the image shows the strength of attention from a token on the y-axis to a token on the x-axis. The bluer colors show more attention and the red less attention. Figure 11: DocFormer learns repetition and regularity: the yellow and purple boxes in the left ﬁgure matches the yellow and purple boxes in the right ﬁgure. The OCR is not in reading order. Hence the six occurrences of “DIVISION” appear together in front (among the top 25) - yellow box in Figure b) and they correspond to the yellow boxes in Figure a). Similarly, the purple box in Figure b) corresponds to the purple boxes in Figure a). DocFormer is able to pick up such repetitions as strong self-attention signals (blue colored pixels in the right self-attention ﬁgure) that help the model solve the task. This example shows that regular indentation and spacing help DocFormer understand the form better just as they would help humans parse a form. The orange boxed region in the heatmap also shows strong self-attention. We think that is due to DocFormer representing the blob of text as a single paragraph (in this case, as background",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 22,
+     "mode": "hybrid",
+     "score": 0.013888888888888888,
+     "bm25_score": 6.102223296862321,
+     "cosine_similarity": 0.5862945318222046,
+     "bm25_rank": null,
+     "dense_rank": 12,
+     "adjusted_rank_score": 0.013888888888888888
+    },
+    {
+     "chunk_id": "P017_V2_C00036",
+     "paper_id": "P017",
+     "title": "DocLLM: A layout-aware generative language model for multimodal document understanding",
+     "section": "4.3 Downstream Evaluation",
+     "page": 8,
+     "text": "tend to change more often in production. We specifically isolate DocVQA, KLC, and BizDocs for STDD evaluation in order to (1) exclude at least one dataset per task from SFT when possible, (2) leave enough datapoints per task in the training split of the instruction-tuning data, (3) avoid data leakage (certain datasets were obtained from the same sources), and (4) benchmark models on popular yet challenging datasets when possible. Due to the high cost of instruction-tuning, we were not able to run additional experiments with different held-out datasets. Baselines. In SDDS and STDD, we benchmark DocLLM against comparably-sized and SOTA LLMs using Zero- Shot (ZS) prompts that contain the text extracted from each document using an OCR engine (excluding the spatial information) [4, 42]. In SDDS, we also report numbers from recent DocAI LLMs evaluated in a similar setting [31, 32]. 4https://huggingface.co/docs/accelerate 8",
+     "source_url": "https://arxiv.org/abs/2401.00908",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a4ed0ec31c1407707ffee631a2c49fc651d79c16e68816788db99212174f5f0b",
+     "rank": 23,
+     "mode": "hybrid",
+     "score": 0.013888888888888888,
+     "bm25_score": 7.810597591102508,
+     "cosine_similarity": 0.5534824132919312,
+     "bm25_rank": 12,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013888888888888888
+    },
+    {
+     "chunk_id": "P001_V2_C00020",
+     "paper_id": "P001",
+     "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+     "section": "3.2 Fine-tuning Dataset",
+     "page": 4,
+     "text": "The FUNSD Dataset. We evaluate our approach on the FUNSD dataset for form understanding in noisy scanned documents. This dataset includes 199 real, fully annotated, scanned forms with 9,707 semantic entities and 31,485 words. These forms are organized as a list of semantic entities that are interlinked. Each semantic entity comprises a unique identifier, a label (i.e., question, answer, header, or other), a bounding box, a list of links with other entities, and a list of words. The dataset is split into 149 training samples and 50 testing samples. We adopt the word-level F1 score as the evaluation metric. The SROIE Dataset. We also evaluate our model on the SROIE dataset for receipt information extraction (Task 3). The dataset contains 626 receipts for training and 347 receipts for testing. Each receipt is organized as a list of text lines with bounding boxes. Each receipt is labeled with four types of entities which are {company, date, address, total}. The evaluation metric is the exact match of the entity recognition results in the F1 score. The RVL-CDIP Dataset. The RVL-CDIP dataset consists of 400,000 grayscale images in 16 classes, with 25,000 images per class. There are 320,000 training images, 40,000 validation images, and 40,000 test images. The images are resized, so their largest dimension does not exceed 1,000 pixels. The 16 classes",
+     "source_url": "https://arxiv.org/abs/1912.13318",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "b3ad1d84ec202b6a7199f796992643ff42139672f64cf1376442a790167fd308",
+     "rank": 24,
+     "mode": "hybrid",
+     "score": 0.0136986301369863,
+     "bm25_score": 7.221465385543432,
+     "cosine_similarity": 0.5056477785110474,
+     "bm25_rank": 13,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.0136986301369863
+    },
+    {
+     "chunk_id": "P004_V2_C00056",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 14,
+     "text": "(a) Ground Truth (b) DocFormer predictions Figure 10: DocFormer slightly bad predictions for 87528380 testﬁle on FUNSD dataset: Here, we focus the readers attention on two speciﬁc scenarios: FUNSD dataset has been known to have ground-truth annotation issues. We ﬁnd on the left image the orange highlighted box ”8650” is incorrectly annotated in GT as ”other” text, however DocFormer correctly predicts it as ”answer” token for the question ”total”. Scenario 2: The orange highlighted boxes on the right image are tokens which are actually sub-headers but DocFormer mis-classiﬁes as ”question” tokens. In this case, DocFormer likely gave more weight-age to language features and not so much to visual features and so ended up mis-classifying. We would like to point out that this is an ambiguous example as the language in mis-classiﬁed regions do look like ”questions”. Best viewed in color.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 25,
+     "mode": "hybrid",
+     "score": 0.0136986301369863,
+     "bm25_score": 6.177215294393647,
+     "cosine_similarity": 0.5861876606941223,
+     "bm25_rank": null,
+     "dense_rank": 13,
+     "adjusted_rank_score": 0.0136986301369863
+    },
+    {
+     "chunk_id": "P030_V2_C00017",
+     "paper_id": "P030",
+     "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+     "section": "3.1 BENCHMARK DESIGN",
+     "page": 4,
+     "text": "a high-quality proprietary vision-language model (Anthropic, 2024). In total, we collect 1,000 document pages per topic, which we associate with 100 queries extensively filtered for quality and relevance by human annotators. The corpus topics are intentionally specific to maximize syntactic proximity between documents, creating more challenging retrieval tasks and covering an array of orthogonal domains (Table 1). 2 Evaluation Metrics. We evaluate performance on our benchmark (Requirement R1) using standard metrics from the retrieval literature (nDCG, Recall@K, MRR). We report nDCG@5 values as the main performance metric in this work and release the complete sets of results along with the models3. 2Answers are generated alongside queries to (1) ground queries and improve their quality and (2) provide resources to foster future work. 3https://huggingface.co/vidore 4",
+     "source_url": "https://arxiv.org/abs/2407.01449",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "46c8df88bd8d501ad35b4bfa6e27de6cd27d7f73cbd2739ecb935f15cc948e72",
+     "rank": 26,
+     "mode": "hybrid",
+     "score": 0.013513513513513514,
+     "bm25_score": 6.950338238898803,
+     "cosine_similarity": 0.5015729665756226,
+     "bm25_rank": 14,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013513513513513514
+    },
+    {
+     "chunk_id": "P004_V2_C00058",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 15,
+     "text": "as they would help humans parse a form. The orange boxed region in the heatmap also shows strong self-attention. We think that is due to DocFormer representing the blob of text as a single paragraph (in this case, as background text). Best viewed digitally and in color.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 27,
+     "mode": "hybrid",
+     "score": 0.013333333333333334,
+     "bm25_score": 4.755144409771598,
+     "cosine_similarity": 0.5847914218902588,
+     "bm25_rank": null,
+     "dense_rank": 15,
+     "adjusted_rank_score": 0.013333333333333334
+    },
+    {
+     "chunk_id": "P018_V2_C00016",
+     "paper_id": "P018",
+     "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+     "section": "Experiment",
+     "page": 5,
+     "text": "Table 1: Comparison with ocr-free methods on DUE-Benchmark. Model DocVQA InfoVQA DeepForm KLC WTQ TabFact Dessurt 63.2 - - - - - Donut 67.5 11.6 61.6 30.0 18.8 54.6 Pix2Structbase 72.1 38.2 - - - - mPLUG-DocOwl 62.2 38.2 42.6 30.3 26.9 60.2 Table 2: Comparison with ocr-free methods on chart, natural image and webpage understanding. Model ChartQA TextVQA TextCaps VisualMRC Donut 41.8 43.5 74.4 93.91 Pix2Structbase 56.0 - 88.0 - mPLUG-DocOwl 57.4 52.6 111.9 188.8 Data Collection To comprehensively evaluate the model’s abilities, we consider five scenarios to construct our evaluation dataset, including table (TabFact [Chen et al., 2020]), chart (ChartQA [Masry et al., 2022]), document (DocVQA [Mathew et al., 2021]), natural image (TextVQA [Singh et al., 2019]) and webpage (VisualMRC [Tanaka et al., 2021]). Specifically, for each dataset, we sample 20 images from the test split. For 10 of these images, we adopt a raw question as the instruction. While for the other 10, we ask annotators to write instructions requiring stronger capabilities like summarization, inference, and calculation. In total, we obtain 100 test samples. Human Evaluation Following the rating criteria proposed in Self-Instruct [Wang et al., 2022], we perform the human evaluation to score the model’s responses, where A > B > C > D and A represents ‘correct and satisfying response’, B means ‘acceptable response with",
+     "source_url": "https://arxiv.org/abs/2307.02499",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+     "rank": 28,
+     "mode": "hybrid",
+     "score": 0.012987012987012988,
+     "bm25_score": 4.310623798316992,
+     "cosine_similarity": 0.5822519063949585,
+     "bm25_rank": null,
+     "dense_rank": 17,
+     "adjusted_rank_score": 0.012987012987012988
+    },
+    {
+     "chunk_id": "P021_V2_C00047",
+     "paper_id": "P021",
+     "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+     "section": "3.2.7 Visual Agent",
+     "page": 13,
+     "text": "the AITZ task (Zhang et al., 2024b), which constructs a core clean test set derived from AITW (Rawles et al., 2024b). Based on common operation patterns of phone, we define actions such as tap, input and swipe (Rawles et al., 2024b) for Qwen2-VL to interact with on-screen icons for task completion. For example, when Qwen2-VL is tasked with finding a pizza restaurant nearby by Google Maps, it should input \"pizza\" in the search term, swipe to select the appropriate restaurant, and tap the corresponding link. Following the AITZ setting, we report both type match (correctness of tap, input, or swipe) and exact match (correctness of tap location, input text, or swipe direction). With the support of grounding capability on UI, Qwen2-VL surpasses GPT-4 and previous SoTA (Zhang et al., 2024b; Zhan and Zhang, 2023). Robotic Control: we evaluate Qwen2-VL on the ALFRED task (Shridhar et al., 2020a) in AI2THOR (Kolve et al., 2017). The task requires agent to perform complex household tasks, such as toasting bread and slicing an apple to prepare a meal. To work in the virtual environment, we define high-level actions (GotoLocation, Pickup, PutDown, Open, Close, Clean, Heat, Cool, Slice) (Shridhar et al., 2020b) as the action set. Moreover, agent needs to localize objects for manipulation (e.g., it can only pick up an apple if the apple",
+     "source_url": "https://arxiv.org/abs/2409.12191",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "3c000ed39257af2dc0532dc8b4a0b2e235dfd646e5debaf1cb0e577d79272189",
+     "rank": 29,
+     "mode": "hybrid",
+     "score": 0.012987012987012988,
+     "bm25_score": 6.683680169885755,
+     "cosine_similarity": 0.43048954010009766,
+     "bm25_rank": 17,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.012987012987012988
+    },
+    {
+     "chunk_id": "P015_V2_C00027",
+     "paper_id": "P015",
+     "title": "DePlot: One-shot visual language reasoning by plot-to-table translation",
+     "section": "5.1 Experimental Setup",
+     "page": 6,
+     "text": "MATCHA pretraining as introduced in Liu et al. (2023a). In DEPLOT inference we set temperature to 0 (so the output is deterministic). For LLM prompting, in all cases we use temperature of 0.4. Datasets and metrics. We evaluate on two chart/- plot question answering benchmarks ChartQA (Masry et al., 2022) and PlotQA (Methani et al., 2020). ChartQA contains two sets: augmented (aug.) and human where the augmented set is synthetically generated and the human set is human written. Human written queries usually are more diverse and complex, requiring more reasoning while synthetic questions are usually highly templatic. PlotQA is purely synthetic. It contains v1 & v2 sets where v1 is mostly extractive questions and v2 focuses more on numerical reasoning. Both RNSS and RMSF1 are used for evaluating plot-to-table translation (though we have argued that RMSF1 is the more informative metric). Following Masry et al. (2022); Methani et al. (2020), exact match accuracy with 5% tolerance on numerical error is used to report all QA numbers. We list data statistics of plot-to-table training in Table 2. Note that the plot-table pairs are only from ChartQA and PlotQA training sets (not their validation/test sets). The statistics of PlotQA and ChartQA test data are listed in Table 3. Note that we are also using plot-table pairs from the PlotQA test set for",
+     "source_url": "https://arxiv.org/abs/2212.10505",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "be4c57b90d1fa2c8290592b2a791906df99085809c33c7d0863ed2168f25261d",
+     "rank": 30,
+     "mode": "hybrid",
+     "score": 0.01282051282051282,
+     "bm25_score": 6.663234002097479,
+     "cosine_similarity": 0.5261179208755493,
+     "bm25_rank": 18,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.01282051282051282
+    }
+   ]
+  }
+ ],
+ "candidate_units": [
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00051",
+   "section": "6.7. CORD Visualizations",
+   "page": 10,
+   "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+   "start_char": 0,
+   "end_char": 238,
+   "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+   "evidence_id": "P004_E01"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07).",
+   "start_char": 234,
+   "end_char": 448,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E02"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages.",
+   "start_char": 303,
+   "end_char": 525,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E03"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00050",
+   "section": "6.6. FUNSD Vizualizations",
+   "page": 10,
+   "text": "DocFormer achieves state-of-the-art performance of 83.34% F1-score (see Section 4.1) on FUNSD [18] dataset amongst other multi-modal models its size. In this subsection we look at more visualizations by DocFormer on the test-set.",
+   "start_char": 0,
+   "end_char": 229,
+   "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+   "evidence_id": "P004_E04"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "We focus on the semantic entity-labeling task (i.e., group tokens which belong to the same class). We measure entity-level performance using F1 score shown in Table 1.",
+   "start_char": 135,
+   "end_char": 302,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E05"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "Story repeats for DocFormer -large inspite of it trained only with 5M pages. FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+   "start_char": 449,
+   "end_char": 628,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E06"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+   "start_char": 526,
+   "end_char": 628,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E07"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00050",
+   "section": "6.6. FUNSD Vizualizations",
+   "page": 10,
+   "text": "In this subsection we look at more visualizations by DocFormer on the test-set. One important aspect of this VDU we would like to mention is the OCR is not in human reading-order.",
+   "start_char": 150,
+   "end_char": 329,
+   "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+   "evidence_id": "P004_E08"
+  }
+ ],
+ "selected_units": [
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00051",
+   "section": "6.7. CORD Visualizations",
+   "page": 10,
+   "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+   "start_char": 0,
+   "end_char": 238,
+   "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+   "evidence_id": "P004_E01"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07).",
+   "start_char": 234,
+   "end_char": 448,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E02"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages.",
+   "start_char": 303,
+   "end_char": 525,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E03"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00050",
+   "section": "6.6. FUNSD Vizualizations",
+   "page": 10,
+   "text": "DocFormer achieves state-of-the-art performance of 83.34% F1-score (see Section 4.1) on FUNSD [18] dataset amongst other multi-modal models its size. In this subsection we look at more visualizations by DocFormer on the test-set.",
+   "start_char": 0,
+   "end_char": 229,
+   "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+   "evidence_id": "P004_E04"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "We focus on the semantic entity-labeling task (i.e., group tokens which belong to the same class). We measure entity-level performance using F1 score shown in Table 1.",
+   "start_char": 135,
+   "end_char": 302,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E05"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "Story repeats for DocFormer -large inspite of it trained only with 5M pages. FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+   "start_char": 449,
+   "end_char": 628,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E06"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00027",
+   "section": "4.1. Sequence Labeling Task",
+   "page": 5,
+   "text": "FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+   "start_char": 526,
+   "end_char": 628,
+   "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+   "evidence_id": "P004_E07"
+  },
+  {
+   "paper_id": "P004",
+   "title": "DocFormer: End-to-End Transformer for Document Understanding",
+   "chunk_id": "P004_V2_C00050",
+   "section": "6.6. FUNSD Vizualizations",
+   "page": 10,
+   "text": "In this subsection we look at more visualizations by DocFormer on the test-set. One important aspect of this VDU we would like to mention is the OCR is not in human reading-order.",
+   "start_char": 150,
+   "end_char": 329,
+   "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+   "evidence_id": "P004_E08"
+  }
+ ],
+ "attempts": [
+  {
+   "raw_generation": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+   "input_tokens": 562,
+   "output_tokens": 23,
+   "hit_token_cap": false,
+   "generation_seconds": 2.436,
+   "prompt_sha256": "66da24ebb93095f1d378ab9484e63e5300c285d5c5f151414c51858e6504a678",
+   "paper_id": "P004",
+   "attempt": 1,
+   "checks": [
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07).",
+       "start_char": 234,
+       "end_char": 448,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0006886102491989732,
+      "entailment": 0.00013986069825477898,
+      "neutral": 0.9991716146469116
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages.",
+       "start_char": 303,
+       "end_char": 525,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0007017686730250716,
+      "entailment": 0.00013344518083613366,
+      "neutral": 0.9991648197174072
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00050",
+       "section": "6.6. FUNSD Vizualizations",
+       "page": 10,
+       "text": "DocFormer achieves state-of-the-art performance of 83.34% F1-score (see Section 4.1) on FUNSD [18] dataset amongst other multi-modal models its size. In this subsection we look at more visualizations by DocFormer on the test-set.",
+       "start_char": 0,
+       "end_char": 229,
+       "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+       "evidence_id": "P004_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0008144443272612989,
+      "entailment": 0.0021412132773548365,
+      "neutral": 0.9970443844795227
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "We focus on the semantic entity-labeling task (i.e., group tokens which belong to the same class). We measure entity-level performance using F1 score shown in Table 1.",
+       "start_char": 135,
+       "end_char": 302,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "Story repeats for DocFormer -large inspite of it trained only with 5M pages. FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+       "start_char": 449,
+       "end_char": 628,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+       "start_char": 526,
+       "end_char": 628,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00050",
+       "section": "6.6. FUNSD Vizualizations",
+       "page": 10,
+       "text": "In this subsection we look at more visualizations by DocFormer on the test-set. One important aspect of this VDU we would like to mention is the OCR is not in human reading-order.",
+       "start_char": 150,
+       "end_char": 329,
+       "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+       "evidence_id": "P004_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07).",
+       "start_char": 234,
+       "end_char": 448,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.014770114794373512,
+      "entailment": 0.00027000007685273886,
+      "neutral": 0.9849597811698914
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages.",
+       "start_char": 303,
+       "end_char": 525,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.009903313592076302,
+      "entailment": 0.00034504945506341755,
+      "neutral": 0.9897516965866089
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00050",
+       "section": "6.6. FUNSD Vizualizations",
+       "page": 10,
+       "text": "DocFormer achieves state-of-the-art performance of 83.34% F1-score (see Section 4.1) on FUNSD [18] dataset amongst other multi-modal models its size. In this subsection we look at more visualizations by DocFormer on the test-set.",
+       "start_char": 0,
+       "end_char": 229,
+       "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+       "evidence_id": "P004_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.013367319479584694,
+      "entailment": 0.001063953386619687,
+      "neutral": 0.9855687022209167
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "We focus on the semantic entity-labeling task (i.e., group tokens which belong to the same class). We measure entity-level performance using F1 score shown in Table 1.",
+       "start_char": 135,
+       "end_char": 302,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "Story repeats for DocFormer -large inspite of it trained only with 5M pages. FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+       "start_char": 449,
+       "end_char": 628,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+       "start_char": 526,
+       "end_char": 628,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E01",
+      "P004_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00051",
+       "section": "6.7. CORD Visualizations",
+       "page": 10,
+       "text": "DocFormer matches the state-of-the-art performance of 96.33% F1-score on CORD [47] dataset (previous state-ofthe-art model TILT-large consists of 780M parameters almost 4x the size of DocFormer ). Please see Section 4.3 in the main paper.",
+       "start_char": 0,
+       "end_char": 238,
+       "source_chunk_sha256": "874e779eb1c6b5c829055513f9cc39f8402dd5d5d919cc1030287e7344c05829",
+       "evidence_id": "P004_E01"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00050",
+       "section": "6.6. FUNSD Vizualizations",
+       "page": 10,
+       "text": "In this subsection we look at more visualizations by DocFormer on the test-set. One important aspect of this VDU we would like to mention is the OCR is not in human reading-order.",
+       "start_char": 150,
+       "end_char": 329,
+       "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+       "evidence_id": "P004_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E02",
+      "P004_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07).",
+       "start_char": 234,
+       "end_char": 448,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E02"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages.",
+       "start_char": 303,
+       "end_char": 525,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00023688415240030736,
+      "entailment": 0.00018056102271657437,
+      "neutral": 0.9995825886726379
+     }
+    },
+    {
+     "claim": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+     "evidence_ids": [
+      "P004_E02",
+      "P004_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00027",
+       "section": "4.1. Sequence Labeling Task",
+       "page": 5,
+       "text": "We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07).",
+       "start_char": 234,
+       "end_char": 448,
+       "source_chunk_sha256": "aee26a27c1cd6b7438c68f189bb88f437b28df1e8b7db8c166410e42d43d5571",
+       "evidence_id": "P004_E02"
+      },
+      {
+       "paper_id": "P004",
+       "title": "DocFormer: End-to-End Transformer for Document Understanding",
+       "chunk_id": "P004_V2_C00050",
+       "section": "6.6. FUNSD Vizualizations",
+       "page": 10,
+       "text": "DocFormer achieves state-of-the-art performance of 83.34% F1-score (see Section 4.1) on FUNSD [18] dataset amongst other multi-modal models its size. In this subsection we look at more visualizations by DocFormer on the test-set.",
+       "start_char": 0,
+       "end_char": 229,
+       "source_chunk_sha256": "b6c170990cc45b285bd475bb994ec70cda12b92654b70418682a989cae47c265",
+       "evidence_id": "P004_E04"
+      }
+     ],
+     "accepted": true,
+     "reason": "nli_pass",
+     "scores": {
+      "contradiction": 0.00013855546421837062,
+      "entailment": 0.9944463968276978,
+      "neutral": 0.005415026564151049
+     }
+    }
+   ],
+   "status": "accepted"
+  }
+ ],
+ "claims": [
+  {
+   "text": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark.",
+   "evidence_ids": [
+    "P004_E02",
+    "P004_E04"
+   ]
+  }
+ ],
+ "human_verified": false,
+ "section_labels_reviewed": false,
+ "automated_support_check_passed": true,
+ "status": "answered",
+ "reason": "automatic_support_checks_passed",
+ "answer": "DocFormer reports an 83.34% entity-level F1 score on the FUNSD benchmark. [P004, 4.1. Sequence Labeling Task, p. 5; P004_V2_C00027] [P004, 6.6. FUNSD Vizualizations, p. 10; P004_V2_C00050]",
+ "elapsed_seconds": 2.724,
+ "question_id": "Q39"
+}

@@ -1,0 +1,2074 @@
+{
+ "question": "What annotation categories and relationships does FUNSD provide?",
+ "paper_ids": null,
+ "config": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "min_cosine": 0.55,
+  "threshold_calibrated": false,
+  "max_input_tokens": 4096,
+  "max_new_tokens": 180,
+  "decoding": "greedy; do_sample=False",
+  "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+  "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+  "gpu": null,
+  "versions": {},
+  "index_build_versions": {
+   "numpy": "2.4.6",
+   "faiss-cpu": "1.10.0",
+   "sentence-transformers": "3.4.1",
+   "transformers": "4.48.3",
+   "torch": "2.14.1+cpu"
+  },
+  "pipeline": "baseline_v4 reconstruction (phase2_rag/rag_v4.py); retry prompt reconstructed, unverified",
+  "verifier_model": "cross-encoder/nli-deberta-v3-base",
+  "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "nli_threshold": 0.8,
+  "nli_threshold_calibrated": false,
+  "max_attempts": 2,
+  "retrieval_section_boost": 1.15,
+  "comparison_retrieval": "per-paper aspect query",
+  "max_claims": 3,
+  "max_words_per_claim": 60,
+  "max_candidate_units": 32,
+  "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+  "dependency_versions": {},
+  "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+  "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged",
+  "reconstruction": "phase2_rag/rag_v4.py (see docs/RAG_V4_RECONSTRUCTION.md)",
+  "system": "base",
+  "precision": "float16",
+  "adapter": null,
+  "adapter_sha256": null,
+  "split": "test"
+ },
+ "retrieval": [
+  {
+   "paper_id": null,
+   "retrieval_query": "What annotation categories and relationships does FUNSD provide?",
+   "candidates": [
+    {
+     "chunk_id": "P006_V2_C00021",
+     "paper_id": "P006",
+     "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+     "section": "Related Work",
+     "page": 5,
+     "text": "(a) An example of FUNSD EE task. (b) An example of CORD EL task. Figure 5: Examples of EE and EL tasks. In (a), the colored blocks represent key entities. In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix. Table 2: Tasks and the number of images for each dataset. of the EL task: grouping menu entities, such as its name, unit price, amount, and price. Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al. 2019), CORD (Park et al. 2019), and SciTSR (Chi et al. 2019). Details of the benchmarks can be found in Appendix. Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples. In SROIE∗, CORD, and SciTSR, the text blocks are serialized in reading orders. To reﬂect the real scenario that does not contain perfect",
+     "source_url": "https://arxiv.org/abs/2108.04539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "e8c68991e909aeb84f2fe7249d712444cf1e048e34bfc9ef32246fd6911a3c38",
+     "rank": 1,
+     "mode": "hybrid",
+     "score": 0.032266458495966696,
+     "bm25_score": 10.7715426381292,
+     "cosine_similarity": 0.7067006826400757,
+     "bm25_rank": 1,
+     "dense_rank": 3,
+     "adjusted_rank_score": 0.032266458495966696
+    },
+    {
+     "chunk_id": "P003_V2_C00026",
+     "paper_id": "P003",
+     "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+     "section": "3.3 Fine-tuning on Multimodal Tasks",
+     "page": 5,
+     "text": "require extracting and structuring forms and receipts’ textual content. The tasks are a sequence labeling problem aiming to tag each word with a label. We predict the label of the last hidden state of each text token with a linear layer and an MLP classifier for form and receipt understanding tasks, respectively. We conduct experiments on the FUNSD dataset and the CORD dataset. The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16]. The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities. We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”. The training and test splits contain 149 and 50 samples, respectively. CORD [39] is a receipt key information extraction dataset with 30 semantic labels defined under 4 categories. It contains 1,000 receipts of 800 training, 100 validation, and 100 test examples. We use officially-provided images and OCR annotations. We fine-tune LayoutLMv3 for 1,000",
+     "source_url": "https://arxiv.org/abs/2204.08387",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "107b2d233c3fb40ed893654bb0796dc6c240492370e35c007d104581f4d6def6",
+     "rank": 2,
+     "mode": "hybrid",
+     "score": 0.03125763125763126,
+     "bm25_score": 8.468606477103604,
+     "cosine_similarity": 0.700084388256073,
+     "bm25_rank": 3,
+     "dense_rank": 5,
+     "adjusted_rank_score": 0.03125763125763126
+    },
+    {
+     "chunk_id": "P007_V2_C00020",
+     "paper_id": "P007",
+     "title": "StructuralLM: Structural Pre-training for Form Understanding",
+     "section": "3.2 Fine-tuning on Form Understanding",
+     "page": 5,
+     "text": "We experiment with ﬁne-tuning StructuralLM on several downstream document image understanding tasks, especially form understanding tasks. The FUNSD(Jaume et al., 2019) is a dataset for form understanding. It includes 199 real, fully annotated, scanned forms with 9,707 semantic entities and 31,485 words. The 199 scanned forms are split into 149 for training and 50 for testing. The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling. Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other. Following the previous works, we also use the word-level F1 score as the evaluation metric. We ﬁne-tune the pre-trained StructuralLM on the FUNSD training set for 25 epochs. We set the batch size to 4, the learning rate to 1e-5. The other hyperparameters are kept the same as pre-training. Table 1 presents the experimental results on the FUNSD test set. StructuralLM achieves better performance than all pre-training models. First, we compare the StructuralLM model with two SOTA text-only pre-trained models: BERT and RoBERTa(Liu et al., 2019b). RoBERTa outperforms the BERT model by a large margin in terms of the BASE and LARGE settings. Compared with the text-only models, the text+layout model LayoutLM brings signiﬁcant performance improvement. The best performance is",
+     "source_url": "https://arxiv.org/abs/2105.11210",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+     "rank": 3,
+     "mode": "hybrid",
+     "score": 0.028577260665441927,
+     "bm25_score": 7.616123036131886,
+     "cosine_similarity": 0.6897083520889282,
+     "bm25_rank": 11,
+     "dense_rank": 9,
+     "adjusted_rank_score": 0.028577260665441927
+    },
+    {
+     "chunk_id": "P027_V2_C00021",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "Discussion",
+     "page": 2,
+     "text": "sections. A. Layout categories The structured XML representation of the articles in the PMCOA dataset contains many different categories of nodes, which are difﬁcult, even for humans, to distinguish based only on document images. We aggregated the categories of the nodes in the XML into the document layout categories shown in Table I, based on the following considerations: • The differences between the categories are distinctive and intuitive for a visual model to capture learnable patterns. • The categories are commonly found in documents in various domains. • The categories cover most elements that are important for downstream studies, such as text classiﬁcation, entity recognition, ﬁgure/table understanding, etc. B. Annotation algorithms Our annotation algorithm matches PDF elements (see Section III-B2) to the XML nodes. Then, the bounding box 2https://dtd.nlm.nih.gov TABLE I: Categories of document layout included in PubLayNet. Document layout category XML category Text author, author afﬁliation; paper information; copyright information; abstract; paragraph in main text, footnote, and appendix; ﬁgure & table caption; table footnote Title article title, standalone (sub)section titlea, standalone ﬁgure & table labelb List listc Table main body of table Figure main body of ﬁgured a When a section title is inline with the leading text of the section, it is labeled as part of the text, but not as a title. b When a ﬁgure/table label",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 4,
+     "mode": "hybrid",
+     "score": 0.028474711270410194,
+     "bm25_score": 10.39977282932454,
+     "cosine_similarity": 0.6590902805328369,
+     "bm25_rank": 2,
+     "dense_rank": 21,
+     "adjusted_rank_score": 0.028474711270410194
+    },
+    {
+     "chunk_id": "P029_V2_C00028",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "INTRODUCTION",
+     "page": 2,
+     "text": "of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community. It distinguishes itself in the following aspects: (1) Human Annotation: In contrast to PubLayNet and DocBank, we relied on human annotation instead of automation approaches to generate the data set. (2) Large Layout Variability: We include diverse and complex layouts from a large variety of public sources. (3) Detailed Label Set: We define 11 class labels to distinguish layout features in high detail. PubLayNet provides 5 labels; DocBank provides 13, although not a superset of ours. (4) Redundant Annotations: A fraction of the pages in the DocLayNet data set carry more than one human annotation. 1https://developer.ibm.com/exchanges/data/all/doclaynet This enables experimentation with annotation uncertainty and quality control analysis. (5) Pre-defined Train-, Test- & Validation-set: Like DocBank, we provide fixed train-, test- & validation-sets to ensure proportional representation of the class-labels. Further, we prevent leakage of unique layouts across sets, which has a large effect on model accuracy scores. All aspects outlined above are detailed in Section 3. In Section 4, we will elaborate on how we designed and executed this large-scale human annotation campaign. We will also share key insights and lessons learned that might prove helpful for",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 5,
+     "mode": "hybrid",
+     "score": 0.026992753623188405,
+     "bm25_score": 7.676497717871766,
+     "cosine_similarity": 0.6604067087173462,
+     "bm25_rank": 9,
+     "dense_rank": 20,
+     "adjusted_rank_score": 0.026992753623188405
+    },
+    {
+     "chunk_id": "P025_V2_C00015",
+     "paper_id": "P025",
+     "title": "FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents",
+     "section": "7.3 Google Vision",
+     "page": 4,
+     "text": "76.4 94.4 when the words are correctly identiﬁed (≈95%). The Tesseract OCR engine performs poorly on the FUNSD dataset, which can be explained by the fact that the minimum quality of 300 dpi needed by Tesseract is not met in the FUNSD dataset. C. Form understanding We decompose the FoUn challenge into three tasks, namely word grouping, semantic-entity labeling, and entity linking. • Word grouping is the task of aggregating words that belong to the same semantic entity. • Semantic entity labeling is the task of assigning to each semantic entity a label from a set of four predeﬁned categories: question, answer, header or other. • Entity linking is the task of predicting the relations between semantic entities. Figure 2 illustrates this concept by showing the word grouping and labeling in a form of the FUNSD dataset. Figure 2: Example of word grouping and labeling. Questions are represented in blue, headers in orange, and answers in green. 1) Word grouping: We tested the word grouping on two naive baselines based on textline extraction performed by Tesseract and Google Vision OCR engines. We propose that word grouping can be evaluated as a clustering problem, where words are the data points and clusters are the semantic entities. The optimal number of clusters is the number of semantic entities in the ground truth.",
+     "source_url": "https://arxiv.org/abs/1905.13538",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "b56f98b3d07e0a317c54a0fdea5cfe35b715521b04ad05c0c2760c4b16bb64ce",
+     "rank": 6,
+     "mode": "hybrid",
+     "score": 0.02694394213381555,
+     "bm25_score": 7.621743171883315,
+     "cosine_similarity": 0.6620319485664368,
+     "bm25_rank": 10,
+     "dense_rank": 19,
+     "adjusted_rank_score": 0.02694394213381555
+    },
+    {
+     "chunk_id": "P004_V2_C00056",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "6.7. CORD Visualizations",
+     "page": 14,
+     "text": "(a) Ground Truth (b) DocFormer predictions Figure 10: DocFormer slightly bad predictions for 87528380 testﬁle on FUNSD dataset: Here, we focus the readers attention on two speciﬁc scenarios: FUNSD dataset has been known to have ground-truth annotation issues. We ﬁnd on the left image the orange highlighted box ”8650” is incorrectly annotated in GT as ”other” text, however DocFormer correctly predicts it as ”answer” token for the question ”total”. Scenario 2: The orange highlighted boxes on the right image are tokens which are actually sub-headers but DocFormer mis-classiﬁes as ”question” tokens. In this case, DocFormer likely gave more weight-age to language features and not so much to visual features and so ended up mis-classifying. We would like to point out that this is an ambiguous example as the language in mis-classiﬁed regions do look like ”questions”. Best viewed in color.",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 7,
+     "mode": "hybrid",
+     "score": 0.02690501986276634,
+     "bm25_score": 7.14293313748015,
+     "cosine_similarity": 0.6818112730979919,
+     "bm25_rank": 18,
+     "dense_rank": 11,
+     "adjusted_rank_score": 0.02690501986276634
+    },
+    {
+     "chunk_id": "P029_V2_C00040",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 4,
+     "text": "websites as well as data directory services for financial reports and patents. Scanned documents were excluded wherever possible because they can be rotated or skewed. This would not allow us to perform annotation with rectangular bounding-boxes and therefore complicate the annotation process. Preparation work included uploading and parsing the sourced PDF documents in the Corpus Conversion Service (CCS) [22], a cloud-native platform which provides a visual annotation interface and allows for dataset inspection and analysis. The annotation interface of CCS is shown in Figure 3. The desired balance of pages between the different document categories was achieved by selective subsampling of pages with certain desired properties. For example, we made sure to include the title page of each document and bias the remaining page selection to those with figures or tables. The latter was achieved by leveraging pre-trained object detection models from PubLayNet, which helped us estimate how many figures and tables a given page contains. Phase 2: Label selection and guideline. We reviewed the collected documents and identified the most common structural features they exhibit. This was achieved by identifying recurrent layout elements and lead us to the definition of 11 distinct class labels. These 11 class labels are Caption, Footnote, Formula, List-item, Pagefooter, Page-header, Picture, Section-header, Table, Text, and Title. Critical factors that were considered for the choice",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 8,
+     "mode": "hybrid",
+     "score": 0.026262626262626265,
+     "bm25_score": 7.797847502591912,
+     "cosine_similarity": 0.6450379490852356,
+     "bm25_rank": 6,
+     "dense_rank": 30,
+     "adjusted_rank_score": 0.026262626262626265
+    },
+    {
+     "chunk_id": "P029_V2_C00034",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "3 THE DOCLAYNET DATASET",
+     "page": 3,
+     "text": "frequent labels are represented in train and test sets in equal proportions. 2e.g. AAPL from https://www.annualreports.com/ Table 1 shows the overall frequency and distribution of the labels among the different sets. Importantly, we ensure that subsets are only split on full-document boundaries. This avoids that pages of the same document are spread over train, test and validation set, which can give an undesired evaluation advantage to models and lead to overestimation of their prediction accuracy. We will show the impact of this decision in Section 5. In order to accommodate the different types of models currently in use by the community, we provide DocLayNet in an augmented COCO format [16]. This entails the standard COCO ground-truth file (in JSON format) with the associated page images (in PNG format, 1025×1025 pixels). Furthermore, custom fields have been added to each COCO record to specify document category, original document filename and page number. In addition, we also provide the original PDF pages, as well as sidecar files containing parsed PDF text and text-cell coordinates (in JSON). All additional files are linked to the primary page images by their matching filenames. Despite being cost-intense and far less scalable than automation, human annotation has several benefits over automated groundtruth generation. The first and most obvious reason to leverage human annotations is the freedom to annotate",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 9,
+     "mode": "hybrid",
+     "score": 0.025332691999358666,
+     "bm25_score": 6.554869783699404,
+     "cosine_similarity": 0.6635492444038391,
+     "bm25_rank": 21,
+     "dense_rank": 17,
+     "adjusted_rank_score": 0.025332691999358666
+    },
+    {
+     "chunk_id": "P006_V2_C00030",
+     "paper_id": "P006",
+     "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+     "section": "Experiments",
+     "page": 7,
+     "text": "Figure 6: Performance comparisons according to the amount of ﬁne-tuning data. Each point represents the result of ﬁnetuning using from 10% to 100% of training data. Dataset # Data BERT LayoutLM∗LayoutLMv2∗BROS FUNSD 5 31.51 48.23 64.26 68.35 EE 10 40.46 62.50 69.92 72.60 FUNSD 5 14.65 21.38 7.32 31.11 EL 10 14.88 21.48 13.99 39.17 Table 7: Results of training with 5 and 10 examples. der information of text blocks. To systematically investigate how the order information affects the performance of the models, we construct variants of FUNSD by re-ordering text blocks with two sorting methods based on the top-left points. The text blocks of xy-FUNSD are sorted according to the x-axis with ascending order of y-axis and those of yx-FUNSD are sorted according to y-axis with ascending order of x-axis. Table 6 shows performance on p-FUNSD, xy-FUNSD, yx- FUNSD, and the original FUNSD with the SPADE decoder. In our experiment, LayoutLM∗ LARGE achieves unstable performance (48.30±12.51), when combined with SPADE decoder. Interestingly, the performances of LayoutLM∗and LayoutLMv2∗are degraded in the order of FUNSD, yx- FUNSD, xy-FUNSD, and p-FUNSD as like the order of the reasonable serialization for text on 2D space. On the other hand, the performance of BROS is relatively consistent. These results show the robustness of BROS on multiple types of serializers. Learning from Few Training Examples",
+     "source_url": "https://arxiv.org/abs/2108.04539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "e8c68991e909aeb84f2fe7249d712444cf1e048e34bfc9ef32246fd6911a3c38",
+     "rank": 10,
+     "mode": "hybrid",
+     "score": 0.023809523809523808,
+     "bm25_score": 6.11488103281,
+     "cosine_similarity": 0.6524406671524048,
+     "bm25_rank": 24,
+     "dense_rank": 24,
+     "adjusted_rank_score": 0.023809523809523808
+    },
+    {
+     "chunk_id": "P004_V2_C00027",
+     "paper_id": "P004",
+     "title": "DocFormer: End-to-End Transformer for Document Understanding",
+     "section": "4.1. Sequence Labeling Task",
+     "page": 5,
+     "text": "FUNSD [18] dataset is a form understanding task. It contains 199 noisy documents (149 train, 50 test) which are scanned and annotated. We focus on the semantic entity-labeling task (i.e., group tokens which belong to the same class). We measure entity-level performance using F1 score shown in Table 1. DocFormer -base achieves 83.34% F1 score which is better than comparable models: LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1- base (+4.07). Story repeats for DocFormer -large inspite of it trained only with 5M pages. FUNSD performance vs Pre-training samples: We also measure the performance of DocFormer -base with in-",
+     "source_url": "https://arxiv.org/abs/2106.11539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+     "rank": 11,
+     "mode": "hybrid",
+     "score": 0.01639344262295082,
+     "bm25_score": 4.542658057372938,
+     "cosine_similarity": 0.7425339221954346,
+     "bm25_rank": null,
+     "dense_rank": 1,
+     "adjusted_rank_score": 0.01639344262295082
+    },
+    {
+     "chunk_id": "P001_V2_C00020",
+     "paper_id": "P001",
+     "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+     "section": "3.2 Fine-tuning Dataset",
+     "page": 4,
+     "text": "The FUNSD Dataset. We evaluate our approach on the FUNSD dataset for form understanding in noisy scanned documents. This dataset includes 199 real, fully annotated, scanned forms with 9,707 semantic entities and 31,485 words. These forms are organized as a list of semantic entities that are interlinked. Each semantic entity comprises a unique identifier, a label (i.e., question, answer, header, or other), a bounding box, a list of links with other entities, and a list of words. The dataset is split into 149 training samples and 50 testing samples. We adopt the word-level F1 score as the evaluation metric. The SROIE Dataset. We also evaluate our model on the SROIE dataset for receipt information extraction (Task 3). The dataset contains 626 receipts for training and 347 receipts for testing. Each receipt is organized as a list of text lines with bounding boxes. Each receipt is labeled with four types of entities which are {company, date, address, total}. The evaluation metric is the exact match of the entity recognition results in the F1 score. The RVL-CDIP Dataset. The RVL-CDIP dataset consists of 400,000 grayscale images in 16 classes, with 25,000 images per class. There are 320,000 training images, 40,000 validation images, and 40,000 test images. The images are resized, so their largest dimension does not exceed 1,000 pixels. The 16 classes",
+     "source_url": "https://arxiv.org/abs/1912.13318",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "b3ad1d84ec202b6a7199f796992643ff42139672f64cf1376442a790167fd308",
+     "rank": 12,
+     "mode": "hybrid",
+     "score": 0.016129032258064516,
+     "bm25_score": 3.681470760097023,
+     "cosine_similarity": 0.7243487238883972,
+     "bm25_rank": null,
+     "dense_rank": 2,
+     "adjusted_rank_score": 0.016129032258064516
+    },
+    {
+     "chunk_id": "P029_V2_C00032",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "3 THE DOCLAYNET DATASET",
+     "page": 3,
+     "text": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis KDD ’22, August 14–18, 2022, Washington, DC, USA Scientific 17% Financial 32% Patents 8% 6% 21% 16% Manuals Tenders Laws Figure 2: Distribution of DocLayNet pages across document categories. to a minimum, since they introduce difficulties in annotation (see Section 4). As a second condition, we focussed on medium to large documents (> 10 pages) with technical content, dense in complex tables, figures, plots and captions. Such documents carry a lot of information value, but are often hard to analyse with high accuracy due to their challenging layouts. Counterexamples of documents not included in the dataset are receipts, invoices, hand-written documents or photographs showing “text in the wild\". The pages in DocLayNet can be grouped into six distinct categories, namely Financial Reports, Manuals, Scientific Articles, Laws & Regulations, Patents and Government Tenders. Each document category was sourced from various repositories. For example, Financial Reports contain both free-style format annual reports2 which expose company-specific, artistic layouts as well as the more formal SEC filings. The two largest categories (Financial Reports and Manuals) contain a large amount of free-style layouts in order to obtain maximum variability. In the other four categories, we boosted the variability by mixing documents from independent providers, such as different government websites or publishers. In Figure 2, we show the",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 13,
+     "mode": "hybrid",
+     "score": 0.015625,
+     "bm25_score": 8.037308222279856,
+     "cosine_similarity": 0.6288615465164185,
+     "bm25_rank": 4,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.015625
+    },
+    {
+     "chunk_id": "P029_V2_C00044",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 5,
+     "text": "scope for this paper. Nevertheless, it will be made publicly available alongside with DocLayNet for future reference. Phase 3: Training. After a first trial with a small group of people, we realised that providing the annotation guideline and a set of random practice pages did not yield the desired quality level for layout annotation. Therefore we prepared a subset of pages with two different complexity levels, each with a practice and an exam part. 974 pages were reference-annotated by one proficient core team member. Annotation staff were then given the task to annotate the same subsets (blinded from the reference). By comparing the annotations of each staff member with the reference annotations, we could quantify how closely their annotations matched the reference. Only after passing two exam levels with high annotation quality, staff were admitted into the production phase. Practice iterations Compliant with guidelines Plausible but invalid alternative A 1ef23f5e6d7f10d393f9947e8208285dce9ae87250ac483ac4b4a59d51b4e037 B 03c31a2ee1ed1b583c28957f475ee545d144e1b5a264dc4dd068c8d2f6a64860 C 1a5cd524f1844c1260c8e8c073e1f442423c264583212b0d0b6626fc780e6ed4 Borderline case: Two guideline-compliant alternatives D 05237a14f2524e3f53c8454b074409d05078038a6a36b770fcc8ec7e540deae0 Figure 4: Examples of plausible annotation alternatives for the same page. Criteria in our annotation guideline can resolve cases A to C, while the case D remains ambiguous. were carried out over a timeframe of 12 weeks, after which 8 of the 40 initially allocated annotators did not pass the bar. Phase 4: Production annotation. The previously selected 80K",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 14,
+     "mode": "hybrid",
+     "score": 0.015625,
+     "bm25_score": 5.468868328872224,
+     "cosine_similarity": 0.7005798816680908,
+     "bm25_rank": null,
+     "dense_rank": 4,
+     "adjusted_rank_score": 0.015625
+    },
+    {
+     "chunk_id": "P014_V2_C00035",
+     "paper_id": "P014",
+     "title": "MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering",
+     "section": "5.2 Fine-grained Analysis and Error Analysis",
+     "page": 8,
+     "text": "Fine-grained analysis. To understand the specific aspects of strengths and weaknesses of the models and breakdown the challenges into finegrained categories, we sample 100 test examples from ChartQA (both augmented and human sets) for further analyses. Specifically, we summarize the challenges of ChartQA into three categories: (1) data extraction (where the model needs to parse a complex query with sophisticated coreference resolution or needs to read numbers when numbers are not explicitly written out), (2) math reasoning (where the model needs to perform one or multiple numerical operations such as min/max/sort/average/etc.), and (3) plot attributes (where the query asks about color/shape/location of specific objects/labels). We manually classify the 100 examples into the three categories and allow an instance to belong to multiple categories when the challenge is multifaceted. After excluding 7 annotation errors, we find 55.9% questions need complex data extraction, 45.2% involve math reasoning, and 7.5% concern plot attributes. We plot the per-category performance of PaLI (res. 588), Pix2Struct and MATCHA in Figure 2. Overall, all models perform the best on data extraction while math reasoning and plot attributes are more chal- lenging. When compared across models, MATCHA improves Pix2Struct in every category and beats PaLI in both data extraction and math reasoning. However, for plot attributes, MATCHA lags behind PaLI. This is not significantly reflected in the overall",
+     "source_url": "https://arxiv.org/abs/2212.09662",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "3443f324a90fa28f7a6153dd8cc7c033cc24d0c595fa31d6ee6065d9e94dd3b0",
+     "rank": 15,
+     "mode": "hybrid",
+     "score": 0.015384615384615385,
+     "bm25_score": 7.944168500093846,
+     "cosine_similarity": 0.6219560503959656,
+     "bm25_rank": 5,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.015384615384615385
+    },
+    {
+     "chunk_id": "P001_V2_C00029",
+     "paper_id": "P001",
+     "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+     "section": "Results",
+     "page": 5,
+     "text": "using the text, layout, and image information at the same time. In addition, we also evaluate the LayoutLM model with different data and epochs on the FUNSD dataset, which is shown in Table 2. For different data settings, we can see that the overall accuracy is monotonically increased as more epochs are trained during the pre-training step. Furthermore, the accuracy is also improved as more data is fed into the LayoutLM model. As the FUNSD dataset contains only 149 images for fine-tuning, the results confirm that the pre-training of text and layout is effective for scanned document understanding especially with low resource settings.",
+     "source_url": "https://arxiv.org/abs/1912.13318",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "b3ad1d84ec202b6a7199f796992643ff42139672f64cf1376442a790167fd308",
+     "rank": 16,
+     "mode": "hybrid",
+     "score": 0.015151515151515152,
+     "bm25_score": 4.7176137760881645,
+     "cosine_similarity": 0.6997865438461304,
+     "bm25_rank": null,
+     "dense_rank": 6,
+     "adjusted_rank_score": 0.015151515151515152
+    },
+    {
+     "chunk_id": "P025_V2_C00019",
+     "paper_id": "P025",
+     "title": "FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents",
+     "section": "7.3 Google Vision",
+     "page": 5,
+     "text": "with other semantic entities (e.g., a sentence describing the page number of the form or an unanswered question). Results are presented in Table VI. Stronger baselines should include the relational side of semantic entities that can naturally be represented as a graph. IV. CONCLUSION We introduced FUNSD, a new dataset for form understanding in noisy scanned documents along with a set of simple baselines and metrics to evaluate form understanding. We believe that this work can serve as a starting point for progress in the ﬁeld of document understanding. Approaches to address form-understanding challenges include the development of an end-to-end deep learning pipeline that, given a set of words, jointly learns how to group them, assign a label, and build relations between them.",
+     "source_url": "https://arxiv.org/abs/1905.13538",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "b56f98b3d07e0a317c54a0fdea5cfe35b715521b04ad05c0c2760c4b16bb64ce",
+     "rank": 17,
+     "mode": "hybrid",
+     "score": 0.014925373134328358,
+     "bm25_score": 3.332857876606705,
+     "cosine_similarity": 0.6995540261268616,
+     "bm25_rank": null,
+     "dense_rank": 7,
+     "adjusted_rank_score": 0.014925373134328358
+    },
+    {
+     "chunk_id": "P027_V2_C00020",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "Discussion",
+     "page": 2,
+     "text": "(b) and (c). Fig. 1: Parsing PDF page (a) using PDFMiner (c) and matching the layout with the XML representation (b) to generate annotation of page layout (d). The color scheme in (c) is red: textbox; green: textline; blue: image; yellow: geometric shape. The color scheme in (d) is red: title; green: text; blue: ﬁgure; yellow: table; cyan: list. (PMCOA), provided under the Creative Commons license. The articles in PMCOA are provided in both PDF format (Fig. 1a) and in an XML format (Fig. 1b). The XML version of the PMCOA documents is a structured representation of its content and all XML documents follow the schema provided by the NLM for journals2. Since the content in the PDF version of the articles and their XML representation contain similar format, we have identiﬁed a method to use these two representations of the same article to identify document layout components. In this work, a total of 1,162,856 articles that have a complete XML representation were downloaded from ftp.ncbi.nlm.nih.gov/pub/pmc on 3 October 2018, and automatically annotated with the method described in the following sections. A. Layout categories The structured XML representation of the articles in the PMCOA dataset contains many different categories of nodes, which are difﬁcult, even for humans, to distinguish based only on document images. We aggregated the categories of the",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 18,
+     "mode": "hybrid",
+     "score": 0.014925373134328358,
+     "bm25_score": 7.794895362101788,
+     "cosine_similarity": 0.6001909375190735,
+     "bm25_rank": 7,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.014925373134328358
+    },
+    {
+     "chunk_id": "P009_V2_C00034",
+     "paper_id": "P009",
+     "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+     "section": "5.2. Downstream Evaluations",
+     "page": 6,
+     "text": "We report the results on FUNSD [18], CORD [34], RVL- CDIP [13], and DocVQA [33] in Table 3 and describe their respective settings in below. We also report the results on 7 datasets of DUE-Benchmark [2] in Table 2. Finetuning training details are available in Appendix D.6 and performance variance is available in Table 9 and Table 10. Note that for all downstream tasks, we use the original OCR annotations provided in the datasets. FUNSD (Form Understanding in Noisy Scanned Documents [18]) has 149 and 50 samples for train and test. We",
+     "source_url": "https://arxiv.org/abs/2212.02623",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+     "rank": 19,
+     "mode": "hybrid",
+     "score": 0.014705882352941176,
+     "bm25_score": 4.731631764023782,
+     "cosine_similarity": 0.694311261177063,
+     "bm25_rank": null,
+     "dense_rank": 8,
+     "adjusted_rank_score": 0.014705882352941176
+    },
+    {
+     "chunk_id": "P026_V2_C00005",
+     "paper_id": "P026",
+     "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+     "section": "1. Introduction",
+     "page": 2,
+     "text": "Figure 2. Illustration of the three subtasks of table extraction addressed by the PubTables-1M dataset. For instance, markup annotations do not encode spatial coordinates for cells, and they only encode logical relationships implicitly through cues such as layout [20]. Not only does this lack of explicit information limit the range of supervised modeling approaches, it also limits the quality control that can be done to verify the annotations’ correctness. Another signiﬁcant challenge for the use of crowdsourced annotations is that these structure annotations encoded in markup often exhibit an issue we refer to as oversegmentation. Oversegmentation occurs in a structure annotation when a spanning cell in a header is split into multiple grid cells. We give examples of this in Fig. 3. Oversegmentation in markup usually has no effect on how a table appears due to borders between cells being invisible, leaving a presentation table’s implicit logical structure and interpretation unaffected. However, oversegmentation can lead to significant issues when used as ground truth for model training and evaluation. The ﬁrst issue is that an oversegmented annotation contradicts the logical interpretation of the table that its presentation is meant to suggest. For instance, oversegmenting a cell annotation may indicate that its text applies to only one row when its presentation form suggests its text is meant to apply to several rows,",
+     "source_url": "https://arxiv.org/abs/2110.00061",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+     "rank": 20,
+     "mode": "hybrid",
+     "score": 0.014705882352941176,
+     "bm25_score": 7.749422019398859,
+     "cosine_similarity": 0.6070058345794678,
+     "bm25_rank": 8,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.014705882352941176
+    },
+    {
+     "chunk_id": "P029_V2_C00043",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "4 ANNOTATION CAMPAIGN",
+     "page": 5,
+     "text": "we created a detailed annotation guideline. While perfect consistency across 40 annotation staff members is clearly not possible to achieve, we saw a huge improvement in annotation consistency after the introduction of our annotation guideline. A few selected, non-trivial highlights of the guideline are: (1) Every list-item is an individual object instance with class label List-item. This definition is different from PubLayNet and DocBank, where all list-items are grouped together into one List object. (2) A List-item is a paragraph with hanging indentation. Singleline elements can qualify as List-item if the neighbour elements expose hanging indentation. Bullet or enumeration symbols are not a requirement. (3) For every Caption, there must be exactly one corresponding Picture or Table. (4) Connected sub-pictures are grouped together in one Picture object. (5) Formula numbers are included in a Formula object. (6) Emphasised text (e.g. in italic or bold) at the beginning of a paragraph is not considered a Section-header, unless it appears exclusively on its own line. The complete annotation guideline is over 100 pages long and a detailed description is obviously out of scope for this paper. Nevertheless, it will be made publicly available alongside with DocLayNet for future reference. Phase 3: Training. After a first trial with a small group of people, we realised that providing the annotation guideline and a set",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 21,
+     "mode": "hybrid",
+     "score": 0.014285714285714285,
+     "bm25_score": 5.2822421141304945,
+     "cosine_similarity": 0.6850460767745972,
+     "bm25_rank": null,
+     "dense_rank": 10,
+     "adjusted_rank_score": 0.014285714285714285
+    },
+    {
+     "chunk_id": "P001_V2_C00028",
+     "paper_id": "P001",
+     "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+     "section": "Results",
+     "page": 5,
+     "text": "Form Understanding. We evaluate the form understanding task on the FUNSD dataset. The experiment results are shown in Table 1. We compare the LayoutLM model with two SOTA pre-trained NLP models: BERT and RoBERTa [16]. The BERT BASE model achieves 0.603 and while the LARGE model achieves 0.656 in F1. Compared to BERT, the RoBERTa performs much better on this dataset as it is trained using larger data with more epochs. Due to the time limitation, we present 4 settings for LayoutLM, which are 500K document pages with 6 epochs, 1M with 6 epochs, 2M with 6 epochs as well as 11M with 2 epochs. It is observed that the LayoutLM model substantially outperforms existing SOTA pre-training baselines. With the BASE architecture, the LayoutLM model with 11M training data achieves 0.7866 in F1, which is much higher than BERT and RoBERTa with the similar size of parameters. In addition, we also add the MDC loss in the pre-training step and it does bring substantial improvements on the FUNSD dataset. Finally, the LayoutLM model achieves the best performance of 0.7927 when using the text, layout, and image information at the same time. In addition, we also evaluate the LayoutLM model with different data and epochs on the FUNSD dataset, which is shown in Table 2. For different data settings, we can",
+     "source_url": "https://arxiv.org/abs/1912.13318",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "b3ad1d84ec202b6a7199f796992643ff42139672f64cf1376442a790167fd308",
+     "rank": 22,
+     "mode": "hybrid",
+     "score": 0.013888888888888888,
+     "bm25_score": 4.471409230948471,
+     "cosine_similarity": 0.6787146329879761,
+     "bm25_rank": null,
+     "dense_rank": 12,
+     "adjusted_rank_score": 0.013888888888888888
+    },
+    {
+     "chunk_id": "P029_V2_C00035",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "3 THE DOCLAYNET DATASET",
+     "page": 3,
+     "text": "primary page images by their matching filenames. Despite being cost-intense and far less scalable than automation, human annotation has several benefits over automated groundtruth generation. The first and most obvious reason to leverage human annotations is the freedom to annotate any type of document without requiring a programmatic source. For most PDF documents, the original source document is not available. The latter is not a hard constraint with human annotation, but it is for automated methods. A second reason to use human annotations is that the latter usually provide a more natural interpretation of the page layout. The human-interpreted layout can significantly deviate from the programmatic layout used in typesetting. For example, “invisible” tables might be used solely for aligning text paragraphs on columns. Such typesetting tricks might be interpreted by automated methods incorrectly as an actual table, while the human annotation will interpret it correctly as Text or other styles. The same applies to multi-line text elements, when authors decided to space them as “invisible” list elements without bullet symbols. A third reason to gather ground-truth through human annotation is to estimate a “natural” upper bound on the segmentation accuracy. As we will show in Section 4, certain documents featuring complex layouts can have different but equally acceptable layout interpretations. This natural upper bound for segmentation accuracy can be",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 23,
+     "mode": "hybrid",
+     "score": 0.013888888888888888,
+     "bm25_score": 7.5097716760548785,
+     "cosine_similarity": 0.5838384628295898,
+     "bm25_rank": 12,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013888888888888888
+    },
+    {
+     "chunk_id": "P008_V2_C00020",
+     "paper_id": "P008",
+     "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+     "section": "3.2 Data Collection and Labeling",
+     "page": 5,
+     "text": "Form Templates Forms are usually used to collect information in different business scenarios. In order to avoid the sensitive information leak with the real-world documents, we collect the documents publicly available on the internet and remove the content within the documents while only keeping the templates to manually ﬁll in synthetic information. We collect form templates in 7 languages from the internet. After that, the human annotators manually ﬁll synthetic information into these form templates following corresponding requirements. Each template is allowed to be used only once, which means each form is different from the others. Besides, since the original FUNSD documents contain both digitally ﬁlled-out forms and handwritten forms, we also ask annotators to ﬁll in the forms by typing or handwriting. The completed forms are ﬁnally scanned into document images for further OCR processing and key-value labeling. Key-value Pairs Key-value pairs are also annotated by human annotators. Equipped with the synthetic forms, we use Microsoft Read API5 to generate OCR tokens with bounding boxes. With a GUI annotation tool, annotators are shown the original document images and the bounding boxes visualization of all OCR tokens. The annotators are asked to group the discrete tokens into entities and assign pre-deﬁned labels to the entities. Also, if two entities are related, they should be linked together as a key-value pair.",
+     "source_url": "https://arxiv.org/abs/2104.08836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "196bfd15c845c64d1a2fb821858c05a82c561b46a1b1d6e8373cbd30a9ca9f00",
+     "rank": 24,
+     "mode": "hybrid",
+     "score": 0.0136986301369863,
+     "bm25_score": 4.942056763782174,
+     "cosine_similarity": 0.6776145100593567,
+     "bm25_rank": null,
+     "dense_rank": 13,
+     "adjusted_rank_score": 0.0136986301369863
+    },
+    {
+     "chunk_id": "P017_V2_C00021",
+     "paper_id": "P017",
+     "title": "DocLLM: A layout-aware generative language model for multimodal document understanding",
+     "section": "3.2 Disentangled Spatial Attention",
+     "page": 5,
+     "text": "tokens rather than only preceding tokens, can be beneficial. The infilling objectives enable contextually relevant completions, provide robustness to OCR noise or misaligned tokens, and can better handle relationships between various document fields. Hence we modify the standard pre-training objective to predict blocks of text given preceding and following text blocks. Most OCR engines can provide block level information, which makes it feasible to identify coherent text blocks such as a heading or an address1. Inspired by [15], we follow an autoregressive block infilling objective, where text blocks are randomly masked, and the masked blocks are shuffled and reconstructed in a sequential left-to-right fashion. Block information and block infilling are solely utilized for the pre-training phase, not in instruct-tuning or downstream tasks. Formally, let c = {c1, ..., cK} be a set of text blocks that partitions an input sequence x into non-overlapping contiguous tokens such that c1∪...∪cK = x and ck ∩ck′ = ∅. These text blocks are typically identified from OCR information. Let 1Note that in order to avoid any leakage of useful information, the block information is only used for the masking objective during pre-training, and is not provided to the model as input. Concretely, masking is performed at the block level, but the model is not provided with information about the number of tokens in a",
+     "source_url": "https://arxiv.org/abs/2401.00908",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "a4ed0ec31c1407707ffee631a2c49fc651d79c16e68816788db99212174f5f0b",
+     "rank": 25,
+     "mode": "hybrid",
+     "score": 0.0136986301369863,
+     "bm25_score": 7.481063320826037,
+     "cosine_similarity": 0.5215808749198914,
+     "bm25_rank": 13,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.0136986301369863
+    },
+    {
+     "chunk_id": "P016_V2_C00022",
+     "paper_id": "P016",
+     "title": "End-to-end Document Recognition and Understanding with Dessurt",
+     "section": "4.4 Synthetic Forms",
+     "page": 7,
+     "text": "We want Dessurt to be capable of extracting the information from highly structured documents, but given the lack of structured information present in our IIT-CDIP annotations, we decided to generate synthetic forms with known structure. The structure is based on the annotations of the FUNSD [14] dataset, which is primarily label-value pairs (or question-answer pairs) which are occasionally grouped under headers. We also include tables. 3 https://huggingface.co/datasets/wikipedia",
+     "source_url": "https://arxiv.org/abs/2203.16618",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "79b615ab120898c7844e5f282632791b695c22bb556be4b932f40867efe378c5",
+     "rank": 26,
+     "mode": "hybrid",
+     "score": 0.013513513513513514,
+     "bm25_score": 3.829840930524289,
+     "cosine_similarity": 0.6745942831039429,
+     "bm25_rank": null,
+     "dense_rank": 14,
+     "adjusted_rank_score": 0.013513513513513514
+    },
+    {
+     "chunk_id": "P027_V2_C00050",
+     "paper_id": "P027",
+     "title": "PubLayNet: largest dataset ever for document layout analysis",
+     "section": "4 NATURE COMMUNICATIONS| 8:  437",
+     "page": 7,
+     "text": "We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA. This dataset allows state-of-the-art object detection algorithms to be trained delivering high performance layout recognition on biomedical articles. Furthermore, this dataset is shown to be helpful to pre-train object detection algorithms to identify tables and different document layout objects in health insurance documents. These results are encouraging since the developed dataset is potentially helpful for document layout annotation of other domains. PubLayNet is available from https://github. com/ibm-aur-nlp/PubLayNet. As future work, we plan to exploit PMCOA for the automatic generation of large datasets to solve other document analysis problems with deep learning models. For example, PubLayNet does not contain relationships between the layout elements, e.g., a paragraph and a section title. Such information is available in the XML representation and can be exploit to automatically create a dataset of the logical structure of documents. ACKNOWLEDGMENT We thank Manoj Gambhir for relevant feedback on this work and for his work in the development of the SPD data set and Shaila Pervin for her work in the development of the SPD data set.",
+     "source_url": "https://arxiv.org/abs/1908.07836",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "024b213b8e55ef923157c17e33487b87789a4a82c7b0435e7a50baada579b2c2",
+     "rank": 27,
+     "mode": "hybrid",
+     "score": 0.013513513513513514,
+     "bm25_score": 7.409280645472821,
+     "cosine_similarity": 0.6155946850776672,
+     "bm25_rank": 14,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013513513513513514
+    },
+    {
+     "chunk_id": "P006_V2_C00022",
+     "paper_id": "P006",
+     "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+     "section": "Related Work",
+     "page": 5,
+     "text": "FUNSD provides the orders of text blocks related to target classes in both training and testing examples. In SROIE∗, CORD, and SciTSR, the text blocks are serialized in reading orders. To reﬂect the real scenario that does not contain perfect order information of text blocks, we remove the order information of KIE benchmarks by randomly permuting the order of text blocks. We denote the permuted datasets as p-FUNSD, p- SROIE∗, p-CORD, and p-SciTSR.",
+     "source_url": "https://arxiv.org/abs/2108.04539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "e8c68991e909aeb84f2fe7249d712444cf1e048e34bfc9ef32246fd6911a3c38",
+     "rank": 28,
+     "mode": "hybrid",
+     "score": 0.013333333333333334,
+     "bm25_score": 4.952364719892622,
+     "cosine_similarity": 0.6700527667999268,
+     "bm25_rank": null,
+     "dense_rank": 15,
+     "adjusted_rank_score": 0.013333333333333334
+    },
+    {
+     "chunk_id": "P006_V2_C00025",
+     "paper_id": "P006",
+     "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+     "section": "Experiments",
+     "page": 5,
+     "text": "Order Information of Text Blocks Table 3 summarizes the results for the FUNSD EE task reported by previous approaches. When comparing models only using text and layout, BROS shows remarkable performance improvements by 2.51 (80.54 →83.05) for the BASE models and 5.57 (78.95 →84.52) for the LARGE models from the previous best. Interestingly, BROS provides better or similar performances compared to the multi-modal models incorporating additional visual (Image∗) or hierarchical (Cell∗) information. In other words, although BROS does not require extra computations and parameters to process additional features, BROS can achieves better or comparable performances. Table 4 shows the F1 scores on three EE and EL tasks with the order of text blocks given in the dataset. F, S, C, and Sci refer to FUNSD, SROIE∗, CORD, and SciTSR, respectively. For EE tasks, all models utilize BIO tagger that captures spans of text blocks to represent key entities in documents. For EL tasks, SPADE decoder is used to identify relationships between entities not placed sequentially in a series of 3https://clova.ai/ocr 4https://github.com/microsoft/unilm",
+     "source_url": "https://arxiv.org/abs/2108.04539",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "e8c68991e909aeb84f2fe7249d712444cf1e048e34bfc9ef32246fd6911a3c38",
+     "rank": 29,
+     "mode": "hybrid",
+     "score": 0.013333333333333334,
+     "bm25_score": 7.406447195344041,
+     "cosine_similarity": 0.6342768669128418,
+     "bm25_rank": 15,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013333333333333334
+    },
+    {
+     "chunk_id": "P029_V2_C00002",
+     "paper_id": "P029",
+     "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+     "section": "ABSTRACT",
+     "page": 1,
+     "text": "Accurate document layout analysis is a key requirement for highquality PDF document conversion. With the recent availability of public, large ground-truth datasets such as PubLayNet and DocBank, deep-learning models have proven to be very effective at layout detection and segmentation. While these datasets are of adequate size to train such models, they severely lack in layout variability since they are sourced from scientific article repositories such as PubMed and arXiv only. Consequently, the accuracy of the layout segmentation drops significantly when these models are applied on more challenging and diverse layouts. In this paper, we present DocLayNet, a new, publicly available, document-layout annotation dataset in COCO format. It contains 80863 manually annotated pages from diverse data sources to represent a wide variability in layouts. For each PDF page, the layout annotations provide labelled bounding-boxes with a choice of 11 distinct classes. DocLayNet also provides a subset of double- and triple-annotated pages to determine the inter-annotator agreement. In multiple experiments, we provide baseline accuracy scores (in mAP) for a set of popular object detection models. We also demonstrate that these models fall approximately 10% behind the inter-annotator agreement. Furthermore, we provide evidence that DocLayNet is of sufficient size. Lastly, we compare models trained on PubLayNet, DocBank and DocLayNet, showing that layout predictions of the DocLayNettrained models are more robust and thus",
+     "source_url": "https://arxiv.org/abs/2206.01062",
+     "section_reviewed": false,
+     "quality_flags": [],
+     "retrieval_eligible": true,
+     "source_text_sha256": "dbf2fe779fc9764b0f1900935d8548a8c2ef2bba5e042985e6806c6971fda386",
+     "rank": 30,
+     "mode": "hybrid",
+     "score": 0.013157894736842105,
+     "bm25_score": 7.369987172830261,
+     "cosine_similarity": 0.6044704914093018,
+     "bm25_rank": 16,
+     "dense_rank": null,
+     "adjusted_rank_score": 0.013157894736842105
+    }
+   ]
+  }
+ ],
+ "candidate_units": [
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+   "start_char": 155,
+   "end_char": 462,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E01"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+   "start_char": 852,
+   "end_char": 1121,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E02"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "(a) An example of FUNSD EE task. (b) An example of CORD EL task.",
+   "start_char": 0,
+   "end_char": 64,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E03"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "In (a), the colored blocks represent key entities. In (b), the red arrows show the hierarchical relationships between the entities.",
+   "start_char": 104,
+   "end_char": 235,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E04"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix.",
+   "start_char": 236,
+   "end_char": 487,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E05"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Table 2: Tasks and the number of images for each dataset. of the EL task: grouping menu entities, such as its name, unit price, amount, and price. Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al.",
+   "start_char": 488,
+   "end_char": 737,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E06"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al. 2019), CORD (Park et al.",
+   "start_char": 635,
+   "end_char": 762,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E07"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Details of the benchmarks can be found in Appendix. Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given.",
+   "start_char": 800,
+   "end_char": 1015,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E08"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "We predict the label of the last hidden state of each text token with a linear layer and an MLP classifier for form and receipt understanding tasks, respectively. We conduct experiments on the FUNSD dataset and the CORD dataset.",
+   "start_char": 152,
+   "end_char": 380,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E01"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "We conduct experiments on the FUNSD dataset and the CORD dataset. The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16].",
+   "start_char": 315,
+   "end_char": 481,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E02"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16]. The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities.",
+   "start_char": 381,
+   "end_char": 582,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E03"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities. We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”.",
+   "start_char": 482,
+   "end_char": 737,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E04"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”. The training and test splits contain 149 and 50 samples, respectively.",
+   "start_char": 583,
+   "end_char": 808,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E05"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "The training and test splits contain 149 and 50 samples, respectively. CORD [39] is a receipt key information extraction dataset with 30 semantic labels defined under 4 categories.",
+   "start_char": 738,
+   "end_char": 918,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E06"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "CORD [39] is a receipt key information extraction dataset with 30 semantic labels defined under 4 categories. It contains 1,000 receipts of 800 training, 100 validation, and 100 test examples.",
+   "start_char": 809,
+   "end_char": 1001,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E07"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "require extracting and structuring forms and receipts’ textual content. The tasks are a sequence labeling problem aiming to tag each word with a label.",
+   "start_char": 0,
+   "end_char": 151,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E08"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling. Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other.",
+   "start_char": 379,
+   "end_char": 653,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E01"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "We experiment with ﬁne-tuning StructuralLM on several downstream document image understanding tasks, especially form understanding tasks. The FUNSD(Jaume et al., 2019) is a dataset for form understanding.",
+   "start_char": 0,
+   "end_char": 204,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E02"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The FUNSD(Jaume et al., 2019) is a dataset for form understanding. It includes 199 real, fully annotated, scanned forms with 9,707 semantic entities and 31,485 words.",
+   "start_char": 138,
+   "end_char": 304,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E03"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The 199 scanned forms are split into 149 for training and 50 for testing. The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling.",
+   "start_char": 305,
+   "end_char": 499,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E04"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other. Following the previous works, we also use the word-level F1 score as the evaluation metric.",
+   "start_char": 500,
+   "end_char": 745,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E05"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "Following the previous works, we also use the word-level F1 score as the evaluation metric. We ﬁne-tune the pre-trained StructuralLM on the FUNSD training set for 25 epochs.",
+   "start_char": 654,
+   "end_char": 827,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E06"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "We ﬁne-tune the pre-trained StructuralLM on the FUNSD training set for 25 epochs. We set the batch size to 4, the learning rate to 1e-5.",
+   "start_char": 746,
+   "end_char": 882,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E07"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The other hyperparameters are kept the same as pre-training. Table 1 presents the experimental results on the FUNSD test set.",
+   "start_char": 883,
+   "end_char": 1008,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E08"
+  }
+ ],
+ "selected_units": [
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+   "start_char": 155,
+   "end_char": 462,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E01"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+   "start_char": 852,
+   "end_char": 1121,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E02"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "(a) An example of FUNSD EE task. (b) An example of CORD EL task.",
+   "start_char": 0,
+   "end_char": 64,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E03"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "In (a), the colored blocks represent key entities. In (b), the red arrows show the hierarchical relationships between the entities.",
+   "start_char": 104,
+   "end_char": 235,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E04"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix.",
+   "start_char": 236,
+   "end_char": 487,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E05"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Table 2: Tasks and the number of images for each dataset. of the EL task: grouping menu entities, such as its name, unit price, amount, and price. Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al.",
+   "start_char": 488,
+   "end_char": 737,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E06"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al. 2019), CORD (Park et al.",
+   "start_char": 635,
+   "end_char": 762,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E07"
+  },
+  {
+   "paper_id": "P006",
+   "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+   "chunk_id": "P006_V2_C00021",
+   "section": "Related Work",
+   "page": 5,
+   "text": "Details of the benchmarks can be found in Appendix. Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given.",
+   "start_char": 800,
+   "end_char": 1015,
+   "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+   "evidence_id": "P006_E08"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "We predict the label of the last hidden state of each text token with a linear layer and an MLP classifier for form and receipt understanding tasks, respectively. We conduct experiments on the FUNSD dataset and the CORD dataset.",
+   "start_char": 152,
+   "end_char": 380,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E01"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "We conduct experiments on the FUNSD dataset and the CORD dataset. The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16].",
+   "start_char": 315,
+   "end_char": 481,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E02"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16]. The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities.",
+   "start_char": 381,
+   "end_char": 582,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E03"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities. We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”.",
+   "start_char": 482,
+   "end_char": 737,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E04"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”. The training and test splits contain 149 and 50 samples, respectively.",
+   "start_char": 583,
+   "end_char": 808,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E05"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "The training and test splits contain 149 and 50 samples, respectively. CORD [39] is a receipt key information extraction dataset with 30 semantic labels defined under 4 categories.",
+   "start_char": 738,
+   "end_char": 918,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E06"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "CORD [39] is a receipt key information extraction dataset with 30 semantic labels defined under 4 categories. It contains 1,000 receipts of 800 training, 100 validation, and 100 test examples.",
+   "start_char": 809,
+   "end_char": 1001,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E07"
+  },
+  {
+   "paper_id": "P003",
+   "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+   "chunk_id": "P003_V2_C00026",
+   "section": "3.3 Fine-tuning on Multimodal Tasks",
+   "page": 5,
+   "text": "require extracting and structuring forms and receipts’ textual content. The tasks are a sequence labeling problem aiming to tag each word with a label.",
+   "start_char": 0,
+   "end_char": 151,
+   "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+   "evidence_id": "P003_E08"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling. Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other.",
+   "start_char": 379,
+   "end_char": 653,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E01"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "We experiment with ﬁne-tuning StructuralLM on several downstream document image understanding tasks, especially form understanding tasks. The FUNSD(Jaume et al., 2019) is a dataset for form understanding.",
+   "start_char": 0,
+   "end_char": 204,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E02"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The FUNSD(Jaume et al., 2019) is a dataset for form understanding. It includes 199 real, fully annotated, scanned forms with 9,707 semantic entities and 31,485 words.",
+   "start_char": 138,
+   "end_char": 304,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E03"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The 199 scanned forms are split into 149 for training and 50 for testing. The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling.",
+   "start_char": 305,
+   "end_char": 499,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E04"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other. Following the previous works, we also use the word-level F1 score as the evaluation metric.",
+   "start_char": 500,
+   "end_char": 745,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E05"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "Following the previous works, we also use the word-level F1 score as the evaluation metric. We ﬁne-tune the pre-trained StructuralLM on the FUNSD training set for 25 epochs.",
+   "start_char": 654,
+   "end_char": 827,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E06"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "We ﬁne-tune the pre-trained StructuralLM on the FUNSD training set for 25 epochs. We set the batch size to 4, the learning rate to 1e-5.",
+   "start_char": 746,
+   "end_char": 882,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E07"
+  },
+  {
+   "paper_id": "P007",
+   "title": "StructuralLM: Structural Pre-training for Form Understanding",
+   "chunk_id": "P007_V2_C00020",
+   "section": "3.2 Fine-tuning on Form Understanding",
+   "page": 5,
+   "text": "The other hyperparameters are kept the same as pre-training. Table 1 presents the experimental results on the FUNSD test set.",
+   "start_char": 883,
+   "end_char": 1008,
+   "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+   "evidence_id": "P007_E08"
+  }
+ ],
+ "attempts": [
+  {
+   "raw_generation": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+   "input_tokens": 637,
+   "output_tokens": 39,
+   "hit_token_cap": false,
+   "generation_seconds": 2.288,
+   "prompt_sha256": "6bc405f727d3b376ef4714719061ec67973ee5868bffd3542a72961f964cc955",
+   "paper_id": "P006",
+   "attempt": 1,
+   "checks": [
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00808539055287838,
+      "entailment": 0.0708346888422966,
+      "neutral": 0.9210798740386963
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+       "start_char": 852,
+       "end_char": 1121,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0014826756669208407,
+      "entailment": 0.005998014938086271,
+      "neutral": 0.9925193786621094
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "(a) An example of FUNSD EE task. (b) An example of CORD EL task.",
+       "start_char": 0,
+       "end_char": 64,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0001337426801910624,
+      "entailment": 0.0015071334782987833,
+      "neutral": 0.9983590245246887
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (a), the colored blocks represent key entities. In (b), the red arrows show the hierarchical relationships between the entities.",
+       "start_char": 104,
+       "end_char": 235,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0011893475893884897,
+      "entailment": 0.0008182104793377221,
+      "neutral": 0.9979925155639648
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix.",
+       "start_char": 236,
+       "end_char": 487,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00022534994059242308,
+      "entailment": 0.0022589359432458878,
+      "neutral": 0.9975156784057617
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Table 2: Tasks and the number of images for each dataset. of the EL task: grouping menu entities, such as its name, unit price, amount, and price. Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al.",
+       "start_char": 488,
+       "end_char": 737,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.020412711426615715,
+      "entailment": 0.0027245113160461187,
+      "neutral": 0.9768627882003784
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al. 2019), CORD (Park et al.",
+       "start_char": 635,
+       "end_char": 762,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0008333582081831992,
+      "entailment": 0.001056100009009242,
+      "neutral": 0.9981105327606201
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Details of the benchmarks can be found in Appendix. Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given.",
+       "start_char": 800,
+       "end_char": 1015,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00030743228853680193,
+      "entailment": 0.005533164367079735,
+      "neutral": 0.994159460067749
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+       "start_char": 852,
+       "end_char": 1121,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0005950197228230536,
+      "entailment": 0.002576621016487479,
+      "neutral": 0.9968283772468567
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "(a) An example of FUNSD EE task. (b) An example of CORD EL task.",
+       "start_char": 0,
+       "end_char": 64,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0029540900141000748,
+      "entailment": 0.04273336008191109,
+      "neutral": 0.9543125629425049
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (a), the colored blocks represent key entities. In (b), the red arrows show the hierarchical relationships between the entities.",
+       "start_char": 104,
+       "end_char": 235,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00032420692150481045,
+      "entailment": 0.00869802013039589,
+      "neutral": 0.9909777641296387
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix.",
+       "start_char": 236,
+       "end_char": 487,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E05"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0001999389787670225,
+      "entailment": 0.0019828970544040203,
+      "neutral": 0.9978171586990356
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E06"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Table 2: Tasks and the number of images for each dataset. of the EL task: grouping menu entities, such as its name, unit price, amount, and price. Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al.",
+       "start_char": 488,
+       "end_char": 737,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E06"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0032140337862074375,
+      "entailment": 0.006176099181175232,
+      "neutral": 0.9906098246574402
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E07"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Table 2 lists four KIE benchmark datasets: FUNSD (Jaume, Ekenel, and Thiran 2019), SROIE∗(Huang et al. 2019), CORD (Park et al.",
+       "start_char": 635,
+       "end_char": 762,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E07"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.001588825136423111,
+      "entailment": 0.014290469698607922,
+      "neutral": 0.984120786190033
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E01",
+      "P006_E08"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (b), the red arrows show the hierarchical relationships between the entities. Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE.",
+       "start_char": 155,
+       "end_char": 462,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E01"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Details of the benchmarks can be found in Appendix. Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given.",
+       "start_char": 800,
+       "end_char": 1015,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E08"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00038711726665496826,
+      "entailment": 0.0009919037111103535,
+      "neutral": 0.9986209869384766
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E02",
+      "P006_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+       "start_char": 852,
+       "end_char": 1121,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E02"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "(a) An example of FUNSD EE task. (b) An example of CORD EL task.",
+       "start_char": 0,
+       "end_char": 64,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00034288837923668325,
+      "entailment": 0.002530645113438368,
+      "neutral": 0.9971264004707336
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E02",
+      "P006_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+       "start_char": 852,
+       "end_char": 1121,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E02"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "In (a), the colored blocks represent key entities. In (b), the red arrows show the hierarchical relationships between the entities.",
+       "start_char": 104,
+       "end_char": 235,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E04"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.0005757243488915265,
+      "entailment": 0.003231589449569583,
+      "neutral": 0.9961926937103271
+     }
+    },
+    {
+     "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+     "evidence_ids": [
+      "P006_E02",
+      "P006_E05"
+     ],
+     "sources": [
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+       "start_char": 852,
+       "end_char": 1121,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E02"
+      },
+      {
+       "paper_id": "P006",
+       "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+       "chunk_id": "P006_V2_C00021",
+       "section": "Related Work",
+       "page": 5,
+       "text": "Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix.",
+       "start_char": 236,
+       "end_char": 487,
+       "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+       "evidence_id": "P006_E05"
+      }
+     ],
+     "accepted": true,
+     "reason": "nli_pass",
+     "scores": {
+      "contradiction": 9.23874686122872e-05,
+      "entailment": 0.9859030246734619,
+      "neutral": 0.01400457788258791
+     }
+    }
+   ],
+   "status": "accepted"
+  },
+  {
+   "raw_generation": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+   "input_tokens": 523,
+   "output_tokens": 32,
+   "hit_token_cap": false,
+   "generation_seconds": 1.443,
+   "prompt_sha256": "373116e584394651e9eb9c754ec734fcbdc570023a65a4ec33d1d07490bd2634",
+   "paper_id": "P003",
+   "attempt": 1,
+   "checks": [
+    {
+     "claim": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+     "evidence_ids": [
+      "P003_E01"
+     ],
+     "sources": [
+      {
+       "paper_id": "P003",
+       "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+       "chunk_id": "P003_V2_C00026",
+       "section": "3.3 Fine-tuning on Multimodal Tasks",
+       "page": 5,
+       "text": "We predict the label of the last hidden state of each text token with a linear layer and an MLP classifier for form and receipt understanding tasks, respectively. We conduct experiments on the FUNSD dataset and the CORD dataset.",
+       "start_char": 152,
+       "end_char": 380,
+       "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+       "evidence_id": "P003_E01"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+     "evidence_ids": [
+      "P003_E02"
+     ],
+     "sources": [
+      {
+       "paper_id": "P003",
+       "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+       "chunk_id": "P003_V2_C00026",
+       "section": "3.3 Fine-tuning on Multimodal Tasks",
+       "page": 5,
+       "text": "We conduct experiments on the FUNSD dataset and the CORD dataset. The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16].",
+       "start_char": 315,
+       "end_char": 481,
+       "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+       "evidence_id": "P003_E02"
+      }
+     ],
+     "accepted": false,
+     "reason": "claim_number_absent_from_evidence"
+    },
+    {
+     "claim": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+     "evidence_ids": [
+      "P003_E03"
+     ],
+     "sources": [
+      {
+       "paper_id": "P003",
+       "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+       "chunk_id": "P003_V2_C00026",
+       "section": "3.3 Fine-tuning on Multimodal Tasks",
+       "page": 5,
+       "text": "The FUNSD [20] is a noisy scanned form understanding dataset sampled from the RVL-CDIP dataset [16]. The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities.",
+       "start_char": 381,
+       "end_char": 582,
+       "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+       "evidence_id": "P003_E03"
+      }
+     ],
+     "accepted": false,
+     "reason": "nli_not_supported",
+     "scores": {
+      "contradiction": 0.00011143724987050518,
+      "entailment": 0.00018511507369112223,
+      "neutral": 0.9997034668922424
+     }
+    },
+    {
+     "claim": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+     "evidence_ids": [
+      "P003_E04"
+     ],
+     "sources": [
+      {
+       "paper_id": "P003",
+       "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+       "chunk_id": "P003_V2_C00026",
+       "section": "3.3 Fine-tuning on Multimodal Tasks",
+       "page": 5,
+       "text": "The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities. We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”.",
+       "start_char": 482,
+       "end_char": 737,
+       "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+       "evidence_id": "P003_E04"
+      }
+     ],
+     "accepted": true,
+     "reason": "nli_pass",
+     "scores": {
+      "contradiction": 6.100049358792603e-05,
+      "entailment": 0.9981204867362976,
+      "neutral": 0.0018184561049565673
+     }
+    }
+   ],
+   "status": "accepted"
+  },
+  {
+   "raw_generation": "FUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer, header, or other.",
+   "input_tokens": 526,
+   "output_tokens": 23,
+   "hit_token_cap": false,
+   "generation_seconds": 1.15,
+   "prompt_sha256": "7237931a17408e6c2310f9972ed0a83d4b9118120520c1293285ed7e105f06f6",
+   "paper_id": "P007",
+   "attempt": 1,
+   "checks": [
+    {
+     "claim": "FUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer, header, or other.",
+     "evidence_ids": [
+      "P007_E01"
+     ],
+     "sources": [
+      {
+       "paper_id": "P007",
+       "title": "StructuralLM: Structural Pre-training for Form Understanding",
+       "chunk_id": "P007_V2_C00020",
+       "section": "3.2 Fine-tuning on Form Understanding",
+       "page": 5,
+       "text": "The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling. Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other.",
+       "start_char": 379,
+       "end_char": 653,
+       "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+       "evidence_id": "P007_E01"
+      }
+     ],
+     "accepted": true,
+     "reason": "nli_pass",
+     "scores": {
+      "contradiction": 7.329451909754425e-05,
+      "entailment": 0.9976205229759216,
+      "neutral": 0.002306122099980712
+     }
+    }
+   ],
+   "status": "accepted"
+  }
+ ],
+ "claims": [
+  {
+   "text": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+   "evidence_ids": [
+    "P006_E02",
+    "P006_E05"
+   ]
+  },
+  {
+   "text": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+   "evidence_ids": [
+    "P003_E04"
+   ]
+  },
+  {
+   "text": "FUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer, header, or other.",
+   "evidence_ids": [
+    "P007_E01"
+   ]
+  }
+ ],
+ "human_verified": false,
+ "section_labels_reviewed": false,
+ "automated_support_check_passed": true,
+ "status": "answered",
+ "reason": "automatic_support_checks_passed",
+ "answer": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples. [P006, Related Work, p. 5; P006_V2_C00021]\n\nFUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\". [P003, 3.3 Fine-tuning on Multimodal Tasks, p. 5; P003_V2_C00026]\n\nFUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer, header, or other. [P007, 3.2 Fine-tuning on Form Understanding, p. 5; P007_V2_C00020]",
+ "elapsed_seconds": 5.739,
+ "question_id": "Q25"
+}
