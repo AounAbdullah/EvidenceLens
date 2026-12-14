@@ -1,0 +1,3452 @@
+{
+  "summary": {
+    "files": 60,
+    "retrieval_exact": 60,
+    "retrieval_max_cosine_diff": 2.980232238769531e-07,
+    "gated_top6_match": "30/30",
+    "candidate_units_exact": 60,
+    "selected_units_exact": 60,
+    "units_saved": 644,
+    "units_reproduced": 644,
+    "attempts": 103,
+    "attempt_status_match": 103,
+    "attempt1_prompt_sha_match": "83/83",
+    "attempt2_prompt_sha_match": "0/20",
+    "checks_saved": 1056,
+    "checks_compared": 1056,
+    "check_evidence_ids_match": 1056,
+    "check_decision_match": 1056,
+    "check_reason_match": 1056,
+    "check_keys_match": 1056,
+    "nli_scored_pairs": 965,
+    "nli_max_abs_score_diff": 1.895427703857422e-05,
+    "attempt_sequence_match": 60,
+    "status_match": 60,
+    "claims_match": 60,
+    "answer_match": 60
+  },
+  "rows": [
+    {
+      "file": "baseline_3b/Q01",
+      "question_id": "Q01",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 22,
+        "mine": 22,
+        "common": 22
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 22,
+        "mine": 22,
+        "common": 22
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 110,
+        "checks_saved": 110,
+        "checks_compared": 110,
+        "decision_match": 110,
+        "reason_match": 110,
+        "ids_match": 110,
+        "scored": 108,
+        "max_score_diff": 1.1861324310302734e-05,
+        "attempt_status_match": 5,
+        "attempts": 5,
+        "attempt1_prompt_match": 3,
+        "attempt1": 3,
+        "attempt2_prompt_match": 0,
+        "attempt2": 2
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P001",
+          1,
+          true
+        ],
+        [
+          "P008",
+          1,
+          true
+        ],
+        [
+          "P008",
+          2,
+          false
+        ],
+        [
+          "P002",
+          1,
+          true
+        ],
+        [
+          "P002",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q02",
+      "question_id": "Q02",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 20,
+        "mine": 20,
+        "common": 20
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 20,
+        "mine": 20,
+        "common": 20
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 47,
+        "checks_saved": 47,
+        "checks_compared": 47,
+        "decision_match": 47,
+        "reason_match": 47,
+        "ids_match": 47,
+        "scored": 47,
+        "max_score_diff": 7.4356794357299805e-06,
+        "attempt_status_match": 4,
+        "attempts": 4,
+        "attempt1_prompt_match": 3,
+        "attempt1": 3,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P007",
+          1,
+          true
+        ],
+        [
+          "P007",
+          2,
+          false
+        ],
+        [
+          "P008",
+          1,
+          true
+        ],
+        [
+          "P002",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q03",
+      "question_id": "Q03",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 4,
+        "checks_saved": 4,
+        "checks_compared": 4,
+        "decision_match": 4,
+        "reason_match": 4,
+        "ids_match": 4,
+        "scored": 4,
+        "max_score_diff": 4.947185516357422e-06,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P003",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q04",
+      "question_id": "Q04",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 55,
+        "checks_saved": 55,
+        "checks_compared": 55,
+        "decision_match": 55,
+        "reason_match": 55,
+        "ids_match": 55,
+        "scored": 55,
+        "max_score_diff": 4.917383193969727e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P004",
+          1,
+          true
+        ],
+        [
+          "P004",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q07",
+      "question_id": "Q07",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 24,
+        "checks_saved": 24,
+        "checks_compared": 24,
+        "decision_match": 24,
+        "reason_match": 24,
+        "ids_match": 24,
+        "scored": 24,
+        "max_score_diff": 3.427267074584961e-06,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P007",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q09",
+      "question_id": "Q09",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 34,
+        "checks_saved": 34,
+        "checks_compared": 34,
+        "decision_match": 34,
+        "reason_match": 34,
+        "ids_match": 34,
+        "scored": 34,
+        "max_score_diff": 1.0728836059570312e-05,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P009",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q10",
+      "question_id": "Q10",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 1.0244548320770264e-08,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P010",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q11",
+      "question_id": "Q11",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 2,
+        "checks_saved": 2,
+        "checks_compared": 2,
+        "decision_match": 2,
+        "reason_match": 2,
+        "ids_match": 2,
+        "scored": 2,
+        "max_score_diff": 2.384185791015625e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P011",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q13",
+      "question_id": "Q13",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 4,
+        "checks_saved": 4,
+        "checks_compared": 4,
+        "decision_match": 4,
+        "reason_match": 4,
+        "ids_match": 4,
+        "scored": 4,
+        "max_score_diff": 1.30385160446167e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P013",
+          1,
+          true
+        ],
+        [
+          "P014",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q14",
+      "question_id": "Q14",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 4.190951585769653e-09,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P014",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q16",
+      "question_id": "Q16",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 4,
+        "checks_saved": 4,
+        "checks_compared": 4,
+        "decision_match": 4,
+        "reason_match": 4,
+        "ids_match": 4,
+        "scored": 4,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P016",
+          1,
+          true
+        ],
+        [
+          "P016",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q17",
+      "question_id": "Q17",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 5,
+        "checks_saved": 5,
+        "checks_compared": 5,
+        "decision_match": 5,
+        "reason_match": 5,
+        "ids_match": 5,
+        "scored": 5,
+        "max_score_diff": 8.046627044677734e-06,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P017",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q18",
+      "question_id": "Q18",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P018",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q19",
+      "question_id": "Q19",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 28,
+        "checks_saved": 28,
+        "checks_compared": 28,
+        "decision_match": 28,
+        "reason_match": 28,
+        "ids_match": 28,
+        "scored": 10,
+        "max_score_diff": 6.351619958877563e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P019",
+          1,
+          true
+        ],
+        [
+          "P018",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q21",
+      "question_id": "Q21",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 4,
+        "checks_saved": 4,
+        "checks_compared": 4,
+        "decision_match": 4,
+        "reason_match": 4,
+        "ids_match": 4,
+        "scored": 4,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P021",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q22",
+      "question_id": "Q22",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 2.6226043701171875e-06,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P023",
+          1,
+          true
+        ],
+        [
+          "P022",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q23",
+      "question_id": "Q23",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 91,
+        "checks_saved": 91,
+        "checks_compared": 91,
+        "decision_match": 91,
+        "reason_match": 91,
+        "ids_match": 91,
+        "scored": 80,
+        "max_score_diff": 1.339241862297058e-06,
+        "attempt_status_match": 4,
+        "attempts": 4,
+        "attempt1_prompt_match": 3,
+        "attempt1": 3,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P023",
+          1,
+          true
+        ],
+        [
+          "P024",
+          1,
+          true
+        ],
+        [
+          "P022",
+          1,
+          true
+        ],
+        [
+          "P022",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q24",
+      "question_id": "Q24",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P024",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q25",
+      "question_id": "Q25",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 23,
+        "checks_saved": 23,
+        "checks_compared": 23,
+        "decision_match": 23,
+        "reason_match": 23,
+        "ids_match": 23,
+        "scored": 21,
+        "max_score_diff": 1.430511474609375e-06,
+        "attempt_status_match": 3,
+        "attempts": 3,
+        "attempt1_prompt_match": 3,
+        "attempt1": 3,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P006",
+          1,
+          true
+        ],
+        [
+          "P003",
+          1,
+          true
+        ],
+        [
+          "P007",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q26",
+      "question_id": "Q26",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 2,
+        "checks_saved": 2,
+        "checks_compared": 2,
+        "decision_match": 2,
+        "reason_match": 2,
+        "ids_match": 2,
+        "scored": 2,
+        "max_score_diff": 1.234002411365509e-08,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P026",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q27",
+      "question_id": "Q27",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P029",
+          1,
+          true
+        ],
+        [
+          "P027",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q28",
+      "question_id": "Q28",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P028",
+          1,
+          true
+        ],
+        [
+          "P029",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q29",
+      "question_id": "Q29",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 10,
+        "checks_saved": 10,
+        "checks_compared": 10,
+        "decision_match": 10,
+        "reason_match": 10,
+        "ids_match": 10,
+        "scored": 10,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P029",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q30",
+      "question_id": "Q30",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 10,
+        "checks_saved": 10,
+        "checks_compared": 10,
+        "decision_match": 10,
+        "reason_match": 10,
+        "ids_match": 10,
+        "scored": 10,
+        "max_score_diff": 6.973743438720703e-06,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P030",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q32",
+      "question_id": "Q32",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P029",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q33",
+      "question_id": "Q33",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 118,
+        "checks_saved": 118,
+        "checks_compared": 118,
+        "decision_match": 118,
+        "reason_match": 118,
+        "ids_match": 118,
+        "scored": 103,
+        "max_score_diff": 4.231929779052734e-06,
+        "attempt_status_match": 4,
+        "attempts": 4,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 2
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P026",
+          1,
+          true
+        ],
+        [
+          "P026",
+          2,
+          false
+        ],
+        [
+          "P029",
+          1,
+          true
+        ],
+        [
+          "P029",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q35",
+      "question_id": "Q35",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P014",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q38",
+      "question_id": "Q38",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 11,
+        "mine": 11,
+        "common": 11
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 11,
+        "mine": 11,
+        "common": 11
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 3,
+        "attempts": 3,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P023",
+          1,
+          true
+        ],
+        [
+          "P019",
+          1,
+          true
+        ],
+        [
+          "P019",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q39",
+      "question_id": "Q39",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P004",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "baseline_3b/Q40",
+      "question_id": "Q40",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 15,
+        "mine": 15,
+        "common": 15
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 15,
+        "mine": 15,
+        "common": 15
+      },
+      "gated_top6_match": true,
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 5,
+        "attempts": 5,
+        "attempt1_prompt_match": 3,
+        "attempt1": 3,
+        "attempt2_prompt_match": 0,
+        "attempt2": 2
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P019",
+          1,
+          true
+        ],
+        [
+          "P028",
+          1,
+          true
+        ],
+        [
+          "P028",
+          2,
+          false
+        ],
+        [
+          "P017",
+          1,
+          true
+        ],
+        [
+          "P017",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q05",
+      "question_id": "Q05",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 6,
+        "checks_saved": 6,
+        "checks_compared": 6,
+        "decision_match": 6,
+        "reason_match": 6,
+        "ids_match": 6,
+        "scored": 6,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P005",
+          1,
+          true
+        ],
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q06",
+      "question_id": "Q06",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 3.259629011154175e-09,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P006",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q08",
+      "question_id": "Q08",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 8.940696716308594e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q12",
+      "question_id": "Q12",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 7.450580596923828e-09,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P012",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q15",
+      "question_id": "Q15",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 5.4016709327697754e-08,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P015",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q20",
+      "question_id": "Q20",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 109,
+        "checks_saved": 109,
+        "checks_compared": 109,
+        "decision_match": 109,
+        "reason_match": 109,
+        "ids_match": 109,
+        "scored": 109,
+        "max_score_diff": 5.4836273193359375e-06,
+        "attempt_status_match": 4,
+        "attempts": 4,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 2
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P020",
+          1,
+          true
+        ],
+        [
+          "P020",
+          2,
+          false
+        ],
+        [
+          "P021",
+          1,
+          true
+        ],
+        [
+          "P021",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q31",
+      "question_id": "Q31",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 72,
+        "checks_saved": 72,
+        "checks_compared": 72,
+        "decision_match": 72,
+        "reason_match": 72,
+        "ids_match": 72,
+        "scored": 72,
+        "max_score_diff": 2.9206275939941406e-06,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P015",
+          1,
+          true
+        ],
+        [
+          "P015",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q34",
+      "question_id": "Q34",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 16,
+        "checks_saved": 16,
+        "checks_compared": 16,
+        "decision_match": 16,
+        "reason_match": 16,
+        "ids_match": 16,
+        "scored": 10,
+        "max_score_diff": 1.989305019378662e-06,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P005",
+          1,
+          true
+        ],
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q36",
+      "question_id": "Q36",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 0,
+        "attempts": 0,
+        "attempt1_prompt_match": 0,
+        "attempt1": 0,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": []
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q37",
+      "question_id": "Q37",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 36,
+        "checks_saved": 36,
+        "checks_compared": 36,
+        "decision_match": 36,
+        "reason_match": 36,
+        "ids_match": 36,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P011",
+          1,
+          true
+        ],
+        [
+          "P011",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q05",
+      "question_id": "Q05",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 75,
+        "checks_saved": 75,
+        "checks_compared": 75,
+        "decision_match": 75,
+        "reason_match": 75,
+        "ids_match": 75,
+        "scored": 75,
+        "max_score_diff": 7.748603820800781e-06,
+        "attempt_status_match": 3,
+        "attempts": 3,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P005",
+          1,
+          true
+        ],
+        [
+          "P005",
+          2,
+          false
+        ],
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q06",
+      "question_id": "Q06",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 2,
+        "checks_saved": 2,
+        "checks_compared": 2,
+        "decision_match": 2,
+        "reason_match": 2,
+        "ids_match": 2,
+        "scored": 2,
+        "max_score_diff": 1.6093254089355469e-06,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P006",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q08",
+      "question_id": "Q08",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 7.078051567077637e-08,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q12",
+      "question_id": "Q12",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 8,
+        "checks_saved": 8,
+        "checks_compared": 8,
+        "decision_match": 8,
+        "reason_match": 8,
+        "ids_match": 8,
+        "scored": 8,
+        "max_score_diff": 1.5832483768463135e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P012",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q15",
+      "question_id": "Q15",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 7.152557373046875e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P015",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q20",
+      "question_id": "Q20",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 4.589557647705078e-06,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P020",
+          1,
+          true
+        ],
+        [
+          "P021",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q31",
+      "question_id": "Q31",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P015",
+          1,
+          true
+        ],
+        [
+          "P015",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q34",
+      "question_id": "Q34",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 9,
+        "checks_saved": 9,
+        "checks_compared": 9,
+        "decision_match": 9,
+        "reason_match": 9,
+        "ids_match": 9,
+        "scored": 9,
+        "max_score_diff": 2.384185791015625e-07,
+        "attempt_status_match": 3,
+        "attempts": 3,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 1
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P005",
+          1,
+          true
+        ],
+        [
+          "P008",
+          1,
+          true
+        ],
+        [
+          "P008",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q36",
+      "question_id": "Q36",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 0,
+        "attempts": 0,
+        "attempt1_prompt_match": 0,
+        "attempt1": 0,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": []
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q37",
+      "question_id": "Q37",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P011",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q05",
+      "question_id": "Q05",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 112,
+        "checks_saved": 112,
+        "checks_compared": 112,
+        "decision_match": 112,
+        "reason_match": 112,
+        "ids_match": 112,
+        "scored": 112,
+        "max_score_diff": 1.895427703857422e-05,
+        "attempt_status_match": 4,
+        "attempts": 4,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 2
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P005",
+          1,
+          true
+        ],
+        [
+          "P005",
+          2,
+          false
+        ],
+        [
+          "P008",
+          1,
+          true
+        ],
+        [
+          "P008",
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q06",
+      "question_id": "Q06",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P006",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q08",
+      "question_id": "Q08",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 4.284083843231201e-08,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q12",
+      "question_id": "Q12",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 1.1920928955078125e-07,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P012",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q15",
+      "question_id": "Q15",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 1,
+        "checks_saved": 1,
+        "checks_compared": 1,
+        "decision_match": 1,
+        "reason_match": 1,
+        "ids_match": 1,
+        "scored": 1,
+        "max_score_diff": 2.60770320892334e-08,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P015",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q20",
+      "question_id": "Q20",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 3,
+        "max_score_diff": 2.5033950805664062e-06,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P020",
+          1,
+          true
+        ],
+        [
+          "P021",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q31",
+      "question_id": "Q31",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P015",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q34",
+      "question_id": "Q34",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "checks": {
+        "keys_match": 3,
+        "checks_saved": 3,
+        "checks_compared": 3,
+        "decision_match": 3,
+        "reason_match": 3,
+        "ids_match": 3,
+        "scored": 2,
+        "max_score_diff": 8.672475814819336e-06,
+        "attempt_status_match": 2,
+        "attempts": 2,
+        "attempt1_prompt_match": 2,
+        "attempt1": 2,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P005",
+          1,
+          true
+        ],
+        [
+          "P008",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q36",
+      "question_id": "Q36",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 0,
+        "attempts": 0,
+        "attempt1_prompt_match": 0,
+        "attempt1": 0,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": []
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q37",
+      "question_id": "Q37",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "checks": {
+        "keys_match": 0,
+        "checks_saved": 0,
+        "checks_compared": 0,
+        "decision_match": 0,
+        "reason_match": 0,
+        "ids_match": 0,
+        "scored": 0,
+        "max_score_diff": 0.0,
+        "attempt_status_match": 1,
+        "attempts": 1,
+        "attempt1_prompt_match": 1,
+        "attempt1": 1,
+        "attempt2_prompt_match": 0,
+        "attempt2": 0
+      },
+      "attempt_sequence_match": true,
+      "status_match": true,
+      "claims_match": true,
+      "answer_match": true,
+      "replay_prompt_matches": [
+        [
+          "P011",
+          1,
+          true
+        ]
+      ]
+    }
+  ]
+}

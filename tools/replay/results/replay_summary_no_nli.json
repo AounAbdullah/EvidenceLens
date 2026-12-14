@@ -1,0 +1,1604 @@
+{
+  "summary": {
+    "files": 60,
+    "retrieval_exact": 60,
+    "retrieval_max_cosine_diff": 2.980232238769531e-07,
+    "gated_top6_match": "30/30",
+    "candidate_units_exact": 60,
+    "selected_units_exact": 60,
+    "units_saved": 644,
+    "units_reproduced": 644
+  },
+  "rows": [
+    {
+      "file": "baseline_3b/Q01",
+      "question_id": "Q01",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 22,
+        "mine": 22,
+        "common": 22
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 22,
+        "mine": 22,
+        "common": 22
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q02",
+      "question_id": "Q02",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 20,
+        "mine": 20,
+        "common": 20
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 20,
+        "mine": 20,
+        "common": 20
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q03",
+      "question_id": "Q03",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q04",
+      "question_id": "Q04",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q07",
+      "question_id": "Q07",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q09",
+      "question_id": "Q09",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q10",
+      "question_id": "Q10",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q11",
+      "question_id": "Q11",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q13",
+      "question_id": "Q13",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q14",
+      "question_id": "Q14",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q16",
+      "question_id": "Q16",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q17",
+      "question_id": "Q17",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q18",
+      "question_id": "Q18",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q19",
+      "question_id": "Q19",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q21",
+      "question_id": "Q21",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q22",
+      "question_id": "Q22",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q23",
+      "question_id": "Q23",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q24",
+      "question_id": "Q24",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q25",
+      "question_id": "Q25",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 24,
+        "mine": 24,
+        "common": 24
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q26",
+      "question_id": "Q26",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q27",
+      "question_id": "Q27",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q28",
+      "question_id": "Q28",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q29",
+      "question_id": "Q29",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q30",
+      "question_id": "Q30",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q32",
+      "question_id": "Q32",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q33",
+      "question_id": "Q33",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q35",
+      "question_id": "Q35",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q38",
+      "question_id": "Q38",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 11,
+        "mine": 11,
+        "common": 11
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 11,
+        "mine": 11,
+        "common": 11
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q39",
+      "question_id": "Q39",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "baseline_3b/Q40",
+      "question_id": "Q40",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 15,
+        "mine": 15,
+        "common": 15
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 15,
+        "mine": 15,
+        "common": 15
+      },
+      "gated_top6_match": true
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q05",
+      "question_id": "Q05",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q06",
+      "question_id": "Q06",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q08",
+      "question_id": "Q08",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q12",
+      "question_id": "Q12",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q15",
+      "question_id": "Q15",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q20",
+      "question_id": "Q20",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q31",
+      "question_id": "Q31",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q34",
+      "question_id": "Q34",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q36",
+      "question_id": "Q36",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-1.5B-Instruct/Q37",
+      "question_id": "Q37",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q05",
+      "question_id": "Q05",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q06",
+      "question_id": "Q06",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q08",
+      "question_id": "Q08",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q12",
+      "question_id": "Q12",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q15",
+      "question_id": "Q15",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q20",
+      "question_id": "Q20",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q31",
+      "question_id": "Q31",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q34",
+      "question_id": "Q34",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q36",
+      "question_id": "Q36",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      }
+    },
+    {
+      "file": "Qwen__Qwen2.5-3B-Instruct/Q37",
+      "question_id": "Q37",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q05",
+      "question_id": "Q05",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q06",
+      "question_id": "Q06",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q08",
+      "question_id": "Q08",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q12",
+      "question_id": "Q12",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q15",
+      "question_id": "Q15",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q20",
+      "question_id": "Q20",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q31",
+      "question_id": "Q31",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.980232238769531e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q34",
+      "question_id": "Q34",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 2.384185791015625e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 16,
+        "mine": 16,
+        "common": 16
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q36",
+      "question_id": "Q36",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.1920928955078125e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 0,
+        "mine": 0,
+        "common": 0
+      }
+    },
+    {
+      "file": "Qwen__Qwen3-4B-Instruct-2507/Q37",
+      "question_id": "Q37",
+      "retrieval": {
+        "entries_match": true,
+        "query_match": true,
+        "ids_order": true,
+        "ranks": true,
+        "adjusted": true,
+        "max_cos_diff": 1.7881393432617188e-07,
+        "max_adj_diff": 0.0,
+        "exact": true
+      },
+      "candidate_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      },
+      "selected_units": {
+        "exact": true,
+        "saved": 8,
+        "mine": 8,
+        "common": 8
+      }
+    }
+  ]
+}
