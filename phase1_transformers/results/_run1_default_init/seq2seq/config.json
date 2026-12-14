@@ -1,0 +1,28 @@
+{
+ "d_model": 128,
+ "n_enc": 2,
+ "n_dec": 2,
+ "n_heads": 4,
+ "d_ff": 512,
+ "src_max_len": 256,
+ "tgt_max_len": 48,
+ "dropout": 0.15,
+ "batch_size": 32,
+ "lr": 0.0007,
+ "weight_decay": 0.01,
+ "warmup": 150,
+ "epochs": 30,
+ "seed": 13,
+ "vocab_min_freq": 2,
+ "vocab_max": 8000,
+ "evals_per_epoch": 1,
+ "no_repeat_ngram": 3,
+ "decode": "greedy",
+ "vocab_size": 8000,
+ "params": 1950208,
+ "examples": {
+  "train_pairs": 1992,
+  "dev": 619,
+  "test": 618
+ }
+}

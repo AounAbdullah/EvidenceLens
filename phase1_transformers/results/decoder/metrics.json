@@ -1,0 +1,10 @@
+{
+ "test_loss": 5.820539712584131,
+ "test_perplexity": 337.1539707749863,
+ "best_step": 189,
+ "best_val_loss": 5.834843558669865,
+ "best_val_perplexity": 342.0112251738961,
+ "uniform_baseline_perplexity": 6000,
+ "unigram_baseline_val_perplexity": 543.8320470444246,
+ "train_seconds": 98.1
+}

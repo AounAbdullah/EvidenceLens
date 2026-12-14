@@ -1,0 +1,24 @@
+{
+ "d_model": 128,
+ "n_layers": 2,
+ "n_heads": 4,
+ "d_ff": 512,
+ "max_len": 256,
+ "dropout": 0.1,
+ "batch_size": 32,
+ "lr": 0.0005,
+ "weight_decay": 0.01,
+ "warmup": 100,
+ "epochs": 10,
+ "seed": 13,
+ "vocab_min_freq": 2,
+ "vocab_max": 8000,
+ "evals_per_epoch": 4,
+ "vocab_size": 8000,
+ "params": 1421187,
+ "split_sizes": {
+  "train": 3600,
+  "val": 450,
+  "test": 450
+ }
+}

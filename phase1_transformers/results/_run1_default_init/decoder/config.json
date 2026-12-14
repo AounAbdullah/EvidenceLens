@@ -1,0 +1,30 @@
+{
+ "d_model": 128,
+ "n_layers": 3,
+ "n_heads": 4,
+ "d_ff": 512,
+ "max_len": 128,
+ "dropout": 0.1,
+ "batch_size": 32,
+ "lr": 0.001,
+ "weight_decay": 0.01,
+ "warmup": 150,
+ "epochs": 6,
+ "seed": 13,
+ "vocab_min_freq": 3,
+ "vocab_max": 6000,
+ "evals_per_epoch": 4,
+ "vocab_size": 6000,
+ "params": 1363072,
+ "blocks": {
+  "train": 6048,
+  "val": 769,
+  "test": 741
+ },
+ "tokens": {
+  "train": 780306,
+  "val": 99222,
+  "test": 95686
+ },
+ "unk_rate_val": 0.04570558948620266
+}
