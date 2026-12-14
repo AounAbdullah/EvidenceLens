@@ -57,6 +57,7 @@ Otherwise the system withholds the answer.
 
 Contributions:
 \begin{enumerate}
+\item three minimal Transformer variants (encoder, decoder, encoder--decoder) built from scratch and verified with masking tests;
 \item a reproducible ingestion and indexing pipeline over 30 papers, giving 1{,}072 retrieval-eligible chunks with document, section and page metadata;
 \item hybrid retrieval with a measured ablation against BM25 and dense retrieval;
 \item claim-level citation verification (NLI plus numeric rules) with an explicit fallback;
@@ -107,7 +108,78 @@ Each sentence must pass verification against its cited spans before it is releas
 
 % ---------------------------------------------------------------------------------------------
 \section{Phase 1: Transformers from Scratch}
-\PH{Phase 1 is not yet part of this submission. Add here: the three variants (encoder-only classifier for NLP/CV/ML abstracts, decoder-only next-token LM on abstracts, encoder--decoder TL;DR generator); their dimensions ($d_\text{model}$, layers, heads, sequence length); the masking scheme; training/validation loss curves; and three qualitative input/output checks per variant. Cite minGPT / the Annotated Transformer if used.}
+\paragraph*{Implementation}
+Three variants were implemented in PyTorch without \code{nn.Transformer} or \code{nn.MultiheadAttention}, following~\cite{vaswani}, minGPT and the Annotated Transformer. The building blocks are:
+\begin{itemize}
+\item a word-level tokenizer fitted on the training split, and token embeddings scaled by $\sqrt{d}$;
+\item sinusoidal positional encoding;
+\item scaled dot-product multi-head attention, $\mathrm{softmax}(QK^\top/\sqrt{d_k})V$, computed on $[B,h,T,d_k]$ tensors;
+\item a GELU FFN ($d\!\rightarrow\!4d\!\rightarrow\!d$) and pre-LayerNorm residual blocks;
+\item boolean masks: padding $[B,1,1,T]$, causal $[1,1,T,T]$, and both combined for decoder self-attention.
+\end{itemize}
+
+\paragraph*{Verification}
+Unit tests confirm four properties:
+\begin{itemize}
+\item the attention formula matches the expected computation;
+\item changing future tokens leaves earlier decoder outputs unchanged;
+\item adding padding does not change the encoder or seq2seq outputs;
+\item padded keys receive zero attention.
+\end{itemize}
+
+\paragraph*{Tasks and data}
+\begin{itemize}
+\item \textbf{Encoder-only:} classifies abstracts as NLP, CV or ML using the \code{[CLS]} state. The data is 4{,}500 arXiv abstracts (1{,}500 per primary category: cs.CL, cs.CV, cs.LG), split 80/10/10.
+\item \textbf{Decoder-only:} a next-token LM on the same abstracts.
+\item \textbf{Encoder--decoder:} abstract $\rightarrow$ one-line TL;DR, trained on SciTLDR~\cite{scitldr}. It uses cross-attention, teacher forcing and greedy decoding with a 3-gram repeat block.
+\end{itemize}
+All models use $d_\text{model}{=}128$, 2--3 layers, 4 heads and length 128--256, and were trained on a CPU in 11--14 minutes each.
+
+\paragraph*{Results}
+Table~\ref{tab:p1} gives the test results, and Fig.~\ref{fig:p1} the loss curves.
+\begin{itemize}
+\item \textbf{Encoder:} overfits after epoch 3, so the checkpoint with the lowest validation loss is kept.
+\item \textbf{Decoder:} still improving slightly at epoch 10.
+\item \textbf{Encoder--decoder:} early-stopped at epoch 18, with its best checkpoint at epoch 13.
+\end{itemize}
+
+\paragraph*{Sanity checks (three or more per variant, in the repository)}
+\begin{itemize}
+\item \textbf{Encoder:} it classifies hand-written NLP, CV and ML sentences correctly with probability $\ge 0.99$. Its errors concentrate on ML abstracts about images, which it labels CV.
+\item \textbf{Decoder:} it assigns ``art'' 0.047 after ``state of the'' (other candidates $<$0.001). Greedy decoding loops, while top-$k$ sampling gives fluent but incoherent text.
+\item \textbf{Encoder--decoder:} its TL;DRs are on topic but generic, e.g.\ ``we propose a novel graph \ldots{} model'' for a graph-translation paper. It scores below copying the first sentence; 1{,}992 training pairs are too few to learn summarisation from scratch.
+\end{itemize}
+
+\paragraph*{Debugging finding}
+\begin{itemize}
+\item \textbf{Symptom:} with PyTorch's default $\mathcal{N}(0,1)$ embedding initialisation and weight tying, the initial logits had a standard deviation of about 11 and the first loss was about 128 (against $\ln V\!\approx\!8.7$).
+\item \textbf{Effect:} the LM stalled at perplexity 464, and the seq2seq model produced only 2 distinct outputs.
+\item \textbf{Fix:} initialising with $\sigma{=}d^{-1/2}$ resolved both problems.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Phase 1 results (test split, best-validation checkpoint).}
+\label{tab:p1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Variant & Params & Test metric & Baseline \\
+\midrule
+Encoder (2L) & 1.42M & Acc.\ 0.898, macro-F1 0.898 & 0.333 (majority) \\
+Decoder (3L) & 1.36M & Perplexity 83.5 & 544 (unigram) \\
+Enc--dec (2+2L) & 1.95M & ROUGE-L 0.230 & 0.251 (lead-1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/phase1_losses.png}
+\caption{Phase 1 training and validation loss. Dashed line: checkpoint with the lowest validation loss.}
+\label{fig:p1}
+\end{figure*}
 
 % ---------------------------------------------------------------------------------------------
 \section{Phase 2: Retrieval-Augmented Generation}

@@ -90,3 +90,13 @@ Handbook; baseline_v4 original code (optional now); Phase 1 files; Colab runs; h
 - WP3 asks for an ablation over chunking strategies and top-k. Hybrid/BM25/dense is done; a top-k sweep is cheap.
 - Videos: each 7–10 min (hard cap 12). Video 2: every member explains code THEY wrote, on camera. Rubric penalises reading AI comments off a script.
 - Folders phase1_transformers/, phase2_rag/, phase3_peft/; requirements.txt, README.md.
+
+## Phase 1 DONE (2026-12-15, AI-implemented at the user's request; CPU)
+- Code: `phase1_transformers/` (tokenizer, transformer, three train scripts). Tests: `tests/test_phase1.py`, 8 passing; full suite 39 passing.
+- Results:
+  - Encoder accuracy 0.898 (majority baseline 0.333).
+  - Decoder LM perplexity 83.5 (unigram 544).
+  - Encoder–decoder ROUGE-L 0.230 (lead-1 0.251).
+- Run 1, with default embedding init plus weight tying, stalled. It is archived in `results/_run1_default_init` and documented as a finding.
+- Report Phase 1 section filled in. The report may now exceed 6 pages: check on Overleaf.
+- Video 2 requires every member to explain code they wrote. The user must study the Phase 1 code before recording.

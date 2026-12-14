@@ -1,0 +1,22 @@
+vocab 8000  params 1,950,208  train pairs 1992  steps/epoch 63
+{'step': 63, 'epoch': 1.0, 'train_loss': 8.916358788808187, 'val_loss': 7.45218419272648, 'elapsed_s': 45.7}
+{'step': 126, 'epoch': 2.0, 'train_loss': 6.626777474842374, 'val_loss': 6.124687808780786, 'elapsed_s': 91.8}
+{'step': 189, 'epoch': 3.0, 'train_loss': 6.02846790495373, 'val_loss': 5.927700949870917, 'elapsed_s': 137.2}
+{'step': 252, 'epoch': 4.0, 'train_loss': 5.772341213529072, 'val_loss': 5.701432294033589, 'elapsed_s': 183.3}
+{'step': 315, 'epoch': 5.0, 'train_loss': 5.520451121860081, 'val_loss': 5.57900871890479, 'elapsed_s': 229.1}
+{'step': 378, 'epoch': 6.0, 'train_loss': 5.281857112097362, 'val_loss': 5.444028559681622, 'elapsed_s': 274.9}
+{'step': 441, 'epoch': 7.0, 'train_loss': 5.075994688367087, 'val_loss': 5.370180913753713, 'elapsed_s': 320.9}
+{'step': 504, 'epoch': 8.0, 'train_loss': 4.882440181005569, 'val_loss': 5.326116816578043, 'elapsed_s': 367.3}
+{'step': 567, 'epoch': 9.0, 'train_loss': 4.72211075585986, 'val_loss': 5.286422100581378, 'elapsed_s': 412.5}
+{'step': 630, 'epoch': 10.0, 'train_loss': 4.560626204051669, 'val_loss': 5.274337354865064, 'elapsed_s': 457.7}
+{'step': 693, 'epoch': 11.0, 'train_loss': 4.422600360143752, 'val_loss': 5.258769096588467, 'elapsed_s': 502.9}
+{'step': 756, 'epoch': 12.0, 'train_loss': 4.278201572478763, 'val_loss': 5.256994065554305, 'elapsed_s': 548.7}
+{'step': 819, 'epoch': 13.0, 'train_loss': 4.134419762899006, 'val_loss': 5.256037280522404, 'elapsed_s': 594.3}
+{'step': 882, 'epoch': 14.0, 'train_loss': 4.019458679925828, 'val_loss': 5.271557534982466, 'elapsed_s': 639.5}
+{'step': 945, 'epoch': 15.0, 'train_loss': 3.896039274003771, 'val_loss': 5.295125015689365, 'elapsed_s': 684.6}
+{'step': 1008, 'epoch': 16.0, 'train_loss': 3.7908547303033253, 'val_loss': 5.309647315656072, 'elapsed_s': 729.9}
+{'step': 1071, 'epoch': 17.0, 'train_loss': 3.686628462776305, 'val_loss': 5.328587349162069, 'elapsed_s': 774.8}
+{'step': 1134, 'epoch': 18.0, 'train_loss': 3.597665994886368, 'val_loss': 5.354488290337916, 'elapsed_s': 819.4}
+early stop at epoch 18
+{'test_loss_first_ref': 5.1896683903925, 'test_rougeL_f1_max_over_refs': 0.23032255892660392, 'lead1_baseline_rougeL_f1': 0.2514780844068272, 'distinct_predictions': 610, 'n_test': 618, 'best_step': 819, 'best_epoch': 13.0, 'best_val_loss': 5.256037280522404, 'train_seconds': 855.0}
+done in 855.0 s

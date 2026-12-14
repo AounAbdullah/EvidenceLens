@@ -9,7 +9,7 @@
  "lr": 0.001,
  "weight_decay": 0.01,
  "warmup": 150,
- "epochs": 1,
+ "epochs": 10,
  "seed": 13,
  "vocab_min_freq": 3,
  "vocab_max": 6000,

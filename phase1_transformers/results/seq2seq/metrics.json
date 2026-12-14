@@ -1,0 +1,11 @@
+{
+ "test_loss_first_ref": 5.1896683903925,
+ "test_rougeL_f1_max_over_refs": 0.23032255892660392,
+ "lead1_baseline_rougeL_f1": 0.2514780844068272,
+ "distinct_predictions": 610,
+ "n_test": 618,
+ "best_step": 819,
+ "best_epoch": 13.0,
+ "best_val_loss": 5.256037280522404,
+ "train_seconds": 855.0
+}

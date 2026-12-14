@@ -1,0 +1,50 @@
+{
+ "test_loss": 0.3007742332915465,
+ "test_accuracy": 0.8977777777777778,
+ "macro_f1": 0.8975,
+ "per_class": {
+  "NLP": {
+   "precision": 0.9396,
+   "recall": 0.9333,
+   "f1": 0.9365
+  },
+  "CV": {
+   "precision": 0.8742,
+   "recall": 0.9267,
+   "f1": 0.8997
+  },
+  "ML": {
+   "precision": 0.8803,
+   "recall": 0.8333,
+   "f1": 0.8562
+  }
+ },
+ "confusion_matrix_rows_gold_cols_pred": {
+  "labels": [
+   "NLP",
+   "CV",
+   "ML"
+  ],
+  "matrix": [
+   [
+    140,
+    1,
+    9
+   ],
+   [
+    3,
+    139,
+    8
+   ],
+   [
+    6,
+    19,
+    125
+   ]
+  ]
+ },
+ "best_step": 336,
+ "best_val_loss": 0.30188901122969886,
+ "majority_baseline_accuracy": 0.3333333333333333,
+ "train_seconds": 640.1
+}

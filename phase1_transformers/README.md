@@ -63,7 +63,52 @@ All scripts use seed 13. CPU results can differ slightly between machines and Py
 
 ## Results
 
-RESULTS_PLACEHOLDER
+All models were trained on CPU (Ryzen 5 5600, 6 threads). For each one, the checkpoint with the lowest validation loss was evaluated once on test. Loss curves are in `results/<variant>/loss_curve.png`, and qualitative checks are in `results/<variant>/sanity_checks.md`.
+
+| Variant | Size | Train time | Best epoch (val) | Test result | Reference point |
+|---|---|---|---|---|---|
+| Encoder classifier | d 128, 2 layers, 4 heads, len 256; 1.42M params | 10.7 min | 3.0 | accuracy **0.898**, macro-F1 0.898 | majority class 0.333 |
+| Decoder LM | d 128, 3 layers, 4 heads, context 128; 1.36M params (tied) | 13.7 min | 10.0 | perplexity **83.5** | unigram 544; uniform 6,000 |
+| Encoder–decoder | d 128, 2+2 layers, 4 heads, src 256 / tgt 48; 1.95M params (tied) | 14.3 min (early-stopped at 18 of 30 epochs) | 13.0 | ROUGE-L F1 **0.230** (max over refs); 610/618 distinct outputs | copy first sentence ("lead-1") 0.251 |
+
+### Encoder classifier
+- **Confusion matrix** (rows are the gold label, columns the prediction; order NLP/CV/ML):
+
+  | Gold \ Predicted | NLP | CV | ML |
+  |---|---|---|---|
+  | NLP | 140 | 1 | 9 |
+  | CV | 3 | 139 | 8 |
+  | ML | 6 | 19 | 125 |
+
+- **Errors:** ML is the hardest class (F1 0.856) and is most often confused with CV. Many cs.LG papers are about images.
+- **Overfitting:** validation loss rises after epoch 3 while training loss approaches 0 (1.4M parameters, 3,600 abstracts), so the checkpoint from epoch 3 was kept.
+
+### Decoder LM
+- **Perplexity:** 83.5 is 6.5× lower than a unigram model, so the model uses its context.
+- **Next-word checks:**
+  - after "state of the", the word "art" has probability 0.047, against <0.001 for "model";
+  - after "experimental results show that our", "method" has 0.221.
+- **Greedy decoding:** it falls into loops ("the <unk> of the <unk> ..."), the usual failure of greedy decoding with a small LM.
+- **Top-k sampling:** it gives locally fluent but incoherent abstract-like text.
+- **Vocabulary coverage:** 4.6% of validation tokens are `<unk>` (6k word vocabulary).
+
+### Encoder–decoder (TL;DR)
+- **Output quality:** the model writes topical, well-formed TL;DRs ("we propose a novel graph … model …" for a graph-translation paper). They are generic, and they score below simply copying the abstract's first sentence.
+- **Why:** 1,992 training pairs are far too few to learn summarisation from scratch. Pretrained seq2seq models are trained on billions of tokens.
+- **Training:** validation loss is lowest at epoch 13, and training stopped early at epoch 18.
+- **Verdict:** this shows that the pipeline (cross-attention, teacher forcing, causal target mask, greedy decoding with an n-gram block) works end to end. It does not show useful summarisation quality.
+
+### Debugging finding: embedding initialisation with weight tying (`results/_run1_default_init/`)
+- **What went wrong:**
+  - The first run used PyTorch's default `nn.Embedding` initialisation, N(0, 1).
+  - The LM and the seq2seq model reuse that matrix as the output projection, so the initial logits had a standard deviation of about 11.
+  - The first loss was about 128 instead of ln(V) ≈ 8.7.
+- **Effect:**
+  - The decoder only reached perplexity 464, barely better than unigram.
+  - The seq2seq model produced only 2 distinct outputs for 618 test abstracts.
+  - The untied encoder was unaffected (87.6% accuracy).
+- **Fix:** initialise with std = d^-0.5, so that embeddings × √d have unit scale.
+- **After the fix:** perplexity 83.5, 610 distinct TL;DRs, and the encoder also improved to 89.8%.
 
 ## References
 - A. Vaswani et al., "Attention Is All You Need," NeurIPS 2017.
