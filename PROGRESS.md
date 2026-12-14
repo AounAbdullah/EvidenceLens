@@ -49,7 +49,12 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
 ## GPU runbook (user, Colab T4)
 1. Upload `C:\Evidence lens\EvidenceLens_colab_bundle.zip` to `MyDrive/EvidenceLens/` (latest sha256 prefix in the last `make_colab_bundle.py` output).
 2. DONE. `phase3_peft/QLoRA_Train_Colab.ipynb`: cells 1–9. Outputs in `MyDrive/EvidenceLens/runs/qlora_v2_r16/` (adapter_best, log.jsonl, loss_curve.png, train_summary.json, val_generation.json).
-3. `phase3_peft/RAG_Eval_Colab.ipynb`: cell 6 (dev reproduction check; choose dtype), cell 7 (dev adapter), then cell 8 (FINAL test, once). Download `MyDrive/EvidenceLens/rag_runs.zip` into `c:\Evidence lens\`.
+3. Dev gate PASSED 2026-12-14 (user-pasted output; raw files arrive with rag_runs.zip):
+   - Cell 6, base fp16: 12/12 attempt-1 prompts and generations identical to the frozen run, 10/10 final statuses identical. Precision fp16 is fixed for all runs.
+   - Cell 7, adapter (sha e2c77769…): same status counts as base (7 answered, 2 support_check_failed, 1 insufficient).
+   - Q05 (LiLT transfer): base answered about LayoutXLM (off-target); adapter gives a LiLT result, not the mechanism (partial). Q34 adapter answer is also result-focused.
+   - Nothing was tuned on dev. Next: cell 8 final test, run once.
+   `phase3_peft/RAG_Eval_Colab.ipynb`: cell 6 (dev reproduction check; choose dtype), cell 7 (dev adapter), then cell 8 (FINAL test, once). Download `MyDrive/EvidenceLens/rag_runs.zip` into `c:\Evidence lens\`.
 
 ## After GPU results arrive
 - `python tools/eval/compare_systems.py --a rag_runs/test_base_float16 --b rag_runs/test_adapter_float16 --out analysis/final_comparison`
