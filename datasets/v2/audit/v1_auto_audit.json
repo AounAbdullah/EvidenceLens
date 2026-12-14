@@ -1,0 +1,140 @@
+{
+ "offset_errors": [],
+ "hash_errors": [],
+ "user_rebuild_errors": [],
+ "boundary_flags": [
+  {
+   "id": "S116-direct",
+   "chunk_id": "P014_V2_C00016",
+   "flags": [
+    "no_terminal_punct"
+   ],
+   "excerpt_head": "DROP is a reading-comprehension-style QA dataset where the input is a paragraph ",
+   "excerpt_tail": "ks. has 96k question and answer pairs over 6.7K paragraphs.6"
+  },
+  {
+   "id": "S242-direct",
+   "chunk_id": "P029_V2_C00044",
+   "flags": [
+    "starts_lowercase"
+   ],
+   "excerpt_head": "were carried out over a timeframe of 12 weeks, after which 8 of the 40 initially",
+   "excerpt_tail": " the 40 initially allocated annotators did not pass the bar."
+  },
+  {
+   "id": "S130-direct",
+   "chunk_id": "P016_V2_C00027",
+   "flags": [
+    "starts_lowercase"
+   ],
+   "excerpt_head": "on small images (96 × 384) of synthetic Wikipedia text with simple reading tasks",
+   "excerpt_tail": "pedia text with simple reading tasks for 150,000 iterations."
+  }
+ ],
+ "duplicate_rows": [],
+ "near_duplicate_questions": [
+  [
+   "S014",
+   "S021",
+   0.62,
+   "How are LayoutLMv2's encoder and text embedding layer initialized?",
+   "How are LayoutLMv3's multimodal encoder and text embedding layer initialized?"
+  ],
+  [
+   "S027",
+   "S026",
+   0.71,
+   "What learning rate and warm-up fraction are used for LayoutLMv3 LARGE?",
+   "What learning rate and warm-up fraction are used for LayoutLMv3 BASE?"
+  ],
+  [
+   "S143",
+   "S141",
+   0.8,
+   "Which learning-rate scheduler is used for DocLLM-1B pretraining?",
+   "What pretraining learning rate is reported for DocLLM-1B?"
+  ],
+  [
+   "S130",
+   "S131",
+   0.62,
+   "How long does Dessurt's reported small-image curriculum stage last?",
+   "What follows Dessurt's small-image curriculum stage?"
+  ],
+  [
+   "S079",
+   "S025",
+   0.71,
+   "What weight decay and Adam beta values are reported for UDOP?",
+   "What weight decay and Adam beta values are reported for LayoutLMv3?"
+  ],
+  [
+   "S010",
+   "S011",
+   0.6,
+   "What is the encoder configuration of LayoutLMv2 BASE?",
+   "What is the encoder configuration of LayoutLMv2 LARGE?"
+  ]
+ ],
+ "passage_count_by_class": {
+  "answerable_1": 250,
+  "answerable_2": 125,
+  "refusal_1": 125
+ },
+ "distractor_reuse": {
+  "distinct_non_direct_passages": 154,
+  "top": [
+   [
+    "We use the AdamW optimizer [20] and a learning rate of 10−4 and weight decay of 0.01.",
+    8
+   ],
+   [
+    "Visual backbones in the two models are based on the same ResNeXt101-FPN architecture.",
+    8
+   ],
+   [
+    "Data Augmentation We leverage data augmentation to enhance the variety of the pre-training",
+    7
+   ],
+   [
+    "We propose using the adjusted rand index [20] (ARI) as a metric.",
+    7
+   ],
+   [
+    "PDF pages are converted to images using the pdf2image package7.",
+    7
+   ],
+   [
+    "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-image",
+    7
+   ],
+   [
+    "We train our model on 8 NVIDIA Tesla V100 32GB GPUs with a total batch size of 80.",
+    7
+   ],
+   [
+    "The maximum sequence length N is set as 512.",
+    7
+   ],
+   [
+    "We use a weight decay of 1𝑒−2, and (𝛽1, 𝛽2) = (0.9, 0.98).",
+    6
+   ],
+   [
+    "The learning rate schedule uses a linear warmup of 1000 steps to 0.01, followed by cosine ",
+    6
+   ]
+  ]
+ },
+ "gold_text_overlap": [],
+ "gold_chunk_overlap": [],
+ "semantic": {
+  "model": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "pairs_scored": 10000,
+  "max_qa_vs_qa": 0.8496760129928589,
+  "max_passage_vs_gold": 0.8644879460334778,
+  "n_pairs_ge_0_80": 81,
+  "n_pairs_ge_0_85": 3
+ }
+}

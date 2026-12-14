@@ -1,0 +1,209 @@
+{
+  "note": "Distractor spans rejected by the AI reviewer (Claude) after reading the first automatic build. Matching is by substring of the candidate sentence. Not human-verified.",
+  "global_reject_substrings": [
+    {
+      "text": "We approach the entity-linking task as a binary classiﬁcation task",
+      "reason": "Passage of dropped leaking group S209 (restates part of Q25/Q32 reference)."
+    },
+    {
+      "text": "Approaches to address form-understanding challenges include",
+      "reason": "Restates FUNSD's three-task decomposition (Q25/Q32 target fact)."
+    },
+    {
+      "text": "The canonical structure annotation on the right merges these cells",
+      "reason": "Restates canonicalization merging oversegmented cells (Q26 target fact)."
+    },
+    {
+      "text": "original MATCHA model is also pretrained with the task of plot derendering",
+      "reason": "Restates MatCha chart/plot derendering pretraining (Q14/Q35 target fact)."
+    },
+    {
+      "text": "PubLayNet and DocBank were both generated from scientific document repositories",
+      "reason": "Restates Q29 reference (existing datasets sourced only from scientific repositories)."
+    },
+    {
+      "text": "In contrast to PubLayNet and DocBank, we relied on human annotation",
+      "reason": "Restates Q29 target fact."
+    },
+    {
+      "text": "Pareto optimal data pruning",
+      "reason": "Text from an example page reproduced inside the Nougat paper, not Nougat content."
+    },
+    {
+      "text": "probe student",
+      "reason": "Text from an example page reproduced inside the Nougat paper."
+    },
+    {
+      "text": "After the dataset has been pruned",
+      "reason": "Text from an example page reproduced inside the Nougat paper."
+    },
+    {
+      "text": "Replica calculation of the generalization error",
+      "reason": "Text from an example page reproduced inside the Nougat paper."
+    },
+    {
+      "text": "Nougat Blecher et al.",
+      "reason": "Running header fused with figure text."
+    },
+    {
+      "text": "Open-angle glaucoma",
+      "reason": "Medical text from an example page inside the PubLayNet paper."
+    },
+    {
+      "text": "hypercoagulability",
+      "reason": "Medical text from an example page inside the PubLayNet paper."
+    },
+    {
+      "text": "AIRPORT SKETCH",
+      "reason": "Example-page text inside the DocLayNet paper."
+    },
+    {
+      "text": "In 1841, when AGL supplied the gas",
+      "reason": "Example-page text inside the DocLayNet paper."
+    },
+    {
+      "text": "South African rappers are lazy",
+      "reason": "Example-image text inside the DocOwl 1.5 paper."
+    },
+    {
+      "text": "To summarize, the key contributions of our work are: 1.",
+      "reason": "Truncated list header without content."
+    },
+    {
+      "text": "MATH is synthetically created, containing two million training examples",
+      "reason": "States MATH is MatCha pretraining data (Q14/Q35 target fact)."
+    },
+    {
+      "text": "The distance between the observer's pupils",
+      "reason": "Example-page text inside the DocLayNet paper."
+    },
+    {
+      "text": "A typical training algorithm (used in support vector machines",
+      "reason": "Example-page text inside the Nougat paper."
+    },
+    {
+      "text": "Lorem ipsum dolor sit amet",
+      "reason": "Placeholder text from an example page in the Nougat paper."
+    },
+    {
+      "text": "AI: Lo Wu Control Point",
+      "reason": "Example dialogue fragment in the mPLUG-DocOwl paper."
+    },
+    {
+      "text": "Please provide me with your specific question",
+      "reason": "Example model output fragment in the mPLUG-DocOwl paper."
+    },
+    {
+      "text": "learners take responsibilities to apply various generic skills",
+      "reason": "Example-image text inside the DocOwl 1.5 paper."
+    },
+    {
+      "text": "What's the value of the Very well bar",
+      "reason": "Example question fragment inside the DocOwl 1.5 paper."
+    },
+    {
+      "text": "The SIS # of L. MacWilliams",
+      "reason": "Example answer fragment inside the DocOwl 1.5 paper."
+    },
+    {
+      "text": "A: 23 sep 1970 Q:",
+      "reason": "Example QA fragment inside the DocVQA paper."
+    },
+    {
+      "text": "Acknowledgements We thank Amazon for supporting the annotation effort",
+      "reason": "Truncated acknowledgement."
+    },
+    {
+      "text": "What percentage of workers are not working from home?",
+      "reason": "Example question fragment inside the InfographicVQA paper."
+    },
+    {
+      "text": "MIA and DMIA was quantiﬁed by HPLC",
+      "reason": "Example-page medical text inside the PubLayNet paper."
+    },
+    {
+      "text": "MIA and DMIA was quantified by HPLC",
+      "reason": "Example-page medical text inside the PubLayNet paper."
+    },
+    {
+      "text": "Then, by rotating the case, the magnification can be changed.",
+      "reason": "Example-page text inside the DocLayNet paper."
+    },
+    {
+      "text": "The shop sells various types of clothing",
+      "reason": "Example model output inside the mPLUG-DocOwl paper."
+    }
+  ],
+  "rejects": [
+    {
+      "group": "N001",
+      "text": "we also leverage image features to incorporate words’ visual information into LayoutLM",
+      "reason": "Partially answers why image embeddings are added (refusal row would become answerable)."
+    },
+    {
+      "group": "N015",
+      "text": "is invariant to transpositi",
+      "reason": "States the metric is invariant to transpositions: partially answers the question."
+    },
+    {
+      "group": "N016",
+      "text": "it does not require an external recognition model as prior methods do",
+      "reason": "States an advantage of implicit recognition: partially answers the question."
+    },
+    {
+      "group": "S028",
+      "text": "this task is similar to an auto-encoder image reconstruction but with multi-modal features",
+      "reason": "Paraphrases the reconstruction mechanism: partial answer."
+    },
+    {
+      "group": "S029",
+      "text": "All pretraining tasks were designed such that the network needs the collaboration of both visual and language features",
+      "reason": "Answers the question (collaboration of modalities)."
+    },
+    {
+      "group": "S235",
+      "text": "providing the annotation guideline and a set of random practice pages",
+      "reason": "Reveals that an annotation guideline exists: partial answer by inference."
+    },
+    {
+      "group": "S239",
+      "text": "annotator staff were not able to see each other’s annotations",
+      "reason": "Could be read as answering whether annotators could see reference annotations."
+    },
+    {
+      "group": "N025",
+      "text": "Dealing with multiple pages largely increases the amount of input data",
+      "reason": "Hints at the long-sequence rationale: partial answer."
+    },
+    {
+      "group": "S052",
+      "text": "In (F), 10 samples are used",
+      "reason": "States one of the few-example training-set sizes: partial answer."
+    },
+    {
+      "group": "S081",
+      "text": "which is 1-to-1 invertible to a JSON",
+      "reason": "Answers the question (one-to-one invertible)."
+    },
+    {
+      "group": "S167",
+      "text": "This adapter comprises a single-layer cross-attention module initialized randomly",
+      "reason": "Answer sentence itself; never usable as a refusal distractor."
+    },
+    {
+      "group": "S190",
+      "text": "if we go by substring matching, it will match with a 3",
+      "reason": "Explains the subsequence-matching choice: partial answer."
+    },
+    {
+      "group": "S191",
+      "text": "If no match is found, the particular question is not used",
+      "reason": "Answers how unmatched questions were handled: partial answer."
+    },
+    {
+      "group": "S210",
+      "text": "we reuse the semantic entity input features built for the entity labeling task",
+      "reason": "Describes the entity-linking input features: partial answer."
+    }
+  ]
+}

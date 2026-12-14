@@ -1,0 +1,847 @@
+{
+  "note": "AI-proposed decisions by Claude (AI reviewer). These are NOT human verification. human_verified stays false until the student reviews each row and exports a decisions file.",
+  "review": {
+    "type": "AI-assisted (Claude)",
+    "human_verified": false
+  },
+  "generated": "2026-12-14",
+  "dataset_files_sha256": {
+    "train.jsonl": "3f8e10f03082c555d065356b53f6a0b732e4df0d6e6fbae3545753a706276aa7",
+    "validation.jsonl": "aa75e83990eafc0f545ebe5a89113f22c6e831f31c9f5bcd302eed5fdf6fe101",
+    "provenance.jsonl": "933ae5e963812823f59f8f32143933cc89eb9d53a1d354414ace9a0de9b4f6f6"
+  },
+  "summary": {
+    "rows": 65,
+    "ai_approve": 65,
+    "ai_reject": 0,
+    "ai_edit": 0,
+    "flag_counts": {
+      "new_question_v2": 9,
+      "numeric_answer_check_numbers": 26,
+      "hard_negative_near_topic_passages": 18,
+      "long_context": 14,
+      "contains_v1_distractor": 25,
+      "answer_source_shared_with_other_question": 14,
+      "edited_in_v2": 4
+    }
+  },
+  "rows": [
+    {
+      "id": "N031-direct",
+      "group_id": "N031",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "N031-missing_evidence",
+      "group_id": "N031",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "N031-with_distractors",
+      "group_id": "N031",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "N032-direct",
+      "group_id": "N032",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "N032-missing_evidence",
+      "group_id": "N032",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "N032-with_distractors",
+      "group_id": "N032",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "numeric_answer_check_numbers",
+        "long_context"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "N033-direct",
+      "group_id": "N033",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "N033-missing_evidence",
+      "group_id": "N033",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "long_context",
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "N033-with_distractors",
+      "group_id": "N033",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "new_question_v2",
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S037-direct",
+      "group_id": "S037",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S037-with_distractors",
+      "group_id": "S037",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "long_context",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S038-direct",
+      "group_id": "S038",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Same answer-source passage family as S037/S039/S040/S041 (LiLT KPL paragraph); questions target different facts."
+    },
+    {
+      "id": "S038-missing_evidence",
+      "group_id": "S038",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct. Same answer-source passage family as S037/S039/S040/S041 (LiLT KPL paragraph); questions target different facts."
+    },
+    {
+      "id": "S039-direct",
+      "group_id": "S039",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S039-missing_evidence",
+      "group_id": "S039",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S039-with_distractors",
+      "group_id": "S039",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "long_context",
+        "contains_v1_distractor",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S040-direct",
+      "group_id": "S040",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S040-missing_evidence",
+      "group_id": "S040",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S041-direct",
+      "group_id": "S041",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Answer source chunk contains an out-of-order sentence (\"To deal with it, ...\") from PDF extraction; the loss statement itself is clean."
+    },
+    {
+      "id": "S041-with_distractors",
+      "group_id": "S041",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Answer source chunk contains an out-of-order sentence (\"To deal with it, ...\") from PDF extraction; the loss statement itself is clean."
+    },
+    {
+      "id": "S042-direct",
+      "group_id": "S042",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S042-missing_evidence",
+      "group_id": "S042",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S043-direct",
+      "group_id": "S043",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "edited_in_v2",
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Edited in v2: question/answer no longer claim the setting is specific to LiLT BASE."
+    },
+    {
+      "id": "S043-with_distractors",
+      "group_id": "S043",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "edited_in_v2",
+        "numeric_answer_check_numbers",
+        "long_context",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Edited in v2: question/answer no longer claim the setting is specific to LiLT BASE."
+    },
+    {
+      "id": "S044-direct",
+      "group_id": "S044",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S044-missing_evidence",
+      "group_id": "S044",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P005",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S098-direct",
+      "group_id": "S098",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S098-missing_evidence",
+      "group_id": "S098",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S099-direct",
+      "group_id": "S099",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. S099/S100/S101 share one source sentence; each asks a different fact."
+    },
+    {
+      "id": "S099-with_distractors",
+      "group_id": "S099",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "contains_v1_distractor",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. S099/S100/S101 share one source sentence; each asks a different fact."
+    },
+    {
+      "id": "S100-direct",
+      "group_id": "S100",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S100-missing_evidence",
+      "group_id": "S100",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S101-direct",
+      "group_id": "S101",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S101-missing_evidence",
+      "group_id": "S101",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S101-with_distractors",
+      "group_id": "S101",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "contains_v1_distractor",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S102-direct",
+      "group_id": "S102",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S102-missing_evidence",
+      "group_id": "S102",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S103-direct",
+      "group_id": "S103",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S103-with_distractors",
+      "group_id": "S103",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S104-direct",
+      "group_id": "S104",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "edited_in_v2",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Edited in v2: question no longer presupposes a \"conservative\" learning rate."
+    },
+    {
+      "id": "S104-missing_evidence",
+      "group_id": "S104",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "edited_in_v2",
+        "long_context",
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct. Edited in v2: question no longer presupposes a \"conservative\" learning rate."
+    },
+    {
+      "id": "S105-direct",
+      "group_id": "S105",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Answer normalises \"5 · 10−5\" to 5e-5 and \"7.5 · 10−6\" to 7.5e-6."
+    },
+    {
+      "id": "S105-missing_evidence",
+      "group_id": "S105",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct. Answer normalises \"5 · 10−5\" to 5e-5 and \"7.5 · 10−6\" to 7.5e-6."
+    },
+    {
+      "id": "S105-with_distractors",
+      "group_id": "S105",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P012",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "contains_v1_distractor",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it. Answer normalises \"5 · 10−5\" to 5e-5 and \"7.5 · 10−6\" to 7.5e-6."
+    },
+    {
+      "id": "S162-direct",
+      "group_id": "S162",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S162-missing_evidence",
+      "group_id": "S162",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S163-direct",
+      "group_id": "S163",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S163-missing_evidence",
+      "group_id": "S163",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S163-with_distractors",
+      "group_id": "S163",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S164-direct",
+      "group_id": "S164",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S164-missing_evidence",
+      "group_id": "S164",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S165-direct",
+      "group_id": "S165",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S165-with_distractors",
+      "group_id": "S165",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers",
+        "long_context",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S166-direct",
+      "group_id": "S166",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S166-missing_evidence",
+      "group_id": "S166",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S167-direct",
+      "group_id": "S167",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S167-missing_evidence",
+      "group_id": "S167",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S167-with_distractors",
+      "group_id": "S167",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S168-direct",
+      "group_id": "S168",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S168-missing_evidence",
+      "group_id": "S168",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S169-direct",
+      "group_id": "S169",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S169-missing_evidence",
+      "group_id": "S169",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    },
+    {
+      "id": "S169-with_distractors",
+      "group_id": "S169",
+      "variant": "with_distractors",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "long_context",
+        "contains_v1_distractor",
+        "answer_source_shared_with_other_question"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S170-direct",
+      "group_id": "S170",
+      "variant": "direct",
+      "label": "answerable",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "numeric_answer_check_numbers"
+      ],
+      "ai_notes": "AI reviewer checked that the answer-source passage states every claim in the target and that no other passage contradicts it."
+    },
+    {
+      "id": "S170-missing_evidence",
+      "group_id": "S170",
+      "variant": "missing_evidence",
+      "label": "refusal",
+      "paper_id": "P020",
+      "ai_decision": "approve",
+      "ai_flags": [
+        "hard_negative_near_topic_passages",
+        "contains_v1_distractor"
+      ],
+      "ai_notes": "AI reviewer read every passage against the question and the held-out reference answer; none states or paraphrases the answer, so INSUFFICIENT_EVIDENCE is proposed as correct."
+    }
+  ]
+}

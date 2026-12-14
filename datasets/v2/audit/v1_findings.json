@@ -1,0 +1,430 @@
+{
+  "note": "Findings on datasets/v1 by an AI reviewer (Claude). Not human-verified.",
+  "findings": [
+    {
+      "group": "S086",
+      "rows": [
+        "S086-direct"
+      ],
+      "category": "unsupported_content",
+      "evidence": "Target expands \"TED\" to \"tree edit distance\"; the passage only says \"a metric based on TED [68]\" (the chunk defines it by formula, never by name).",
+      "decision": "fix",
+      "change": "Answer rewritten to stay within the passage."
+    },
+    {
+      "group": "S043",
+      "rows": [
+        "S043-direct",
+        "S043-with_distractor"
+      ],
+      "category": "unsupported_content",
+      "evidence": "Question and target attribute the sequence length to \"LiLT BASE\"; the passage \"The maximum sequence length N is set as 512.\" does not name a model size.",
+      "decision": "fix",
+      "change": "Question and answer no longer claim BASE."
+    },
+    {
+      "group": "S118",
+      "rows": [
+        "S118-direct"
+      ],
+      "category": "unsupported_content",
+      "evidence": "Target says MatCha has \"approximately 300 million\" parameters; passage states \"300M in MATCHA\" without approximation.",
+      "decision": "fix",
+      "change": "Removed \"approximately\"."
+    },
+    {
+      "group": "S242",
+      "rows": [
+        "S242-direct",
+        "S242-missing_evidence"
+      ],
+      "category": "source_boundary",
+      "evidence": "Excerpt starts mid-sentence (\"were carried out over a timeframe of 12 weeks...\"); the PDF (P029 p5) shows the sentence is interrupted by a figure caption. Target adds \"training bar\", which the excerpt does not state.",
+      "decision": "fix",
+      "change": "Question/answer reworded to the excerpt (\"did not pass the bar\"); excerpt kept because the PDF itself breaks the sentence."
+    },
+    {
+      "group": "S130",
+      "rows": [
+        "S130-direct",
+        "S130-missing_evidence"
+      ],
+      "category": "source_boundary",
+      "evidence": "Excerpt \"on small images (96 x 384) ... for 150,000 iterations.\" starts mid-sentence because chunk P016_V2_C00027 begins there; the subject (\"We first train Dessurt\") is lost. Full sentence exists in P016_V2_C00026 and in the PDF p9.",
+      "decision": "fix",
+      "change": "Source moved to the complete sentence in P016_V2_C00026; question/answer reworded."
+    },
+    {
+      "group": "S104",
+      "rows": [
+        "S104-direct",
+        "S104-missing_evidence"
+      ],
+      "category": "question_presupposition",
+      "evidence": "Question calls the learning rate \"conservative\"; the passage only says it was chosen due to training instabilities.",
+      "decision": "fix",
+      "change": "Question reworded without the presupposition."
+    },
+    {
+      "group": "S135",
+      "rows": [
+        "S135-direct",
+        "S135-with_distractor"
+      ],
+      "category": "vague_wording",
+      "evidence": "Target contains the unsupported filler \"across its training setup\".",
+      "decision": "fix",
+      "change": "Answer tightened to the passage."
+    },
+    {
+      "group": "S116",
+      "rows": [
+        "S116-direct",
+        "S116-missing_evidence"
+      ],
+      "category": "extraction_noise",
+      "evidence": "Excerpt interleaves unrelated text from another column/footnote (\"DROP quently missing and usually not hardcoded in the notebook... 5See Appx. §A for links. has 96k ...\"). Numbers 96k / 6.7K confirmed in chunk.",
+      "decision": "drop",
+      "change": "Dropped together with the MatCha math-reasoning cluster (see leakage)."
+    },
+    {
+      "group": "S114",
+      "rows": [
+        "S114-direct",
+        "S114-missing_evidence"
+      ],
+      "category": "eval_leakage",
+      "evidence": "Chunk P014_V2_C00016 is MatCha section 3.2 Math Reasoning (\"We use two existing textual math reasoning datasets, MATH and DROP for pretraining\"). Test Q35 (and Q14) reference: math reasoning uses rendered numerical problems \"from MATH and DROP\". The question/passage teach that MATH is part of MatCha pretraining.",
+      "decision": "drop",
+      "change": "Group removed; replaced by new MatCha questions from non-eval chunks (N013, N014)."
+    },
+    {
+      "group": "S115",
+      "rows": [
+        "S115-direct",
+        "S115-with_distractor"
+      ],
+      "category": "eval_leakage",
+      "evidence": "Same chunk/cluster as S114 (DROP as MatCha math-reasoning pretraining data; Q35 target fact).",
+      "decision": "drop",
+      "change": "Group removed."
+    },
+    {
+      "group": "S117",
+      "rows": [
+        "S117-direct",
+        "S117-with_distractor"
+      ],
+      "category": "eval_leakage",
+      "evidence": "Same chunk/cluster as S114; target describes DROP reasoning steps in MatCha math-reasoning pretraining (Q35/Q14 target fact).",
+      "decision": "drop",
+      "change": "Group removed."
+    },
+    {
+      "group": "S209",
+      "rows": [
+        "S209-direct",
+        "S209-with_distractor"
+      ],
+      "category": "eval_leakage",
+      "evidence": "Target \"FUNSD formulates entity linking as binary classification of whether a link exists\" restates part of test Q25/Q32 reference (\"entity linking (predicting the relations between semantic entities)\").",
+      "decision": "drop",
+      "change": "Group removed."
+    },
+    {
+      "group": "S132",
+      "rows": [
+        "S132-direct"
+      ],
+      "category": "numeric_check",
+      "evidence": "Passage reads \"( 110k weight update steps)\"; the PDF text layer (P016 p9) also drops the approximation symbol. Target \"approximately 110000\" is the natural reading.",
+      "decision": "keep",
+      "change": null
+    },
+    {
+      "group": "S108",
+      "rows": [
+        "S108-direct",
+        "S108-missing_evidence"
+      ],
+      "category": "eval_leakage",
+      "evidence": "Top semantic pair with test Q13 (Pix2Struct pretraining task). Target is the size/source of the screenshot corpus, not the screenshot-parsing objective.",
+      "decision": "keep",
+      "change": null
+    },
+    {
+      "group": "S203",
+      "rows": [
+        "S203-direct",
+        "S203-with_distractor"
+      ],
+      "category": "eval_leakage",
+      "evidence": "Topic-adjacent to Q25/Q32 (FUNSD). Target (ARI metric for word grouping) is not part of either reference answer.",
+      "decision": "keep",
+      "change": null
+    }
+  ],
+  "numeric_spot_checks_matched": [
+    "S025",
+    "S026",
+    "S045",
+    "S074",
+    "S087",
+    "S104",
+    "S118",
+    "S132",
+    "S135",
+    "S141",
+    "S198",
+    "S199"
+  ],
+  "removed_groups": [
+    "S114",
+    "S115",
+    "S116",
+    "S117",
+    "S209"
+  ],
+  "edited_groups": [
+    "S043",
+    "S086",
+    "S104",
+    "S118",
+    "S130",
+    "S135",
+    "S242"
+  ],
+  "new_groups": [
+    {
+      "gid": "N001",
+      "type": "motivation",
+      "paper": "P001",
+      "chunk": "P001_V2_C00007",
+      "question": "Why does LayoutLM add 2-D position embeddings and image embeddings?"
+    },
+    {
+      "gid": "N002",
+      "type": "motivation",
+      "paper": "P002",
+      "chunk": "P002_V2_C00012",
+      "question": "Why does LayoutLMv2 add a 1D positional embedding to its visual token embeddings?"
+    },
+    {
+      "gid": "N003",
+      "type": "motivation",
+      "paper": "P003",
+      "chunk": "P003_V2_C00034",
+      "question": "Why is the vision modality critical for document layout analysis on PubLayNet, according to the LayoutLMv3 paper?"
+    },
+    {
+      "gid": "N004",
+      "type": "result_number",
+      "paper": "P004",
+      "chunk": "P004_V2_C00027",
+      "question": "What entity-level F1 does DocFormer-base achieve on FUNSD, and by how much does it exceed LayoutLMv2-base?"
+    },
+    {
+      "gid": "N005",
+      "type": "mechanism",
+      "paper": "P006",
+      "chunk": "P006_V2_C00020",
+      "question": "Why does BROS's area-masked language model require clues from distant text blocks?"
+    },
+    {
+      "gid": "N006",
+      "type": "result_number",
+      "paper": "P007",
+      "chunk": "P007_V2_C00024",
+      "question": "How much does StructuralLM improve over LayoutLM in ANLS under the same model size?"
+    },
+    {
+      "gid": "N007",
+      "type": "motivation",
+      "paper": "P008",
+      "chunk": "P008_V2_C00012",
+      "question": "Why can't LayoutXLM reuse LayoutLM's word-level layout strategy?"
+    },
+    {
+      "gid": "N008",
+      "type": "motivation",
+      "paper": "P009",
+      "chunk": "P009_V2_C00027",
+      "question": "Why does UDOP use a large masking ratio of 75%?"
+    },
+    {
+      "gid": "N009",
+      "type": "dataset_statistic",
+      "paper": "P010",
+      "chunk": "P010_V2_C00022",
+      "question": "What are the split sizes of the in-service Business Card dataset in the Donut paper?"
+    },
+    {
+      "gid": "N010",
+      "type": "motivation",
+      "paper": "P011",
+      "chunk": "P011_V2_C00018",
+      "question": "Why does the TrOCR evaluation use cropped textline images from receipts?"
+    },
+    {
+      "gid": "N011",
+      "type": "motivation",
+      "paper": "P013",
+      "chunk": "P013_V2_C00035",
+      "question": "Why have high-resolution images been a bottleneck for pixel-only models, according to the Pix2Struct paper?"
+    },
+    {
+      "gid": "N012",
+      "type": "result_number",
+      "paper": "P013",
+      "chunk": "P013_V2_C00030",
+      "question": "What DocVQA ANLS does Pix2Struct reach, and how does it compare with Donut and UDOP?"
+    },
+    {
+      "gid": "N013",
+      "type": "result_number",
+      "paper": "P014",
+      "chunk": "P014_V2_C00026",
+      "question": "How far behind MatCha is the best-performing VisionTaPas baseline?"
+    },
+    {
+      "gid": "N014",
+      "type": "experimental_setting",
+      "paper": "P014",
+      "chunk": "P014_V2_C00022",
+      "question": "How many fine-tuning steps does MatCha use for PlotQA, and why does this differ from ChartQA?"
+    },
+    {
+      "gid": "N015",
+      "type": "mechanism",
+      "paper": "P015",
+      "chunk": "P015_V2_C00018",
+      "question": "How does the DePlot paper handle table transpositions when computing RMSF1?"
+    },
+    {
+      "gid": "N016",
+      "type": "motivation",
+      "paper": "P016",
+      "chunk": "P016_V2_C00006",
+      "question": "What advantage does Dessurt gain from implicit rather than explicit OCR-based text recognition?"
+    },
+    {
+      "gid": "N017",
+      "type": "motivation",
+      "paper": "P017",
+      "chunk": "P017_V2_C00028",
+      "question": "Why does DocLLM keep only MCQ prompts for the test split of each classification dataset?"
+    },
+    {
+      "gid": "N018",
+      "type": "result_number",
+      "paper": "P018",
+      "chunk": "P018_V2_C00017",
+      "question": "How many mPLUG-DocOwl responses were scored as A in the LLMDoc comparison?"
+    },
+    {
+      "gid": "N019",
+      "type": "result_number",
+      "paper": "P019",
+      "chunk": "P019_V2_C00040",
+      "question": "How does DocOwl 1.5 compare with CogAgent in training data, parameters and results?"
+    },
+    {
+      "gid": "N020",
+      "type": "motivation",
+      "paper": "P019",
+      "chunk": "P019_V2_C00029",
+      "question": "Why does each DocOwl 1.5 word-level or phrase-level sample contain up to five question-answer pairs?"
+    },
+    {
+      "gid": "N021",
+      "type": "result_number",
+      "paper": "P021",
+      "chunk": "P021_V2_C00039",
+      "question": "What scores does Qwen2-VL report on MathVista and MathVision?"
+    },
+    {
+      "gid": "N022",
+      "type": "result_number",
+      "paper": "P022",
+      "chunk": "P022_V2_C00002",
+      "question": "What human accuracy does the DocVQA paper report, and how do existing models compare?"
+    },
+    {
+      "gid": "N023",
+      "type": "motivation",
+      "paper": "P022",
+      "chunk": "P022_V2_C00023",
+      "question": "Why are almost all of DocVQA's top answers numeric values?"
+    },
+    {
+      "gid": "N024",
+      "type": "motivation",
+      "paper": "P023",
+      "chunk": "P023_V2_C00048",
+      "question": "Why does InfographicVQA keep the ST-VQA and DocVQA evaluation protocol?"
+    },
+    {
+      "gid": "N025",
+      "type": "motivation",
+      "paper": "P024",
+      "chunk": "P024_V2_C00030",
+      "question": "Why are Longformer and Big Bird chosen as baselines for MP-DocVQA?"
+    },
+    {
+      "gid": "N026",
+      "type": "result_number",
+      "paper": "P026",
+      "chunk": "P026_V2_C00032",
+      "question": "How does DETR compare with Faster R-CNN for table detection in the PubTables-1M experiments?"
+    },
+    {
+      "gid": "N027",
+      "type": "motivation",
+      "paper": "P027",
+      "chunk": "P027_V2_C00047",
+      "question": "Why do the PubLayNet authors think fine-tuning gives a smaller gain on table detection than on text and lists?"
+    },
+    {
+      "gid": "N028",
+      "type": "motivation",
+      "paper": "P029",
+      "chunk": "P029_V2_C00040",
+      "question": "Why did DocLayNet exclude scanned documents wherever possible?"
+    },
+    {
+      "gid": "N029",
+      "type": "result_number",
+      "paper": "P030",
+      "chunk": "P030_V2_C00038",
+      "question": "What trade-off does ColPali report for token pooling with a pool factor of 3?"
+    },
+    {
+      "gid": "N030",
+      "type": "motivation",
+      "paper": "P030",
+      "chunk": "P030_V2_C00015",
+      "question": "Why does the ColPali paper limit the number of candidate documents for each ViDoRe retrieval task?"
+    },
+    {
+      "gid": "N031",
+      "type": "result_number",
+      "paper": "P020",
+      "chunk": "P020_V2_C00021",
+      "question": "What accuracy does Qwen-VL achieve on VQAv2, OKVQA and GQA?"
+    },
+    {
+      "gid": "N032",
+      "type": "motivation",
+      "paper": "P012",
+      "chunk": "P012_V2_C00034",
+      "question": "Why is waiting for an end-of-sentence token a problem for Nougat when outputs repeat?"
+    },
+    {
+      "gid": "N033",
+      "type": "motivation",
+      "paper": "P005",
+      "chunk": "P005_V2_C00013",
+      "question": "Why does LiLT's layout embedding include a 1D positional embedding?"
+    }
+  ]
+}

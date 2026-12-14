@@ -1,0 +1,278 @@
+{
+  "dataset": "datasets/v2",
+  "rows": 650,
+  "groups": 278,
+  "by_split": {
+    "train": {
+      "direct": 250,
+      "missing_evidence": 195,
+      "with_distractors": 140,
+      "total": 585
+    },
+    "validation": {
+      "direct": 28,
+      "missing_evidence": 22,
+      "with_distractors": 15,
+      "total": 65
+    }
+  },
+  "by_label": {
+    "refusal": 217,
+    "answerable": 433
+  },
+  "human_verified_rows": 0,
+  "system_prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+  "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+  "eval_file_sha256": "139c5be6faa5f8a7bac5728e5c06c1c7d269d7ee40fdbcae1111a8ab2713a950",
+  "files_sha256": {
+    "train.jsonl": "3f8e10f03082c555d065356b53f6a0b732e4df0d6e6fbae3545753a706276aa7",
+    "validation.jsonl": "aa75e83990eafc0f545ebe5a89113f22c6e831f31c9f5bcd302eed5fdf6fe101",
+    "provenance.jsonl": "933ae5e963812823f59f8f32143933cc89eb9d53a1d354414ace9a0de9b4f6f6"
+  },
+  "checker": "tools/data/check_dataset.py",
+  "all_passed": true,
+  "checks": {
+    "json_parse": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": []
+    },
+    "format": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": []
+    },
+    "system_prompt_sha256": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "expected": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303"
+      }
+    },
+    "user_message_rebuild": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": []
+    },
+    "provenance_alignment": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": []
+    },
+    "offsets_and_hashes": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "sources_checked": 2043
+      }
+    },
+    "assistant_format": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "answer_words_max": 29,
+        "answer_words_mean": 14.0
+      }
+    },
+    "refusal_token_exactness": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "token": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    "length_limits": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "max_passages": 8,
+        "passage_chars": [
+          20,
+          1200
+        ],
+        "max_user_chars": 8000,
+        "max_answer_words": 60
+      }
+    },
+    "split_integrity": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "holdout_papers": [
+          "P005",
+          "P012",
+          "P020"
+        ],
+        "train_papers": 27,
+        "validation_papers": [
+          "P005",
+          "P012",
+          "P020"
+        ]
+      }
+    },
+    "duplicates": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": []
+    },
+    "variant_consistency": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "groups": 278
+      }
+    },
+    "refusal_evidence_absent": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "number_warnings": []
+      }
+    },
+    "passage_count_balance": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "train": {
+          "answerable": {
+            "1": 100,
+            "2": 75,
+            "3": 78,
+            "4": 53,
+            "5": 28,
+            "6": 21,
+            "7": 17,
+            "8": 18
+          },
+          "refusal": {
+            "1": 50,
+            "2": 37,
+            "3": 39,
+            "4": 27,
+            "5": 14,
+            "6": 10,
+            "7": 9,
+            "8": 9
+          },
+          "mean_answerable": 3.14,
+          "mean_refusal": 3.15,
+          "max_cdf_gap": 0.003,
+          "refusal_share": 0.333
+        },
+        "validation": {
+          "answerable": {
+            "1": 11,
+            "2": 8,
+            "3": 9,
+            "4": 6,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 2
+          },
+          "refusal": {
+            "1": 6,
+            "2": 4,
+            "3": 4,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "mean_answerable": 3.14,
+          "mean_refusal": 3.14,
+          "max_cdf_gap": 0.018,
+          "refusal_share": 0.338
+        }
+      }
+    },
+    "eval_leakage": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": [],
+      "info": {
+        "eval_questions": 40,
+        "gold_chunks": 57,
+        "shingle_chars": 40,
+        "max_question_jaccard": 0.357,
+        "max_question_jaccard_pair": "S245~Q30",
+        "jaccard_fail": 0.6,
+        "semantic": {
+          "model": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "fail_at": 0.92,
+          "max_cosine": 0.85,
+          "pairs_ge_0.80": 31,
+          "top10": [
+            [
+              "N001",
+              "Q02",
+              0.85
+            ],
+            [
+              "S014",
+              "Q02",
+              0.85
+            ],
+            [
+              "N002",
+              "Q02",
+              0.849
+            ],
+            [
+              "S015",
+              "Q02",
+              0.846
+            ],
+            [
+              "S009",
+              "Q01",
+              0.84
+            ],
+            [
+              "S210",
+              "Q25",
+              0.838
+            ],
+            [
+              "N001",
+              "Q07",
+              0.835
+            ],
+            [
+              "S072",
+              "Q09",
+              0.828
+            ],
+            [
+              "S237",
+              "Q32",
+              0.825
+            ],
+            [
+              "S017",
+              "Q02",
+              0.824
+            ]
+          ]
+        }
+      }
+    },
+    "no_human_verified_claims": {
+      "pass": true,
+      "n_errors": 0,
+      "examples": []
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "pool_sentences": 4924,
+ "removed_eval_similar": 301,
+ "eval_sim_max": 0.75
+}
