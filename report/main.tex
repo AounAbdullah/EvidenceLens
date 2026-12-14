@@ -1,0 +1,415 @@
+% EvidenceLens: IEEE conference-format project report (DS462, Track 1).
+% Compile on Overleaf (pdfLaTeX) or locally: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Red boxes (\PH{...}) mark content that is still missing: fill them in or remove them before submission.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\PH}[1]{\fcolorbox{red}{red!8}{\parbox{0.95\linewidth}{\footnotesize\textbf{TODO:} #1}}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+
+\begin{document}
+
+\title{EvidenceLens: Claim-Verified Retrieval-Augmented Question Answering over Document-AI Papers, with a QLoRA Ablation}
+
+\author{\IEEEauthorblockN{\PH{Author names and registration numbers}}
+\IEEEauthorblockA{DS462 Generative AI with LLMs, GIK Institute of Engineering Sciences and Technology}}
+
+\maketitle
+
+\begin{abstract}
+EvidenceLens answers questions about a corpus of 30 open-access Document-AI papers (Track~1: Scientific Literature Q\&A).
+\begin{itemize}
+\item \textbf{Retrieval:} hybrid BM25 + BGE-small dense retrieval fused with reciprocal rank fusion (RRF), with a dense-similarity fallback.
+\item \textbf{Generation:} Qwen2.5-3B-Instruct writes one sentence per retrieved paper.
+\item \textbf{Verification:} each released claim must pass a numeric rule and an NLI entailment check against the exact evidence span it cites in [PaperID, Section, page] form.
+\item \textbf{Adaptation:} a 4-bit QLoRA adapter (r=16, 29.9M trainable parameters, 0.97\% of the model), trained on an audited 650-example instruction set.
+\end{itemize}
+The adapter was evaluated once on a 30-question held-out benchmark, with retrieval, prompts and the verifier unchanged.
+\begin{itemize}
+\item \textbf{Where it helped:} it raised strict citation precision from 0.67 to 0.88 and reached 100\% format compliance.
+\item \textbf{Where it did not:} strict answer accuracy did not improve (10/27 vs.\ 7/27, paired difference not significant). The adapter became more conservative in the real pipeline than on its validation set, and released one unsupported answer to an unanswerable question.
+\end{itemize}
+We analyse the causes: a distribution shift between synthetic and retrieved contexts, and a verifier that checks support but not relevance.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, hybrid retrieval, claim verification, QLoRA, evaluation
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------------------------------
+\section{Introduction}
+Researchers who read Document-AI papers (LayoutLM, Donut, Pix2Struct, DocLLM, ColPali and others) need answers that cite the exact sentence they rely on.
+A generic LLM answers from memory and cannot show its sources.
+A naive RAG system cites passages, but it may cite a passage that does not support the claim.
+EvidenceLens enforces grounding at the claim level: a sentence is released only if an automatic checker finds it entailed by the span it cites.
+Otherwise the system withholds the answer.
+
+Contributions:
+\begin{enumerate}
+\item a reproducible ingestion and indexing pipeline over 30 papers, giving 1{,}072 retrieval-eligible chunks with document, section and page metadata;
+\item hybrid retrieval with a measured ablation against BM25 and dense retrieval;
+\item claim-level citation verification (NLI plus numeric rules) with an explicit fallback;
+\item an audited instruction dataset and a QLoRA adapter, compared with the base model in a controlled before/after study with blind judging and paired statistics;
+\item a root-cause error analysis, including a post-hoc guardrail.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------
+\section{System Architecture}
+Fig.~\ref{fig:arch} shows the pipeline.
+A question is retrieved against the index. Candidates below a dense-similarity threshold are discarded.
+The surviving evidence is grouped by paper, and the generator writes one sentence per paper.
+Each sentence must pass verification against its cited spans before it is released.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=3.2mm and 3mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=6.5mm, inner sep=2pt, fill=white},
+  off/.style={box, fill=blue!6},
+  dec/.style={box, fill=orange!12},
+  out/.style={box, fill=green!10},
+  >={Stealth[length=1.6mm]}]
+\node[off] (pdf) {30 arXiv PDFs\\+ BibTeX};
+\node[off, right=of pdf] (chunk) {Parse, clean,\\220-word chunks\\(40 overlap)};
+\node[off, right=of chunk] (idx) {BM25 +\\BGE-small/FAISS\\(1{,}072 chunks)};
+\node[box, below=6mm of pdf] (q) {Question};
+\node[box, right=of q] (ret) {Hybrid retrieval\\RRF ($k{=}60$)};
+\node[dec, right=of ret] (gate) {cosine $\ge 0.55$?\\top-6, $\le 3$ papers};
+\node[box, below=6mm of gate] (span) {Evidence spans\\per paper};
+\node[box, left=of span] (gen) {Qwen2.5-3B\\(+ QLoRA adapter)\\1 sentence/paper};
+\node[dec, left=of gen] (ver) {Numeric rule +\\NLI $\ge 0.8$\\(retry once)};
+\node[out, below=5mm of ver] (ans) {Answer with\\{[}PaperID, Sec, p.{]}};
+\node[out, below=5mm of gen] (wh) {Withheld:\\support check failed};
+\node[out, below=5mm of span] (ie) {Insufficient\\evidence};
+\draw[->] (pdf) -- (chunk); \draw[->] (chunk) -- (idx);
+\draw[->] (q) -- (ret); \draw[->] (idx.south) -- (ret.north east);
+\draw[->] (ret) -- (gate); \draw[->] (gate) -- node[right, font=\tiny]{yes} (span);
+\draw[->] (gate.east) -- ++(2mm,0) |- node[pos=0.75, above, font=\tiny]{no} (ie.east);
+\draw[->] (span) -- (gen); \draw[->] (gen) -- (ver);
+\draw[->] (ver) -- node[left, font=\tiny]{pass} (ans);
+\draw[->] (ver.south east) -- node[above right=-1mm, font=\tiny]{fail} (wh.north west);
+\end{tikzpicture}}
+\caption{EvidenceLens architecture. Blue: offline indexing. Orange: guardrails. Green: the three possible outputs.}
+\label{fig:arch}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------
+\section{Phase 1: Transformers from Scratch}
+\PH{Phase 1 is not yet part of this submission. Add here: the three variants (encoder-only classifier for NLP/CV/ML abstracts, decoder-only next-token LM on abstracts, encoder--decoder TL;DR generator); their dimensions ($d_\text{model}$, layers, heads, sequence length); the masking scheme; training/validation loss curves; and three qualitative input/output checks per variant. Cite minGPT / the Annotated Transformer if used.}
+
+% ---------------------------------------------------------------------------------------------
+\section{Phase 2: Retrieval-Augmented Generation}
+\subsection{Corpus, ingestion and chunking}
+\paragraph*{Corpus and parsing}
+The corpus contains 30 open-access arXiv papers on document understanding, with BibTeX metadata.
+PDFs were parsed with PyMuPDF, and each chunk carries quality flags.
+
+\paragraph*{Chunking}
+Text was split into overlapping windows of 220 words with a 40-word overlap.
+Each chunk keeps its paper ID, title, page and a heuristic section label.
+
+\paragraph*{Exclusions}
+References, and some tables and appendices, were conservatively excluded.
+This leaves 1{,}072 of 1{,}313 chunks as retrieval-eligible (median 186 words).
+
+\paragraph*{Reproducibility}
+The chunk file is fingerprinted (SHA-256), and every index and run records this fingerprint.
+
+\subsection{Indexing and hybrid retrieval}
+Two retrievers run side by side:
+\begin{itemize}
+\item \textbf{Dense:} BAAI/bge-small-en-v1.5 embeddings (384-d, normalised) in an exact FAISS inner-product index~\cite{bge,faiss}. Long chunks are embedded in overlapping token windows and mean-pooled.
+\item \textbf{Sparse:} BM25 ($k_1{=}1.5$, $b{=}0.75$)~\cite{bm25}.
+\end{itemize}
+The top-30 lists of both are fused with RRF, $\sum_r 1/(60+\text{rank}_r)$~\cite{rrf}.
+Raw scores are not combined because their scales differ.
+A small intent rule multiplies the RRF score by 1.15 for sections that match the question type, for example ``pretrain'' questions and method sections.
+
+\subsection{Grounded generation and guardrails}
+\paragraph*{Fallback}
+Candidates whose dense cosine similarity is below 0.55 are discarded.
+If none remain, the system answers \emph{Insufficient relevant evidence}.
+Otherwise the top six candidates, from at most three papers, are kept.
+
+\paragraph*{Generation}
+For each paper, the best-matching evidence sentences are selected: single sentences or adjacent pairs, ranked by query-word overlap, at most eight per paper.
+The generator receives a JSON message containing the question, the paper title and the spans.
+A system prompt requires one plain sentence ($\le$60 words) using only the passages, or the exact token \code{INSUFFICIENT\_EVIDENCE}.
+Decoding is greedy, with at most 180 new tokens.
+
+\paragraph*{Claim verification and citations}
+Each sentence is a claim. It is accepted only if both checks pass:
+\begin{itemize}
+\item every number in it appears in the evidence; and
+\item an NLI cross-encoder (DeBERTa-v3-base)~\cite{deberta} gives entailment $\ge 0.8$ for a single cited span or a pair of spans.
+\end{itemize}
+A rejected sentence gets one retry with feedback.
+Accepted claims are printed with inline citations in [PaperID, Section, page; ChunkID] form, linked to the exact span.
+If no claim survives, the answer is withheld (\emph{support check failed}).
+Neither threshold (0.55, 0.8) was calibrated; both are hyper-parameters (Section~\ref{sec:limits}).
+
+\subsection{Generator selection}
+Qwen2.5-1.5B, Qwen2.5-3B~\cite{qwen25} and Qwen3-4B-Instruct were run on the 10 dev questions with identical retrieval.
+All three released 7/10 answers, so release rate does not separate them.
+Under an AI-assisted judgment, released correctness was 5.0, 4.5 and 5.5 out of 8; with $n{=}8$ these differences are not meaningful.
+Qwen2.5-3B was chosen for three reasons:
+\begin{itemize}
+\item \textbf{Faithfulness:} 7/7 of its released claims were fully supported by their cited spans, against 6/9 (1.5B) and 4/7 (4B).
+\item \textbf{Speed:} it decodes 27\% faster than the 4B model.
+\item \textbf{Memory:} it leaves headroom on a 16\,GB T4.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------
+\section{Phase 3: QLoRA Adaptation}
+\subsection{Instruction dataset}
+\paragraph*{Task and format}
+Each example is a (question, paper, passages) $\rightarrow$ one-sentence answer or \code{INSUFFICIENT\_EVIDENCE}.
+It uses exactly the chat template and JSON message of the deployed pipeline; all 650 rows were verified byte-identical in format.
+
+\paragraph*{Audit (v1 to v2)}
+An LLM-assisted v1 (500 rows) was audited and rebuilt into v2, with 585 training and 65 validation rows. The audit found:
+\begin{itemize}
+\item \textbf{Row-level faults:} 3 targets with unsupported content, 2 excerpts with broken sentence boundaries and 1 extraction-noise row.
+\item \textbf{Leakage:} 4 rows that taught facts tested by the benchmark. These were removed.
+\item \textbf{Structural shortcut:} every refusal had exactly one passage, so the passage count alone predicted the label. v2 gives both classes the same passage-count distribution (1--8 passages, mean 3.14 vs.\ 3.15).
+\end{itemize}
+
+\paragraph*{v2 composition}
+One third of the rows are refusals.
+Answerable rows mix in near-topic distractors from the same paper.
+The validation split consists of three whole held-out papers.
+
+\paragraph*{Leakage checks}
+Exact, shingle, lexical and embedding checks against the 40 benchmark questions found no overlap.
+The maximum semantic cosine is 0.85, and those pairs were manually confirmed to be topic neighbours, not the same fact.
+
+\paragraph*{Validation verification}
+\PH{Validation-split manual verification: report the number of rows reviewed by a human, and how many were approved, edited or rejected (from \code{validation\_human\_review\_v2.json}). Until then: the validation split has AI-proposed decisions only.}
+
+\subsection{Training configuration}
+Table~\ref{tab:hp} lists the configuration.
+\begin{itemize}
+\item \textbf{Base model:} loaded in 4-bit NF4 with double quantisation~\cite{qlora}.
+\item \textbf{Adapters:} LoRA~\cite{lora} on all attention and MLP projections.
+\item \textbf{Loss:} computed only on assistant tokens; the decoded loss mask equals the target answer.
+\item \textbf{Truncation:} none (the longest sequence is 563 tokens).
+\item \textbf{Sanity check:} overfitting 8 rows drove the loss from 0.584 to $1.8{\times}10^{-5}$, confirming the training loop.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{QLoRA configuration (logged in \code{run\_config.json}).}
+\label{tab:hp}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Base model & Qwen2.5-3B-Instruct (rev.\ aa8e725) \\
+Quantisation & 4-bit NF4, double quant, fp16 compute \\
+LoRA $r$ / $\alpha$ / dropout & 16 / 32 / 0.05 \\
+Target modules & q, k, v, o, gate, up, down projections \\
+Trainable parameters & 29{,}933{,}568 (0.97\% of 3.09B) \\
+Optimiser, LR, schedule & AdamW, $2{\times}10^{-4}$, cosine, 5\% warm-up \\
+Batch & 2 $\times$ 8 accumulation = 16 \\
+Epochs / steps & 3 / 111 (best kept by validation loss) \\
+Hardware, time, peak memory & Tesla T4, 25.0 min, 5.78 GB \\
+Libraries & transformers 5.6.0, peft 0.22.0, bitsandbytes 0.51.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training dynamics and validation}
+Fig.~\ref{fig:loss} shows the losses.
+Validation loss reached its minimum (0.391) at the end of epoch~1 (step 37), then rose to 0.596 while training loss fell to 0.01, a clear sign of overfitting.
+The epoch-1 adapter was therefore kept.
+
+On the 65 validation rows, with the same NF4 base and greedy decoding:
+\begin{itemize}
+\item false refusals on answerable rows fell from 13/43 to 0/43;
+\item refusal recall stayed at 21/22, and refusal precision rose from 0.62 to 1.00;
+\item answer token-F1 rose from 0.40 to 0.70.
+\end{itemize}
+These rows come from the same generator as the training data, so they are in-distribution results.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/loss_curve.png}
+\caption{QLoRA training loss (assistant tokens) and validation loss. The adapter from step 37 (minimum validation loss) is used.}
+\label{fig:loss}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------
+\section{Evaluation}
+\subsection{Benchmark and protocol}
+\paragraph*{Benchmark}
+The benchmark has 40 questions: 10 dev and 30 test (24 single-paper, 3 comparison, 3 unanswerable).
+Each question has a reference answer and gold chunk IDs, reviewed by the student.
+
+\paragraph*{Protocol}
+\begin{itemize}
+\item Dev questions were used for model selection and pipeline checks. The test questions were run once per system, after every setting was frozen.
+\item \textbf{Base vs.\ PEFT:} the two systems differ only in the generator. Retrieval, evidence spans, prompts, greedy decoding, fp16 precision and the verifier are identical; retrieval was confirmed identical for every question.
+\item \textbf{Reproduction check:} the pipeline reproduced the earlier frozen baseline exactly on every first attempt (47/47 prompts and generations). Final statuses matched on 28/30 questions; the two differences come from a reconstructed retry prompt that both systems share.
+\end{itemize}
+
+\paragraph*{Judging}
+Correctness (1 / 0.5 / 0) and claim support were judged against the reference answer with an LLM-as-a-judge.
+A separate model instance saw each pair of answers in random order, without system labels.
+\PH{If the human blind review is completed: add human--AI agreement (Cohen's $\kappa$) here.}
+
+\subsection{Retrieval}
+Table~\ref{tab:ret} compares the retrievers on the 27 answerable test questions.
+\begin{itemize}
+\item Hybrid retrieval improves MRR@6 over dense retrieval by $+0.150$ (95\% paired bootstrap CI $[0.028, 0.280]$).
+\item Its Recall@6 is not significantly different from either single retriever.
+\item BM25 is strong on this corpus of named models and datasets.
+\item Recall rises with depth (hybrid: 0.13 at $k{=}1$, 0.43 at $k{=}6$, 0.62 at $k{=}10$, 0.86 at $k{=}30$), so $k{=}6$ trades recall for shorter prompts.
+\item Section-level Recall@6 is 0.57 and paper-level Recall@6 is 0.94.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Retrieval on 27 answerable test questions (chunk level).}
+\label{tab:ret}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Retriever & Recall@6 & MRR@6 & Recall@10 \\
+\midrule
+BM25 & 0.457 & 0.339 & 0.580 \\
+Dense (BGE-small) & 0.364 & 0.168 & 0.451 \\
+Hybrid (RRF) & 0.432 & 0.318 & 0.617 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Base RAG vs.\ PEFT RAG}
+Table~\ref{tab:main} gives the side-by-side comparison.
+
+\paragraph*{Answer quality}
+\begin{itemize}
+\item The adapter improves format compliance (47/47 first attempts).
+\item It improves strict citation precision: claims whose cited spans fully establish them rise from 20/30 to 22/25.
+\item It does not improve correctness. Per question, it is better on 3 and worse on 7, with 17 unchanged.
+\item The mean paired difference is $-0.074$ (95\% CI $[-0.185, +0.037]$), so there is no significant change.
+\end{itemize}
+
+\paragraph*{Behaviour change}
+On first attempts the adapter refuses far more often (17 vs.\ 7 of 47 paper slots).
+Most of the extra refusals fall on papers not labelled relevant (7 vs.\ 2 of 15), which is desirable.
+Some fall on relevant papers (5 vs.\ 3 of 26), and those cost answers.
+
+\begin{table}[t]
+\centering
+\caption{Base RAG vs.\ QLoRA RAG on the 30 test questions (27 answerable, 3 unanswerable). Judged rows: blind LLM-as-a-judge.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & Base & QLoRA \\
+\midrule
+Answers released (answerable) & 23/27 & 22/27 \\
+Unanswerable correctly withheld & 3/3 & 2/3 \\
+Format compliance (1st attempts) & 46/47 & \textbf{47/47} \\
+Strict accuracy (judged) & \textbf{10/27} & 7/27 \\
+Partial-credit correctness (judged) & \textbf{0.556} & 0.481 \\
+Strict citation-set precision (judged) & 0.667 & \textbf{0.880} \\
+Faithfulness, partial credit (judged) & 0.833 & \textbf{0.940} \\
+{[}PaperID{]} citation precision & 0.733 & 0.750 \\
+{[}PaperID, Sec{]} citation precision$^\dagger$ & 0.267 & 0.292 \\
+Cross-paper conflation (answers) & 6/23 & 5/22 \\
+ROUGE-L F1 (withheld = 0) & 0.199 & 0.177 \\
+Mean generation time / attempt & 1.35 s & 1.94 s \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{\scriptsize $^\dagger$Lower bound: sparse gold labels and heuristic section names.}
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------
+\section{Error Analysis}
+\paragraph*{(1) Support is not relevance (Q39)}
+\emph{Question:} ``What exact score does DocFormer report on the fictional NebulaForms-2040 benchmark?''
+The adapter released ``DocFormer reports an 83.34\% entity-level F1 score on the FUNSD benchmark.''
+The claim is true and entailed by its span, so both the numeric rule and NLI accepted it.
+The verifier checks whether evidence supports a claim, not whether the claim answers the question.
+
+\emph{Post-hoc fix:} a rule that refuses when a specific name in the question (a token with a digit, inner capital or all-caps) occurs nowhere in the corpus.
+\begin{itemize}
+\item It blocks both fictional-entity questions (Q39 test, Q37 dev).
+\item It blocks none of 435 answerable questions that contain names.
+\end{itemize}
+It was designed after seeing the failure, so it is reported separately and not counted in Table~\ref{tab:main}.
+
+\paragraph*{(2) Over-refusal from distribution shift (Q23)}
+\emph{Question:} ``Why do infographic questions require more than text recognition?''
+The base model answered.
+The adapter answered \code{INSUFFICIENT\_EVIDENCE} for all three retrieved papers, including the InfographicVQA paper, whose span states the reason.
+
+\emph{Root cause:}
+\begin{itemize}
+\item Training contexts are clean, sentence-level excerpts where an answer, if present, is stated directly.
+\item Retrieved spans are noisier and often answer only indirectly.
+\item The adapter learned a stricter ``answer only if stated'' policy, which removed false refusals on validation but added them in the pipeline.
+\end{itemize}
+\emph{Remedy:} build training contexts from the pipeline's own retrieved spans.
+
+\paragraph*{(3) Cross-paper conflation (Q02)}
+Asked for LayoutLMv2's new pretraining tasks, both systems cited LayoutXLM's second-hand description (``image-text matching and image masking prediction'') rather than the LayoutLMv2 paper's own text-image alignment and matching.
+Overall, 5--6 answers per system cite a paper outside the gold set.
+The per-paper generation design invites this: every retrieved paper is asked to contribute a sentence.
+
+\paragraph*{(4) Incomplete but supported answers}
+The adapter's sentences are shorter: 15.9 vs.\ 24.5 output tokens per attempt.
+They were often judged 0.5, for example Q19, where it describes how the H-Reducer convolves features but omits that it reduces them.
+Faithfulness and completeness trade off under a one-sentence format.
+
+% ---------------------------------------------------------------------------------------------
+\section{Limitations and Responsible Use}
+\label{sec:limits}
+\paragraph*{Statistics}
+$n{=}27$ answerable test questions gives wide confidence intervals, and only three questions are unanswerable.
+
+\paragraph*{Judging}
+Correctness was judged by one blind LLM judge, not by humans.
+
+\paragraph*{Uncalibrated components}
+The thresholds (0.55, 0.8) were not calibrated.
+Section labels are heuristic and unverified.
+Gold chunk labels are incomplete, so the citation-precision figures are lower bounds.
+The retry prompt was reconstructed.
+
+\paragraph*{Training data}
+The instruction data is LLM-assisted and synthetic.
+\PH{State human verification status of the validation split.}
+
+\paragraph*{AI assistance}
+AI tools (Claude) assisted with code, dataset auditing, analysis scripts, LLM-as-a-judge scoring and drafting of this report.
+All reported numbers come from executed runs whose raw outputs are in the repository.
+\PH{Adjust this statement to describe exactly how your group used AI assistance.}
+
+% ---------------------------------------------------------------------------------------------
+\section{Conclusion}
+EvidenceLens shows that claim-level verification keeps a small open model's released answers well grounded.
+\begin{itemize}
+\item \textbf{QLoRA:} on this task, fine-tuning on synthetic data improved format and citation precision but not end-to-end correctness, because the training contexts did not match real retrieved evidence.
+\item \textbf{Verification:} support checking alone cannot catch relevant-sounding but off-question claims.
+\item \textbf{Next steps:} train on pipeline-generated contexts, add an answer-relevance check, and calibrate the retrieval and NLI thresholds on a larger, human-judged benchmark.
+\end{itemize}
+The bonus components are implemented: hybrid retrieval, an interactive Gradio interface with clickable claim-level citations, and automated claim-level citation verification.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
