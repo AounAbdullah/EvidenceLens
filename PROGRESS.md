@@ -32,23 +32,33 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
 | Item | State |
 |---|---|
 | Corpus of 30 papers, chunks with page and section | DONE (sections unverified) |
-| Dense + hybrid retrieval | DONE (code + index) |
-| Base RAG with citations + abstention | DONE as outputs; CODE MISSING (reconstruction in progress) |
-| Frozen test benchmark with reference evidence | DONE (30 test + 10 dev, student-reviewed) |
-| Phase 1: from-scratch encoder classifier, causal decoder LM, enc-dec summarizer, no nn.Transformer, tests, curves, 3 examples each | MISSING (groupmates) |
-| PEFT dataset 300–800 examples, human-verified validation split | v1 exists (500); audit in progress; human verification NOT done |
-| Real adapter trained, rank/alpha/modules/param fraction/losses logged | NOT STARTED (notebook being written) |
-| Adapter integrated in the same RAG pipeline; matched base vs adapter comparison | NOT STARTED |
-| Metrics: correctness, Recall@k/MRR, citation precision, faithfulness, format, refusal | Baseline: AI-assessed; adapter: pending |
-| Bonus: hybrid search (+4) | Implemented; controlled dense vs hybrid experiment pending |
-| Bonus: Streamlit/Gradio UI (+3) | NOT STARTED |
-| Bonus: claim-to-source verifier evaluated on human-labeled claims (+3) | Verifier exists (NLI); evaluation on human labels NOT done |
-| 4–6 page IEEE report, two 7–10 min videos, viva notes | NOT STARTED (requirements unverified) |
+| Dense + hybrid retrieval | DONE; controlled ablation DONE (`docs/RETRIEVAL_ABLATION.md`) |
+| Base RAG with citations + abstention | DONE: `phase2_rag/rag_v4.py`, replay-verified 60/60 files at every stage; retry prompt unverified |
+| Frozen test benchmark | DONE (30 test + 10 dev, student-reviewed) |
+| Three-model selection analysis | DONE (`docs/MODEL_SELECTION.md`, AI-assisted judgments) |
+| Phase 1 from-scratch Transformers (3 variants) | MISSING: groupmates |
+| PEFT dataset | v2 DONE (650 rows, AI-audited, `docs/DATASET_AUDIT.md`); HUMAN validation review PENDING (user) |
+| QLoRA training | Code + notebook ready, verified on CPU (template/masking/lengths). GPU run PENDING (user Colab) |
+| Matched base vs adapter RAG eval | Runner + notebook + comparison/blind-judging tools ready. GPU run PENDING |
+| Metrics definitions | DONE (`docs/METRICS.md`) |
+| Bonus: hybrid (+4) | DONE with honest ablation |
+| Bonus: UI (+3) | IN PROGRESS (agent building `app/`) |
+| Bonus: verifier on human labels (+3) | Package ready (`analysis/verifier_eval/human_labeling.html`); human labels PENDING |
+| Report, videos, viva notes | NOT STARTED (requirements unverified) |
 
-## Active work
-- Agent A: dataset audit, producing v2 (`datasets/v2`, `tools/data/`).
-- Agent B: baseline_v4 reconstruction plus replay validation (`phase2_rag/rag_v4.py`, `tools/replay/`).
-- Main: QLoRA notebook (`phase3_peft/`), model-selection analysis.
+## GPU runbook (user, Colab T4)
+1. Upload `C:\Evidence lens\EvidenceLens_colab_bundle.zip` to `MyDrive/EvidenceLens/` (latest sha256 prefix in the last `make_colab_bundle.py` output).
+2. `phase3_peft/QLoRA_Train_Colab.ipynb`: cells 1–9. Outputs in `MyDrive/EvidenceLens/runs/qlora_v2_r16/` (adapter_best, log.jsonl, loss_curve.png, train_summary.json, val_generation.json).
+3. `phase3_peft/RAG_Eval_Colab.ipynb`: cell 6 (dev reproduction check; choose dtype), cell 7 (dev adapter), then cell 8 (FINAL test, once). Download `MyDrive/EvidenceLens/rag_runs.zip` into `c:\Evidence lens\`.
 
-## Next actions
-See the bottom of this file. It is updated at the end of each work block.
+## After GPU results arrive
+- `python tools/eval/compare_systems.py --a rag_runs/test_base_float16 --b rag_runs/test_adapter_float16 --out analysis/final_comparison`
+- `python tools/eval/make_blind_review.py --a ... --b ... --out analysis/final_comparison/blind`; AI judge fills the judgments JSON (labelled AI); the user can judge via blind_review.html; `unblind.py`; rerun compare with `--judgments`.
+
+## Waiting on the user
+Handbook; baseline_v4 original code (optional now); Phase 1 files; Colab runs; human labels (verifier page ≈40 min; validation review page `datasets/v2/human_review/validation_review_v2.html`).
+
+## Next actions for me
+1. Review the demo agent's output; commit.
+2. Write README (setup, structure, reproduction), report skeleton (IEEE), video scripts, viva notes, filling in only measured numbers.
+3. On GPU results: comparison, blind AI judging, error analysis, report numbers.
