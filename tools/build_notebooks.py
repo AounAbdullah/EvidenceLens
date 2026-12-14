@@ -100,5 +100,53 @@ for k, s in r["systems"].items(): print(k, json.dumps(s["metrics"], indent=1))
 '''),
 ]
 
+
+rag_eval = [
+("markdown", r'''
+# EvidenceLens: base vs fine-tuned model inside the same RAG pipeline (Colab T4)
+
+Runs the reconstructed baseline_v4 pipeline (`phase2_rag/rag_v4.py`, replay-verified against 60 saved runs) with
+(a) the original Qwen2.5-3B-Instruct and (b) the same model plus the trained LoRA adapter. Retrieval, evidence spans,
+prompt, greedy decoding and the NLI support checker are identical; only the generator differs.
+
+**Order matters (test-set hygiene):** dev reproduction check, then dev adapter run, then freeze decisions, then **one** final test run per system.
+
+**Files needed in `MyDrive/EvidenceLens/`:** `EvidenceLens_colab_bundle.zip` and the trained run folder `runs/qlora_v2_r16/adapter_best/`.
+'''),
+*COMMON_SETUP,
+("code", r'''
+# 5. Retrieval/verifier versions used by the frozen baseline
+!pip -q install "sentence-transformers==6.3.0" "faiss-cpu==1.10.0"
+ADAPTER = f"{DRIVE}/runs/qlora_v2_r16/adapter_best"
+RUNS = f"{DRIVE}/rag_runs"
+import os; print("adapter present:", os.path.exists(ADAPTER))
+'''),
+("code", r'''
+# 6. Reproduction check on the 10 DEV questions: base model, fp16. Compare with the frozen model-selection run.
+#    Attempt-1 prompts are byte-identical, so identical generations confirm the precision/kernels match the frozen run.
+!python phase3_peft/rag_eval.py --split dev --system base --dtype float16 --out "$RUNS/dev_base_fp16"
+!python tools/eval/repro_check.py "$RUNS/dev_base_fp16" frozen/model_selection/Qwen__Qwen2.5-3B-Instruct
+# If most generations differ, try bfloat16 (rerun this cell with --dtype bfloat16 into dev_base_bf16) and keep the
+# precision that reproduces the frozen outputs for EVERY later run.
+'''),
+("code", r'''
+# 7. Adapter on the same DEV questions, same precision.
+DTYPE = "float16"   # set to the precision chosen in cell 6
+!python phase3_peft/rag_eval.py --split dev --system adapter --adapter "$ADAPTER" --dtype $DTYPE --out "$RUNS/dev_adapter_$DTYPE"
+'''),
+("code", r'''
+# 8. FINAL TEST RUN: once per system, after the adapter and all settings are frozen. Do not iterate on these results.
+!python phase3_peft/rag_eval.py --split test --system base --dtype $DTYPE --out "$RUNS/test_base_$DTYPE" --final-test
+!python phase3_peft/rag_eval.py --split test --system adapter --adapter "$ADAPTER" --dtype $DTYPE --out "$RUNS/test_adapter_$DTYPE" --final-test
+!python tools/eval/repro_check.py "$RUNS/test_base_$DTYPE" frozen/baseline_3b
+'''),
+("code", r'''
+# 9. Optional (time permitting): same comparison with the 4-bit NF4 base, i.e. the precision used during QLoRA training.
+# !python phase3_peft/rag_eval.py --split test --system base --nf4 --dtype float16 --out "$RUNS/test_base_nf4" --final-test
+# !python phase3_peft/rag_eval.py --split test --system adapter --nf4 --adapter "$ADAPTER" --dtype float16 --out "$RUNS/test_adapter_nf4" --final-test
+!cd "$DRIVE" && zip -qr rag_runs.zip rag_runs && ls -la rag_runs.zip
+'''),
+]
 Path("phase3_peft/QLoRA_Train_Colab.ipynb").write_text(json.dumps(nb(train), indent=1), encoding="utf-8")
-print("written phase3_peft/QLoRA_Train_Colab.ipynb")
+Path("phase3_peft/RAG_Eval_Colab.ipynb").write_text(json.dumps(nb(rag_eval), indent=1), encoding="utf-8")
+print("notebooks written")
