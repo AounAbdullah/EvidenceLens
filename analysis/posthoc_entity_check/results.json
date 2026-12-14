@@ -1,0 +1,438 @@
+{
+ "summary": {
+  "questions": 40,
+  "unanswerable_blocked": [
+   "Q37",
+   "Q39"
+  ],
+  "unanswerable_not_blocked": [
+   "Q36",
+   "Q38",
+   "Q40"
+  ],
+  "answerable_false_blocks": [],
+  "answerable_n": 35,
+  "effect_on_saved_test_runs": {
+   "frozen": {
+    "blocked_wrong_release": [],
+    "blocked_correct_answer_or_release": [],
+    "unchanged": 30
+   },
+   "base": {
+    "blocked_wrong_release": [],
+    "blocked_correct_answer_or_release": [],
+    "unchanged": 30
+   },
+   "adapter": {
+    "blocked_wrong_release": [
+     "Q39"
+    ],
+    "blocked_correct_answer_or_release": [],
+    "unchanged": 29
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "Q01",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "LayoutLM"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q02",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "LayoutLMv2"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q03",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "LayoutLMv3"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q04",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "DocFormer"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q05",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "LiLT"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q06",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "BROS"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q07",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "StructuralLM"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q08",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "XFUND",
+    "LayoutXLM"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q09",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "UDOP"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q10",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "SynthDoG"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q11",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "TrOCR"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q12",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q13",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "Pix2Struct"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q14",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "MatCha"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q15",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "DePlot"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q16",
+   "split": "test",
+   "answerable": "yes",
+   "names": [],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q17",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "DocLLM"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q18",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "mPLUG-DocOwl"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q19",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "H-Reducer",
+    "mPLUG-DocOwl",
+    "1.5"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q20",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "Qwen-VL"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q21",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "Qwen2-VL"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q22",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "DocVQA"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q23",
+   "split": "test",
+   "answerable": "yes",
+   "names": [],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q24",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "DocVQA"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q25",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "FUNSD"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q26",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "PubTables-1M"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q27",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "PubLayNet"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q28",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "DocBank"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q29",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "DocLayNet"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q30",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "ColPali"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q31",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "DePlot"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q32",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "FUNSD",
+    "DocLayNet"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q33",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "PubTables-1M",
+    "PubLayNet"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q34",
+   "split": "dev",
+   "answerable": "yes",
+   "names": [
+    "LiLT",
+    "LayoutXLM"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q35",
+   "split": "test",
+   "answerable": "yes",
+   "names": [
+    "Pix2Struct",
+    "MatCha"
+   ],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q36",
+   "split": "dev",
+   "answerable": "no",
+   "names": [],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q37",
+   "split": "dev",
+   "answerable": "no",
+   "names": [
+    "TrOCR",
+    "PurpleInvoice-2099"
+   ],
+   "missing_from_corpus": [
+    "PurpleInvoice-2099"
+   ],
+   "block": true
+  },
+  {
+   "id": "Q38",
+   "split": "test",
+   "answerable": "no",
+   "names": [],
+   "missing_from_corpus": [],
+   "block": false
+  },
+  {
+   "id": "Q39",
+   "split": "test",
+   "answerable": "no",
+   "names": [
+    "DocFormer",
+    "NebulaForms-2040"
+   ],
+   "missing_from_corpus": [
+    "NebulaForms-2040"
+   ],
+   "block": true
+  },
+  {
+   "id": "Q40",
+   "split": "test",
+   "answerable": "no",
+   "names": [],
+   "missing_from_corpus": [],
+   "block": false
+  }
+ ]
+}
