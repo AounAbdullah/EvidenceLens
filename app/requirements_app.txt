@@ -1,0 +1,7 @@
+# Demo UI only (verified locally on Python 3.13, CPU, Windows).
+gradio==6.33.0
+gradio_client==2.7.2
+# Live mode additionally needs the pipeline stack used by phase3_peft/rag_eval.py
+# (torch with CUDA, transformers, peft, sentence-transformers, faiss-cpu); see phase3_peft/RAG_Eval_Colab.ipynb.
+# Local CPU env keeps transformers 4.48.3, which needs huggingface-hub<1.0 (gradio pulls 2.x otherwise)
+huggingface-hub>=0.24,<1.0
