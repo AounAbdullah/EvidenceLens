@@ -1,0 +1,3726 @@
+[
+  {
+    "paper_id": "P001",
+    "page": 1,
+    "characters": 5807,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 2,
+    "characters": 4114,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 3,
+    "characters": 4722,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 4,
+    "characters": 6299,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 5,
+    "characters": 6625,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 6,
+    "characters": 2698,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 7,
+    "characters": 5767,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 8,
+    "characters": 2659,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P001",
+    "page": 9,
+    "characters": 9194,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 1,
+    "characters": 4167,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 2,
+    "characters": 4452,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 3,
+    "characters": 3088,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 4,
+    "characters": 4271,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 5,
+    "characters": 4191,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 6,
+    "characters": 3769,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 7,
+    "characters": 4079,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 8,
+    "characters": 4244,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 9,
+    "characters": 4843,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 10,
+    "characters": 5213,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 11,
+    "characters": 4658,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 12,
+    "characters": 3583,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "page": 13,
+    "characters": 1901,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 1,
+    "characters": 4719,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 2,
+    "characters": 5365,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 3,
+    "characters": 3751,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 4,
+    "characters": 6071,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 5,
+    "characters": 4554,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 6,
+    "characters": 6137,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 7,
+    "characters": 4762,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 8,
+    "characters": 6737,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 9,
+    "characters": 7635,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "page": 10,
+    "characters": 6225,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 1,
+    "characters": 3759,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 2,
+    "characters": 4950,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 3,
+    "characters": 5501,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 4,
+    "characters": 5381,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 5,
+    "characters": 5047,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 6,
+    "characters": 4643,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 7,
+    "characters": 4534,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 8,
+    "characters": 3575,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 9,
+    "characters": 5037,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 10,
+    "characters": 2636,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 11,
+    "characters": 2352,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 12,
+    "characters": 251,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 13,
+    "characters": 517,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 14,
+    "characters": 894,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 15,
+    "characters": 1338,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 16,
+    "characters": 437,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 17,
+    "characters": 453,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 18,
+    "characters": 347,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 19,
+    "characters": 416,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 20,
+    "characters": 3850,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 21,
+    "characters": 5856,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "page": 22,
+    "characters": 3988,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 1,
+    "characters": 2426,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 2,
+    "characters": 3019,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 3,
+    "characters": 2986,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 4,
+    "characters": 3035,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 5,
+    "characters": 2805,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 6,
+    "characters": 2275,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 7,
+    "characters": 2307,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 8,
+    "characters": 2804,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 9,
+    "characters": 2646,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 10,
+    "characters": 3131,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 11,
+    "characters": 2393,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 12,
+    "characters": 2792,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 13,
+    "characters": 2419,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 14,
+    "characters": 3058,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 15,
+    "characters": 3446,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 16,
+    "characters": 3581,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 17,
+    "characters": 3588,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 18,
+    "characters": 3664,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 19,
+    "characters": 3601,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 20,
+    "characters": 3688,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 21,
+    "characters": 890,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 22,
+    "characters": 2560,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 23,
+    "characters": 1117,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 24,
+    "characters": 2744,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 25,
+    "characters": 2822,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 26,
+    "characters": 3373,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 27,
+    "characters": 1623,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 28,
+    "characters": 2262,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "page": 29,
+    "characters": 1554,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 1,
+    "characters": 3982,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 2,
+    "characters": 4449,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 3,
+    "characters": 3973,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 4,
+    "characters": 4392,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 5,
+    "characters": 4163,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 6,
+    "characters": 3868,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 7,
+    "characters": 4484,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 8,
+    "characters": 4532,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 9,
+    "characters": 4402,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 10,
+    "characters": 4402,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "page": 11,
+    "characters": 4119,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 1,
+    "characters": 4758,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 2,
+    "characters": 6308,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 3,
+    "characters": 4212,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 4,
+    "characters": 5489,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 5,
+    "characters": 4874,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 6,
+    "characters": 4465,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 7,
+    "characters": 4877,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 8,
+    "characters": 5579,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 9,
+    "characters": 645,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 10,
+    "characters": 4216,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 11,
+    "characters": 3719,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 12,
+    "characters": 103,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 13,
+    "characters": 2863,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "page": 14,
+    "characters": 344,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 1,
+    "characters": 3964,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 2,
+    "characters": 3298,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 3,
+    "characters": 3399,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 4,
+    "characters": 4702,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 5,
+    "characters": 3554,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 6,
+    "characters": 4117,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 7,
+    "characters": 1854,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 8,
+    "characters": 4574,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 9,
+    "characters": 5082,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "page": 10,
+    "characters": 1765,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 1,
+    "characters": 4211,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 2,
+    "characters": 2983,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 3,
+    "characters": 3562,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 4,
+    "characters": 4403,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 5,
+    "characters": 2458,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 6,
+    "characters": 4323,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 7,
+    "characters": 4260,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 8,
+    "characters": 4443,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 9,
+    "characters": 4816,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "page": 10,
+    "characters": 1224,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 1,
+    "characters": 4453,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 2,
+    "characters": 5231,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 3,
+    "characters": 4879,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 4,
+    "characters": 4928,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 5,
+    "characters": 3879,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 6,
+    "characters": 5400,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 7,
+    "characters": 4225,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 8,
+    "characters": 2699,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 9,
+    "characters": 1947,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 10,
+    "characters": 4984,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 11,
+    "characters": 5846,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 12,
+    "characters": 5531,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 13,
+    "characters": 3776,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 14,
+    "characters": 3178,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 15,
+    "characters": 1426,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 16,
+    "characters": 413,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "page": 17,
+    "characters": 491,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 1,
+    "characters": 5164,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 2,
+    "characters": 4204,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 3,
+    "characters": 5663,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 4,
+    "characters": 5208,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 5,
+    "characters": 5930,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 6,
+    "characters": 4714,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 7,
+    "characters": 4595,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 8,
+    "characters": 5550,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 9,
+    "characters": 5634,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "page": 10,
+    "characters": 3462,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 1,
+    "characters": 3191,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 2,
+    "characters": 3807,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 3,
+    "characters": 2550,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 4,
+    "characters": 3733,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 5,
+    "characters": 3304,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 6,
+    "characters": 5435,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 7,
+    "characters": 3605,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 8,
+    "characters": 2710,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 9,
+    "characters": 3932,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 10,
+    "characters": 4747,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 11,
+    "characters": 4702,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 12,
+    "characters": 3288,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 13,
+    "characters": 1547,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 14,
+    "characters": 1659,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 15,
+    "characters": 3782,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 16,
+    "characters": 4214,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "page": 17,
+    "characters": 7471,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 1,
+    "characters": 4199,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 2,
+    "characters": 4111,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 3,
+    "characters": 4331,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 4,
+    "characters": 4821,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 5,
+    "characters": 5179,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 6,
+    "characters": 4769,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 7,
+    "characters": 4825,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 8,
+    "characters": 5761,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 9,
+    "characters": 4711,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 10,
+    "characters": 4879,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 11,
+    "characters": 4758,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 12,
+    "characters": 2046,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 13,
+    "characters": 2379,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 14,
+    "characters": 2504,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 15,
+    "characters": 2594,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 16,
+    "characters": 1073,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 17,
+    "characters": 1214,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 18,
+    "characters": 902,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 19,
+    "characters": 1139,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "page": 20,
+    "characters": 1211,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 1,
+    "characters": 4135,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 2,
+    "characters": 3439,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 3,
+    "characters": 5072,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 4,
+    "characters": 4827,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 5,
+    "characters": 4579,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 6,
+    "characters": 4028,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 7,
+    "characters": 3973,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 8,
+    "characters": 4191,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 9,
+    "characters": 2604,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 10,
+    "characters": 4668,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 11,
+    "characters": 5075,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 12,
+    "characters": 4311,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "page": 13,
+    "characters": 754,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 1,
+    "characters": 4263,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 2,
+    "characters": 3812,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 3,
+    "characters": 4795,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 4,
+    "characters": 4433,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 5,
+    "characters": 4683,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 6,
+    "characters": 3973,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 7,
+    "characters": 3735,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 8,
+    "characters": 2819,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 9,
+    "characters": 4655,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 10,
+    "characters": 5141,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 11,
+    "characters": 5038,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 12,
+    "characters": 824,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 13,
+    "characters": 3647,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 14,
+    "characters": 2503,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 15,
+    "characters": 2028,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 16,
+    "characters": 2112,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "page": 17,
+    "characters": 1087,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 1,
+    "characters": 2405,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 2,
+    "characters": 2330,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 3,
+    "characters": 2822,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 4,
+    "characters": 1836,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 5,
+    "characters": 3274,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 6,
+    "characters": 2001,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 7,
+    "characters": 2994,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 8,
+    "characters": 3185,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 9,
+    "characters": 2960,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 10,
+    "characters": 2222,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 11,
+    "characters": 2538,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 12,
+    "characters": 2604,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 13,
+    "characters": 2394,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 14,
+    "characters": 2692,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 15,
+    "characters": 469,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 16,
+    "characters": 3314,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 17,
+    "characters": 3631,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 18,
+    "characters": 432,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 19,
+    "characters": 2225,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 20,
+    "characters": 2107,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 21,
+    "characters": 3228,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 22,
+    "characters": 1964,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 23,
+    "characters": 253,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 24,
+    "characters": 485,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 25,
+    "characters": 268,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 26,
+    "characters": 95,
+    "needs_ocr_review": true,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 27,
+    "characters": 3005,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 28,
+    "characters": 2551,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 29,
+    "characters": 134,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 30,
+    "characters": 101,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 31,
+    "characters": 106,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 32,
+    "characters": 173,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 33,
+    "characters": 2991,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 34,
+    "characters": 3023,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 35,
+    "characters": 205,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 36,
+    "characters": 2204,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 37,
+    "characters": 2711,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 38,
+    "characters": 2107,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 39,
+    "characters": 117,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 40,
+    "characters": 2978,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 41,
+    "characters": 1967,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 42,
+    "characters": 2949,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 43,
+    "characters": 1121,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "page": 44,
+    "characters": 1410,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 1,
+    "characters": 3652,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 2,
+    "characters": 4006,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 3,
+    "characters": 5483,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 4,
+    "characters": 2949,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 5,
+    "characters": 4881,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 6,
+    "characters": 4760,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 7,
+    "characters": 3683,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 8,
+    "characters": 3817,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 9,
+    "characters": 3871,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 10,
+    "characters": 2708,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 11,
+    "characters": 3535,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 12,
+    "characters": 4594,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 13,
+    "characters": 5065,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 14,
+    "characters": 4982,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 15,
+    "characters": 5092,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "page": 16,
+    "characters": 1240,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 1,
+    "characters": 3185,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 2,
+    "characters": 4205,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 3,
+    "characters": 3363,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 4,
+    "characters": 3083,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 5,
+    "characters": 2939,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 6,
+    "characters": 1849,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 7,
+    "characters": 2642,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 8,
+    "characters": 1266,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 9,
+    "characters": 1732,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 10,
+    "characters": 860,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 11,
+    "characters": 3449,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 12,
+    "characters": 3644,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "page": 13,
+    "characters": 802,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 1,
+    "characters": 1789,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 2,
+    "characters": 2242,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 3,
+    "characters": 4883,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 4,
+    "characters": 4946,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 5,
+    "characters": 2762,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 6,
+    "characters": 4181,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 7,
+    "characters": 5018,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 8,
+    "characters": 3382,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 9,
+    "characters": 3824,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 10,
+    "characters": 4105,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 11,
+    "characters": 4790,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 12,
+    "characters": 3577,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 13,
+    "characters": 3923,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 14,
+    "characters": 1243,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 15,
+    "characters": 1574,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 16,
+    "characters": 3961,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 17,
+    "characters": 2129,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 18,
+    "characters": 1175,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 19,
+    "characters": 840,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 20,
+    "characters": 1079,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 21,
+    "characters": 1448,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 22,
+    "characters": 3870,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 23,
+    "characters": 3553,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 24,
+    "characters": 3869,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 25,
+    "characters": 3996,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "page": 26,
+    "characters": 393,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 1,
+    "characters": 1562,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 2,
+    "characters": 2304,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 3,
+    "characters": 3813,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 4,
+    "characters": 2351,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 5,
+    "characters": 3119,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 6,
+    "characters": 3321,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 7,
+    "characters": 3617,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 8,
+    "characters": 2294,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 9,
+    "characters": 4036,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 10,
+    "characters": 3607,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 11,
+    "characters": 3665,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 12,
+    "characters": 3408,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 13,
+    "characters": 3306,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 14,
+    "characters": 3524,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 15,
+    "characters": 748,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 16,
+    "characters": 2425,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 17,
+    "characters": 83,
+    "needs_ocr_review": true,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 18,
+    "characters": 1198,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 19,
+    "characters": 2194,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 20,
+    "characters": 2378,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 21,
+    "characters": 2851,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 22,
+    "characters": 2813,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 23,
+    "characters": 1698,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "page": 24,
+    "characters": 274,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 1,
+    "characters": 3365,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 2,
+    "characters": 2918,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 3,
+    "characters": 3112,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 4,
+    "characters": 2125,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 5,
+    "characters": 3742,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 6,
+    "characters": 3589,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 7,
+    "characters": 2807,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 8,
+    "characters": 3860,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 9,
+    "characters": 3980,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 10,
+    "characters": 4182,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 11,
+    "characters": 3733,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 12,
+    "characters": 3817,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 13,
+    "characters": 4497,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 14,
+    "characters": 3008,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 15,
+    "characters": 2552,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 16,
+    "characters": 2870,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 17,
+    "characters": 3146,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 18,
+    "characters": 3649,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 19,
+    "characters": 3324,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 20,
+    "characters": 3465,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 21,
+    "characters": 3333,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 22,
+    "characters": 3498,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 23,
+    "characters": 3769,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 24,
+    "characters": 366,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 25,
+    "characters": 1246,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 26,
+    "characters": 383,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 27,
+    "characters": 2823,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 28,
+    "characters": 2529,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 29,
+    "characters": 2485,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 30,
+    "characters": 375,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 31,
+    "characters": 307,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 32,
+    "characters": 940,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 33,
+    "characters": 1099,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 34,
+    "characters": 79,
+    "needs_ocr_review": true,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 35,
+    "characters": 1966,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 36,
+    "characters": 441,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 37,
+    "characters": 1010,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 38,
+    "characters": 859,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 39,
+    "characters": 416,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 40,
+    "characters": 754,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 41,
+    "characters": 1009,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 42,
+    "characters": 1109,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 43,
+    "characters": 386,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 44,
+    "characters": 566,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 45,
+    "characters": 1644,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 46,
+    "characters": 1768,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 47,
+    "characters": 1295,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 48,
+    "characters": 560,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 49,
+    "characters": 1812,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 50,
+    "characters": 1317,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 51,
+    "characters": 2916,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "page": 52,
+    "characters": 1249,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 1,
+    "characters": 3510,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 2,
+    "characters": 5372,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 3,
+    "characters": 4420,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 4,
+    "characters": 4457,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 5,
+    "characters": 4342,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 6,
+    "characters": 5057,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 7,
+    "characters": 3988,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 8,
+    "characters": 2403,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 9,
+    "characters": 5770,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 10,
+    "characters": 2278,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 11,
+    "characters": 2346,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 12,
+    "characters": 824,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 13,
+    "characters": 388,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 14,
+    "characters": 325,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 15,
+    "characters": 173,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 16,
+    "characters": 170,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 17,
+    "characters": 374,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 18,
+    "characters": 251,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 19,
+    "characters": 722,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 20,
+    "characters": 634,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 21,
+    "characters": 691,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 22,
+    "characters": 533,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "page": 23,
+    "characters": 712,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 1,
+    "characters": 3690,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 2,
+    "characters": 5010,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 3,
+    "characters": 4803,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 4,
+    "characters": 4519,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 5,
+    "characters": 4821,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 6,
+    "characters": 3772,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 7,
+    "characters": 5342,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 8,
+    "characters": 3287,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 9,
+    "characters": 5377,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 10,
+    "characters": 4788,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 11,
+    "characters": 5489,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 12,
+    "characters": 5925,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 13,
+    "characters": 637,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 14,
+    "characters": 3433,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 15,
+    "characters": 780,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 16,
+    "characters": 1833,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 17,
+    "characters": 1057,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 18,
+    "characters": 887,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 19,
+    "characters": 856,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 20,
+    "characters": 281,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 21,
+    "characters": 630,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 22,
+    "characters": 453,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 23,
+    "characters": 670,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 24,
+    "characters": 337,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 25,
+    "characters": 618,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 26,
+    "characters": 410,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "page": 27,
+    "characters": 613,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 1,
+    "characters": 3850,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 2,
+    "characters": 5007,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 3,
+    "characters": 5686,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 4,
+    "characters": 4885,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 5,
+    "characters": 4615,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 6,
+    "characters": 4374,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 7,
+    "characters": 4425,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 8,
+    "characters": 4894,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 9,
+    "characters": 5579,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 10,
+    "characters": 2647,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 11,
+    "characters": 4889,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 12,
+    "characters": 3031,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 13,
+    "characters": 2071,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "page": 14,
+    "characters": 351,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "page": 1,
+    "characters": 4878,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "page": 2,
+    "characters": 3985,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "page": 3,
+    "characters": 5107,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "page": 4,
+    "characters": 4009,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "page": 5,
+    "characters": 5542,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "page": 6,
+    "characters": 177,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 1,
+    "characters": 3853,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 2,
+    "characters": 3666,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 3,
+    "characters": 4779,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 4,
+    "characters": 4919,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 5,
+    "characters": 5790,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 6,
+    "characters": 5261,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 7,
+    "characters": 4274,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 8,
+    "characters": 4376,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 9,
+    "characters": 5570,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "page": 10,
+    "characters": 4159,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 1,
+    "characters": 5078,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 2,
+    "characters": 13801,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 3,
+    "characters": 10352,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 4,
+    "characters": 5249,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 5,
+    "characters": 5573,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 6,
+    "characters": 2928,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 7,
+    "characters": 6553,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "page": 8,
+    "characters": 644,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 1,
+    "characters": 3734,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 2,
+    "characters": 3333,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 3,
+    "characters": 2893,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 4,
+    "characters": 3749,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 5,
+    "characters": 3263,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 6,
+    "characters": 3708,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 7,
+    "characters": 3905,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 8,
+    "characters": 2100,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 9,
+    "characters": 3059,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 10,
+    "characters": 3706,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 11,
+    "characters": 4290,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "page": 12,
+    "characters": 3008,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 1,
+    "characters": 12899,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 2,
+    "characters": 6605,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 3,
+    "characters": 6039,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 4,
+    "characters": 4469,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 5,
+    "characters": 5040,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 6,
+    "characters": 5058,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 7,
+    "characters": 5100,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 8,
+    "characters": 6703,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "page": 9,
+    "characters": 3308,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 1,
+    "characters": 3668,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 2,
+    "characters": 2671,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 3,
+    "characters": 4569,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 4,
+    "characters": 3936,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 5,
+    "characters": 3739,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 6,
+    "characters": 3923,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 7,
+    "characters": 4290,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 8,
+    "characters": 5048,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 9,
+    "characters": 3576,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 10,
+    "characters": 4957,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 11,
+    "characters": 3706,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 12,
+    "characters": 4235,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 13,
+    "characters": 3938,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 14,
+    "characters": 4115,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 15,
+    "characters": 3821,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 16,
+    "characters": 3950,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 17,
+    "characters": 2697,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 18,
+    "characters": 2867,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 19,
+    "characters": 1948,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 20,
+    "characters": 889,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 21,
+    "characters": 2781,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 22,
+    "characters": 2068,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 23,
+    "characters": 2330,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 24,
+    "characters": 715,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 25,
+    "characters": 613,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "page": 26,
+    "characters": 480,
+    "needs_ocr_review": false,
+    "reading_order_reviewed": false
+  }
+]

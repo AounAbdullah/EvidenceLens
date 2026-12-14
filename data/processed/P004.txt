@@ -1,0 +1,2450 @@
+
+=== PAGE 1 ===
+DocFormer: End-to-End Transformer for Document Understanding
+
+Srikar Appalaraju
+AWS AI
+
+Bhavan Jasani
+AWS AI
+
+srikara@amazon.com
+
+bjasani@amazon.com
+
+Bhargava Urala Kota
+AWS AI
+
+Yusheng Xie
+AWS AI
+
+bharkota@amazon.com
+
+yushx@amazon.com
+
+R. Manmatha
+AWS AI
+
+arXiv:2106.11539v2  [cs.CV]  20 Sep 2021
+
+manmatha@amazon.com
+
+Abstract
+
+We present DocFormer - a multi-modal transformer
+based architecture for the task of Visual Document Un-
+derstanding (VDU). VDU is a challenging problem which
+aims to understand documents in their varied formats
+(forms, receipts etc.) and layouts. In addition, DocFormer
+is pre-trained in an unsupervised fashion using carefully
+designed tasks which encourage multi-modal interaction.
+DocFormer uses text, vision and spatial features and com-
+bines them using a novel multi-modal self-attention layer.
+DocFormer also shares learned spatial embeddings across
+modalities which makes it easy for the model to correlate
+text to visual tokens and vice versa. DocFormer is eval-
+uated on 4 different datasets each with strong baselines.
+DocFormer achieves state-of-the-art results on all of them,
+sometimes beating models 4x its size (in no. of parameters).
+
+1. Introduction
+
+The task of Visual Document Understanding (VDU)
+aims at understanding digital documents either born as
+PDF’s or as images. VDU focuses on varied document re-
+lated tasks like entity grouping, sequence labeling, docu-
+ment classiﬁcation. While modern OCR engines [34] have
+become good at predicting text from documents, VDU of-
+ten requires understanding both the structure and layout of
+documents. The use of text or even text and spatial features
+alone is not sufﬁcient for this purpose. For the best results,
+one needs to exploit the text, spatial features and the image.
+One way to exploit all these features is using transformer
+models [5, 15, 53]. Transformers have recently been used
+for VDU [26, 56, 57]. These models differ in how the unsu-
+pervised pre-training is done, the way self-attention is mod-
+iﬁed for the VDU domain or how they fuse modalities (text
+and/or image and spatial). There have been text only [15],
+text plus spatial features only [26, 56] approaches for VDU.
+However, the holy-grail is to fuse all three modalities (text,
+
+Figure 1: Snippet of a Document: Various VDU tasks on this
+document may include labeling each text token into ﬁxed classes
+or grouping tokens into a semantic class and ﬁnding relationships
+between tokens e.g. (“DATE PREPARED”  Key and “1/29/74”
+ Value) or classifying the document into different categories.
+Note a document could have “other” text e.g. “C-5” which the
+model should ignore or classify as “other” depending on the task.
+
+visual and spatial features). This is desirable since there is
+some information in text that visual features miss out (lan-
+guage semantics), and there is some information in visual
+features that text misses out (text font and visual layout for
+example).
+Multi-modal training in general is difﬁcult since one has
+to map a piece of text to an arbitrary span of visual con-
+tent.
+For example in Figure 1, “ITEM 1” needs to be
+mapped to the visual region. Said a different way, text de-
+scribes semantic high-level concept(s) e.g. the word “per-
+son” whereas visual features map to the pixels (of a person)
+in the image. It is not easy to enforce feature correlation
+across modalities from text ←−→image. We term this issue as
+cross-modality feature correlation and reference it later to
+show how DocFormer presents an approach to address this.
+DocFormer follows the now common, pre-training and
+ﬁne-tuning strategy. DocFormer incorporates a novel multi-
+modal self-attention with shared spatial embeddings in an
+encoder only transformer architecture. In addition, we pro-
+
+=== PAGE 2 ===
+pose three pre-training tasks of which two are novel un-
+supervised multi-modal tasks: learning-to-reconstruct and
+multi-modal masked language modeling task. Details are
+provided in Section 3. To the best of our knowledge, this is
+the ﬁrst approach for doing VDU which does not use bulky
+pre-trained object-detection networks for visual feature ex-
+traction. DocFormer instead uses plain ResNet50 [22] fea-
+tures along with shared spatial (between text and image)
+embeddings which not only saves memory but also makes
+it easy for DocFormer to correlate text, visual features via
+spatial features. DocFormer is trained end-to-end with the
+visual branch trained from scratch. We now highlight the
+contributions of our paper:
+
+• A novel multi-modal attention layer capable of fusing
+text, vision and spatial features in a document.
+
+• Three unsupervised pre-training tasks which encour-
+age multi-modal feature collaboration. Two of these
+are novel unsupervised multi-modal tasks: learning-
+to-reconstruct task and a multi-modal masked lan-
+guage modeling task.
+
+• DocFormer is end-to-end trainable and it does not rely
+on a pre-trained object detection network for visual
+features simplifying its architecture. On four varied
+downstream VDU tasks, DocFormer achieves state of
+the art results. On some tasks it out-performs large
+variants of other transformer almost 4x its size (in the
+number of parameters). In addition, DocFormer does
+not use custom OCR unlike some of the recent papers
+[57, 26].
+
+2. Background
+
+Document understanding methods in the literature have
+used various combinations of image, spatial and text fea-
+tures in order to understand and extract information from
+structurally rich documents such as forms [19, 59, 13], ta-
+bles [46, 58, 25], receipts [28, 27] and invoices [36, 44, 39].
+Finding the optimal way to combine these multi-modal fea-
+tures is an active area of research.
+Grid based methods [30, 14] were proposed for invoice
+images where text pixels are encoded using character or
+word vector representations and classiﬁed into ﬁeld types
+such as Invoice Number, Date, Vendor Name and Address
+etc. using a convolutional neural network.
+BERT [15] is a transformer-encoder [53] based neural
+network that has been shown to work well on language
+understanding tasks. LayoutLM [56] modiﬁed the BERT
+architecture by adding 2D spatial coordinate embeddings
+along with 1D position and text token embeddings. They
+also added visual features for each word token, obtained us-
+ing a Faster-RCNN and its bounding box coordinates.
+
+multi-modal features
+multi-modal features
+multi-modal features
+
+Fusion Layers
+
+Fusion Layers
+
+Fusion Layers
+
+Vision &
+Language
+Transformer
+
+Vision
+Transformer
+
+Language
+Transfromer
+
+Vision
+Transformer
+
+Language
+Transfromer
+
+Vision Features 
+
+Vision
+Features 
+Word Features
+
+Vision
+Features 
+
+Word
+Features
+
++
+
+Word Features
+
++
+
++
+
++
+
++
+*Text Pos 
+
+*Position
+Embeddings 
+
+*Position Embeddings 
+
+*Vision Pos 
+
+a) Joint Multi-Modal
+b) Two-stream Multi-Modal
+c) Single-stream 
+
+Multi-Modal
+
+multi-modal features
+
+Vision and Language Transformer Layer n
+
+...
+
+Vision and Language Transformer Layer 2
+
+Vision and Language Transformer Layer 1
+
+Word Emdeddings
+
+Vision Features from CNN
+
+2D embed + Abs pos embed + 1D relative embed
+
+d) Ours (DocFormer): Discrete Multi-Modal
+
+Figure 2: Conceptual Comparisons of Transformer Multi-Modal
+Encoder Architectures:
+The mechanisms differ in how the
+modalities are combined.
+Type A) Joint Multi-Modal:
+like
+VL-BERT[48], LayoutLMv2[57], VisualBERT [33], MMBT[31],
+UNITER [9] Type B) Two-stream Multi-Modal:
+CLIP[42],
+VilBERT[38], Type C) Single-stream Multi-Modal, Type D)
+Ours: Discrete Multi-modal. e.g. DocFormer . Note: in each
+transformer layer, each input modality is self-attended separately.
+Best viewed in color.
+
+LayoutLM was pre-trained on 11 million unlabeled
+pages and was then ﬁnetuned on several document under-
+standing tasks - form processing, classiﬁcation and receipt
+processing. This idea of pre-training on large datasets and
+then ﬁnetuning on several related downstream tasks is also
+seen in general vision and language understanding work
+[48, 38, 31, 33] etc. Figure 2 shows a comparison of multi-
+modal transformer encoder architectures.
+Recently, LayoutLMv2 [57] improved over LayoutLM
+by changing the way visual features are input to the model
+- treating them as separate tokens as opposed to adding vi-
+sual features to the corresponding text tokens. Further, ad-
+ditional pre-training tasks were explored to make use of un-
+labeled document data.
+BROS [27] also uses a BERT based encoder, with a
+graph-based classiﬁer based on SPADE [29], which is used
+to predict entity relations between text tokens in a docu-
+ment. They also use 2D spatial embeddings added along
+with text tokens and evaluate their network on forms, re-
+ceipts document images. Multi-modal transformer encoder-
+decoder architectures based on T5 [43] have been proposed
+
+=== PAGE 3 ===
+recently. Tanaka et al. propose Layout-T5 [50] for a ques-
+tion answering task on a database of web article document
+images whereas Powalski et al. propose TILT [41] combin-
+ing convolutional features with the T5 architecture to per-
+form various downstream document understanding tasks.
+
+3. Approach
+
+Conceptual Overview: We ﬁrst present a conceptual
+overview of architectures used in Transformer Encoder
+Multi-Modal training, illustrated in Figure 2.
+(a) Joint
+Multi-Modal: VL-BERT [48], LayoutLMv2 [57], Visu-
+alBERT [33], MMBT [31]: In this type of architecture,
+vision and text are concatenated into one long sequence
+which makes transformers self-attention hard due to the
+cross-modality feature correlation referenced in the intro-
+duction. (b) Two-Stream Multi-Modal CLIP [42], Vil-
+BERT [38]: It is a plus that each modality is a separate
+branch which allows one to use an arbitrary model for each
+branch. However, text and image interact only at the end
+which is not ideal. It might be better to do early fusion. (c)
+Single-stream Multi-Modal: treats vision features also as
+tokens (just like language) and adds them with other fea-
+tures. Combining visual features with language tokens this
+way (simple addition) is unnatural as vision and language
+features are different types of data. (d) Discrete Multi-
+Modal: In this paper, DocFormer unties visual, text and
+spatial features. i.e. spatial and visual features are passed as
+residual connections to each transformer layer. We do this
+because spatial and visual dependencies might differ across
+layers. In each transformer layer, visual and language fea-
+tures separately undergo self-attention with shared spatial
+features. In order to pre-train DocFormer we use a subset
+of 5 million pages from the IIT-CDIP document collection
+[32] for pre-training. In order to do multi-modal VDU, we
+ﬁrst extract OCR, which gives us text and corresponding
+word-level bounding boxes for each document. We next de-
+scribe the model-architecture, followed by the pre-training
+tasks.
+
+3.1. Model Architecture
+
+DocFormer is an encoder-only transformer architecture.
+It also has a CNN backbone for visual feature extraction.
+All components are trained end-to-end.
+DocFormer en-
+forces deep multi-modal interaction in transformer layers
+using novel multi-modal self-attention. We describe how
+three modality features (visual, language and spatial) are
+prepared before feeding them into transformer layers.
+Visual features: Let v ∈R3×h×w be the image of a doc-
+ument, which we feed through a ResNet50 convolutional
+neural network fcnn(θ, v). We extract lower-resolution vi-
+sual embedding at layer 4 i.e. vl4 ∈Rc×hl×wl. Typical
+values at this stage are c = 2048 and hl =
+h
+32, wl =
+w
+32
+(c = number of channels and hl and wl are the height and
+
+width of the features). The transformer encoder expects a
+ﬂattened sequence as input of d dimension. So we ﬁrst ap-
+ply a 1 × 1 convolution to reduce the channels c to d. We
+then ﬂatten the ResNet features to (d, hl × wl) and use a
+linear transformation layer to further convert it to (d, N)
+where d = 768, N = 512. Therefore, we represent the
+visual embedding as V = linear(conv1×1(fcnn(θ, v))).
+Language features:
+Let t be the text extracted via
+OCR from a document image.
+In order to generate
+language embeddings, we ﬁrst tokenize text t using a
+word-piece tokenizer [55] to get ttok, this is then fed
+through a trainable embedding layer Wt. ttok looks like
+[CLS], ttok1, ttok2, . . . , ttokn where n = 511. If the num-
+ber of tokens in a page is > 511, we ignore the rest. For a
+document with fewer than 511 tokens, we pad the sequence
+with a special [PAD] token and we ignore the [PAD] to-
+kens during self-attention computation. We ensure that the
+text embedding, T = Wt(ttok), is of the same shape as the
+visual embedding V . Following prior art [57], we initialize
+Wt with LayoutLMv1 [56] pre-trained weights.
+Spatial
+Features:
+For
+each
+word
+k
+in
+the
+text,
+we
+also
+get
+bounding
+box
+coordinates
+bk
+=
+(x1, y1, x2, y2, x3, y3, x4, y4).
+2D spatial coor-
+dinates bk provide additional context to the model about
+the location of a word in relation to the entire document.
+This helps the model make better sense of the content.
+For each word, we encode the top-left and bottom-right
+coordinates using separate layers W x and W y for x and
+y-coordinates respectively. We also encode more spatial
+features: bounding box height h, width w, the Euclidean
+distance from each corner of a bounding box to the
+corresponding corner in the bounding box to its right and
+the distance between centroids of the bounding boxes, e.g.
+Arel = {Ak+1
+num−Ak
+num}; A ∈(x, y); num ∈(1, 2, 3, 4, c),
+where c is the center of the bounding box. Since trans-
+former layers are permutation-invariant,
+we also use
+absolute 1D positional encodings P abs. We create separate
+spatial embeddings for visual Vs and language Ts features
+since spatial dependency could be modality speciﬁc.
+Final spatial embeddings are obtained by summing up
+all intermediate embeddings. All spatial embeddings are
+trainable.
+
+Vs = W x
+v (x1, x3, w, Ax
+rel)+
+
+W y
+v (y1, y3, h, Ay
+rel) + P abs
+v
+(1)
+
+Ts = W x
+t (x1, x3, w, Ax
+rel)+
+
+W y
+t (y1, y3, h, Ay
+rel) + P abs
+t
+(2)
+
+Multi-Modal Self-Attention Layer: We now describe
+in detail our novel multi-modal self-attention layer. Con-
+sider a transformer encoder fenc(η, V , Vs, T, Ts), where η
+are trainable parameters of the transformer, V , Vs, T and
+Ts are visual, visual-spatial, language and language-spatial
+
+=== PAGE 4 ===
+features respectively, and are obtained as described previ-
+ously. Transformer fenc outputs a multi-modal feature rep-
+resentation M of the same shape d = 768, N = 512 as each
+of the input features.
+Self-attention, i.e., scaled dot-product attention as intro-
+duced in [53], for a single head is deﬁned as querying a
+dictionary with key-value pairs. i.e. in a transformer layer l
+and ith input token in a feature length of L.
+
+L
+X
+
+exp (αij)
+Pn
+j′=1 exp (αij′)
+
+M
+l
+i =
+
+ 
+xl
+jW V,l
+(3)
+
+j=1
+
+where αij is deﬁned as self-attention which is computed
+as (attention in layer l between tokens xi and xj).
+
+αij =
+1
+√
+
+ 
+xl
+iW Q,l  
+xl
+jW K,lT
+(4)
+
+d
+
+Here, d is the dimension of the hidden representation,
+W Q,l, W K,l ∈Rd×dK, and W V ∈Rd×dV are learned pa-
+rameter matrices which are not shared among layers or at-
+tention heads. Without loss of generality, we remove the
+dependency on layer l and get a simpliﬁed view of Eq. 4 as:
+
+αij =
+ 
+xiW Q
+·
+ 
+xjW KT
+(5)
+
+We modify this attention formulation for the multi-
+modal VDU task. DocFormer tries to infuse the following
+inductive bias into self-attention formulation: for most VDU
+tasks, local features are more important than global ones.
+We modify Eq. 5, to add relative features. Speciﬁcally, the
+attention distribution for visual features is:
+
+αv
+ij = (xv
+i W Q
+v )(xv
+jW K
+v )T
+|
+{z
+}
+key-query attn.
+
++
+(xv
+i W Q
+v aij)
+|
+{z
+}
+query 1D relative attn.
+
++
+
+(xv
+jW K
+v aij)
+|
+{z
+}
+key 1D relative attn.
+
++ (VsW Q
+s )(VsW K
+s )
+|
+{z
+}
+visual spatial attn.
+
+(6)
+
+Here, xv denotes visual features, W K
+v , W Q
+v denote learn-
+able matrices for key, query visual embeddings respectively.
+W K
+s , W Q
+s denote learnable matrices for key, query spatial
+embeddings respectively. aij is 1D relative position embed-
+ding between tokens i, j i.e. aij = W rel
+j−i where W rel learns
+how token i attends to j. We clip the relative attention so
+DocFormer gives more importance to local features. We get
+a similar equation for language attention αt
+ij:
+
+αt
+ij = (xiW Q
+t )(xjW K
+t )T + (xiW Q
+t aij) +
+
+(xjW K
+t aij) + (TsW Q
+s )(TsW K
+s )
+(7)
+
+Here, x is the output of the previous encoder layer, or
+word embedding layer if l = 1. An important aspect of Eq.
+6 and Eq. 7 is that we share spatial weights in each layer. i.e.
+the spatial attention weights (W Q
+s , W K
+s ) are shared across
+vision and language. This helps the model correlate features
+across modalities.
+
+Using the visual self-attention computed using Eq. 6 in
+Eq. 3, gets us spatially aware, self-attended visual features
+ˆVl. Similarly using Eq. 7 in Eq. 3, gets us language features
+ˆTl. The multi-modal feature output is given by M l = ˆVl +
+ˆTl. It should be noted that for layers l > 1, features x
+in Eq. 7 are multi-modal because we combine visual and
+language features at the output of layer l−1. The ﬁnal M 12
+is consumed by downstream linear layers.
+Why do multi-modal attention this way? We untie the
+visual and spatial information and pass them to each layer
+of transformer. We posit that making visual and spatial in-
+formation accessible across layers acts as an information
+residual connection [23, 54] and is beneﬁcial for generat-
+ing superior multi-modal feature representation hence better
+addressing the issue of cross-modality feature correlation.
+This is veriﬁed in our experiments (Section 4), where we
+show that DocFormer obtains state-of-the-art performance
+even when compared to models having four times the num-
+ber of the parameters in some cases. Further, sharing spatial
+weights across modalities in each layer gives DocFormer an
+opportunity to learn cross-modal spatial interactions while
+also reducing the number of parameters. In Sec. 4, we show
+that DocFormer is the smallest amongst its class of models,
+yet it is able to show superior performance. Code in supple.
+Run-time Complexity:
+The run-time complexity of
+DocFormer is of the same order as that of the original self-
+attention model [53] (for details see supplemental material)
+
+3.2. Pre-training
+
+The ability to design new and effective unsupervised pre-
+training strategies is still an open problem. Our pre-training
+process involves passing the document image, its extracted
+OCR text, and its corresponding spatial features. All pre-
+training tasks were designed such that the network needs the
+collaboration of both visual and language features, thereby
+truly learning a superior representation than training with
+only one of the modalities. See Figure 3 for a high-level
+overview of the pre-training tasks.
+Multi-Modal Masked Language Modeling (MM-
+MLM): This is a modiﬁcation of the original masked lan-
+guage modeling (MLM) pre-text task introduced in BERT
+[15], and may be thought of as a text de-noising task i.e. for
+a text sequence t, a corrupted sequence is generated et. The
+transformer encoder predicts ˆt and is trained with an ob-
+jective to reconstruct entire sequence. In our case, we use a
+multi-modal feature embedding M for reconstruction of the
+text sequence. In prior art [57, 56], for a masked text token,
+the corresponding visual region was also masked to prevent
+“cheating”. Instead, we intentionally do not mask visual re-
+gions corresponding to [MASK] text. This is to encourage
+visual features to supplement text features and thus mini-
+mize the text reconstruction loss. The masking percentage
+is the same as originally proposed [15]. Cross-entropy loss
+
+=== PAGE 5 ===
+is used for this task (LMM−MLM).
+Learn To Reconstruct (LTR): In this novel pre-text
+task, we do the image version of the MM-MLM task, i.e.
+we do an image reconstruction task. The multi-modal fea-
+ture predicted by DocFormer is passed through a shallow
+decoder to reconstruct the image (the same dimension as
+the input image).
+In this case this task is similar to an
+auto-encoder image reconstruction but with multi-modal
+features. The intuition is that in the presence of both im-
+age and text features, the image reconstruction would need
+the collaboration of both modalities. We employ a smooth-
+L1 loss between the reconstructed image and original input
+image (LLT R).
+Text Describes Image (TDI): In this task, we try to
+teach the network if a given piece of text describes a doc-
+ument image. For this, we pool the multi-modal features
+using a linear layer to predict a binary answer. This task
+differs from the above two tasks in that this task infuses
+the global pooled features into the network (as opposed to
+MM-MLM and LTR focusing purely on local features). In a
+batch, 80% of the time the correct text and image are paired,
+for the remaining 20% the wrong image is paired with the
+text. A binary cross-entropy loss (LT DI) is used for this
+task. Since the 20% negative pair scenario interferes with
+the LTR task (for a text ←−→image pair mismatch the pair
+reconstruction loss would be high), the LTR loss is ignored
+for cases where there is a mismatch.
+The ﬁnal pre-training loss Lpt
+= λLMM−MLM +
+βLLT R + γLT DI. In practice λ = 5, β = 1 and γ = 5.
+DocFormer is pre-trained for 5 epochs, then we remove all
+three task heads. We add one linear projection head and
+ﬁne-tune all components of the model for all downstream
+tasks.
+
+4. Experiments
+
+For all experiments, we ﬁne-tune on the training set and
+report numbers on the corresponding test/validation dataset.
+No dataset speciﬁc hyper-parameter tuning was done. We
+treat this as a plus and our reported numbers could be higher
+if dataset speciﬁc ﬁne-tuning was done. For all downstream
+tasks, we use the ofﬁcial provided annotations unless other-
+wise stated. A common theme amongst these datasets is the
+relatively small amount of training data (most with <1000
+samples). We posit that pre-training is much more helpful
+in such scenarios and helps measure the generalization ca-
+pability of DocFormer .
+Notations: Tables 1, 2, 3, 4, use the following notation.
+T: Text features, S: spatial features. I: image features. Bold
+indicates SOTA. Underline indicates second best. † denotes
+the use of Encoder + Decoder transformer layers. ∗signiﬁes
+approximate estimation.
+Implementation details: We summarize details for pre-
+training and ﬁne-tuning in Table 1 in supplemental. We em-
+
+T2) Learn to reconstruct
+T3) Text describe Image
+
+T1) Multi-modal Masked
+Language Modeling
+
+Yes/No
+
+Image 
+decoder
+
+Predict
+"Account"
+
+Binary
+classifier
+
+CNN
+
+...
+CLS
+M2
+M3
+M4
+M5
+M511
+M512
+
+12th layer
+
+DocFormer: Vision and
+
+Language
+Transformer
+
+1st layer
+
+Text tokens
+
+...
+CLS
+Customer
+[Mask]
+Number
+23878
+City
+SF
+
+Bounding boxes
+
+spatial embedding
+
+...
+(0,0)1
+(x,y)2
+(x,y)3
+(x,y)4
+(x,y)5
+(x,y)511
+(x,y)512
+
+Visual tokens
+
+...
+V1
+V2
+V3
+V4
+V5
+V511
+V512
+
+Linear layer
+
+extractor
+
+feature
+
+Image
+
+OCR
+
+Figure 3: DocFormer pre-training methodology.
+High level
+overview.
+Note:
+First bounding box token corresponding to
+[CLS], is meant for entire page coordinates.
+
+phasize the importance of warm-up steps and learning rate
+scale. We found that these settings have a non-trivial impact
+on pre-training result as well as downstream task perfor-
+mance. We used Pytorch [40] and the Huggingface library
+[52].
+Models: We employ the commonly used terminology
+for transformer encoder models - base with 12 transformer
+layers (768 hidden state and 12 attention heads) and large
+with 24 transformer layers (1024 hidden state and 16 at-
+tention heads). We show that DocFormer -base gets SOTA
+for three of the 4 tasks beating even large models and for
+the 4th task is close to a large model. In addition to the
+multi-modal DocFormer , we also present a text and spatial
+DocFormer by pre-training DocFormer multi-modally but
+ﬁne-tuning with only text and spatial features. We do this to
+show the ﬂexibility of our model and show that during pre-
+training visual features were infused into DocFormer lead-
+ing it to do better than pure text and spatial models.
+
+4.1. Sequence Labeling Task
+
+FUNSD [18] dataset is a form understanding task. It
+contains 199 noisy documents (149 train, 50 test) which
+are scanned and annotated.
+We focus on the semantic
+entity-labeling task (i.e., group tokens which belong to the
+same class). We measure entity-level performance using
+F1 score shown in Table 1.
+DocFormer -base achieves
+83.34% F1 score which is better than comparable models:
+LayoutLMv2-base (+0.58), BROS (+2.13), LayoutLMv1-
+base (+4.07). Story repeats for DocFormer -large inspite of
+it trained only with 5M pages.
+FUNSD performance vs Pre-training samples: We
+also measure the performance of DocFormer -base with in-
+
+=== PAGE 6 ===
+Model
+#param (M)
+Precision
+Recall
+F1
+methods based on only text / (text + spatial) features:
+
+BERT-base [15]
+109
+54.69
+61.71
+60.26
+RoBERTa-base [35]
+125
+63.49
+69.75
+66.48
+UniLMv2-base [4]
+125
+63.49
+69.75
+66.48
+LayoutLMv1-base [56]
+113
+76.12
+81.55
+78.66
+BROS-base [26]
+139
+80.56
+81.88
+81.21
+
+BERT-large [15]
+340
+61.13
+70.85
+65.63
+RoBERTa-large [35]
+355
+67.80
+73.91
+70.72
+UniLMv2-large [4]
+355
+67.80
+73.91
+70.72
+LayoutLMv1-large [56]
+343
+75.36
+80.61
+77.89
+
+methods based on image + text + spatial features:
+
+LayoutLMv1-base [56]
+160
+76.77
+81.95
+79.27
+LayoutLMv2-base [57]
+200
+80.29
+85.39
+82.76
+LayoutLMv2-large [57]
+426
+83.24
+85.19
+84.20
+
+DocFormer-base (T+S)
+149
+77.63
+83.69
+80.54
+DocFormer-base (I+T+S)
+183
+80.76
+86.09
+83.34
+DocFormer-large (T+S)
+536
+81.33
+85.44
+83.33
+DocFormer-large (I+T+S)
+536
+82.29
+86.94
+84.55
+
+Table 1: FUNSD comparison: DocFormer does better than mod-
+els its size and compares well with even larger models
+
+Figure 4:
+Amount of Pre-training
+matters: x-axis is the number of pre-
+training samples needed. y-axis is the
+F1-score on FUNSD task. DocFormer
+-base gets 83.34 after pre-training on
+only 5M pages and outperforms cur-
+rent SOTA LayoutLMv2-base’s 82.76
+which was pretrained on more than 2x
+more data.
+
+creasing number of pre-training samples. As seen in Fig-
+ure 4, our base model achieves state-of-the-art performance
+of 83.34 F1-score in-spite of being pre-trained with only
+5M documents. Previous SOTA needed more than 2x pre-
+training documents (11M) to achieve (82.76). Also Doc-
+Former converges faster.
+DocFormer performance without images: Please note
+DocFormer -base T+S model which was pre-trained with
+(I+T+S) but was ﬁne-tuned on FUNSD without Images
+gives F1 of 80.54 which is +1.88% higher than a Lay-
+outLMv1 (78.66%) which was purely pre-trained and ﬁne-
+tuned on T+S. We hypothesize that DocFormer was infused
+with visual features during pre-training and is better than
+text-only pre-trained models.
+
+4.2. Document Classiﬁcation Task
+
+For this task we use pooled features to predict a classiﬁ-
+cation label for a document. The RVL-CDIP [20] dataset
+consists of 400,000 grayscale images in 16 classes, with
+25,000 images per class. Overall there are 320,000 train-
+ing images, 40,000 validation images, and 40,000 test im-
+ages. We report performance on test and eval metric is the
+overall classiﬁcation accuracy. In line with prior art [57, 26]
+text and layout information is extracted using Textract OCR.
+
+DocFormer -base achieves state-of-the-art performance of
+96.17%. DocFormer gives superior performance to all ex-
+isting base and large transformer variants. Some models
+greater than 4x in number of parameters (TILT-large, 780M
+parameters gives 94.02% (-2.15% gap).
+
+Model
+#param (M)
+Accuracy (%)
+methods based on only images:
+
+CNN ensemble [20]
+*60
+89.80
+VGG-16 [1]
+138
+88.33
+AlexNet [51]
+61
+90.94
+GoogLeNet [10]
+13
+90.70
+Single Vision model [11]
+*140
+91.11
+Ensemble [11]
+-
+92.21
+InceptionResNetV2 [49]
+56
+92.63
+LadderNet [45]
+-
+92.77
+
+methods based on text / (text + spatial) features:
+
+BERT-base [15]
+110
+89.81
+UniLMv2-base [4]
+125
+90.06
+LayoutLMv1-base [56]
+113
+91.78
+BROS-base † [26]
+139
+95.58
+
+BERT-large [15]
+340
+89.92
+UniLMv2-large [4]
+355
+90.20
+LayoutLMv1-large [56]
+343
+91.90
+
+methods based on image + text + spatial features:
+
+Single Modal [12]
+-
+93.03
+Ensemble [12]
+-
+93.07
+TILT-base † [41]
+230
+93.50
+LayoutLMv1-base [56]
+160
+94.42
+LayoutLMv2-base [57]
+200
+95.25
+
+LayoutLMv1-large [56]
+390
+94.43
+TILT-large † [41]
+780
+94.02
+LayoutLMv2-large [57]
+426
+95.65
+
+DocFormer-base (I+T+S)
+183
+96.17
+DocFormer-large (I+T+S)
+536
+95.50
+
+Table 2: RVL-CDIP dataset [20] comparison: We report classi-
+ﬁcation accuracy on the test set. DocFormer gets the highest clas-
+siﬁcation accuracy and outperforms TILT-large by +2.15 which is
+almost 4x its size.
+
+4.3. Entity Extraction Task
+
+We report performance on two different entity extraction
+datasets:
+CORD Dataset [47]: consists of receipts. It deﬁnes 30
+ﬁelds under 4 categories. The task is to label each word to
+the right ﬁeld. The evaluation metric is entity-level F1. We
+use the provided OCR annotations and bounding boxes for
+ﬁne-tuning (Table 3). DocFormer -base achieves 96.33%
+F1 on this dataset besting all prior *-base and virtually all
+*-large variants tying with TILT-large [41] which has higher
+number of parameters. DocFormer -large achieves 96.99%
+besting all other *-large variants achieving SOTA.
+Kleister-NDA [17]: dataset consists of legal NDA doc-
+uments. The task with Kleister-NDA data is to extract the
+values of four ﬁxed labels. The approach needs to learn to
+ignore unrelated text. This dataset is challenging since it
+
+=== PAGE 7 ===
+Model
+#param (M)
+Precision
+Recall
+F1
+methods based on only text / (text + spatial) features:
+
+BERT-base [15]
+109
+88.33
+91.07
+89.68
+UniLMv2-base [4]
+125
+89.87
+91.98
+90.92
+SPADE [29]
+-
+-
+-
+91.50
+LayoutLMv1-base [56]
+113
+94.37
+95.08
+94.72
+BROS-base † [26]
+139
+95.58
+95.14
+95.36
+
+BERT-large [15]
+340
+88.86
+91.68
+90.25
+UniLMv2-large [4]
+355
+91.23
+92.89
+92.05
+LayoutLMv1-large [56]
+343
+94.32
+95.54
+94.93
+
+methods based on image + text + spatial features:
+
+LayoutLMv2-base [57]
+200
+94.53
+95.39
+94.95
+TILT-base † [41]
+230
+-
+-
+95.11
+LayoutLMv2-large [57]
+426
+95.65
+96.37
+96.01
+TILT-large † [41]
+780
+-
+-
+96.33
+
+DocFormer-base (T+S)
+149
+94.82
+95.07
+94.95
+DocFormer-base (I+T+S)
+183
+96.52
+96.14
+96.33
+DocFormer-large (T+S)
+502
+96.46
+96.14
+96.30
+DocFormer-large (I+T+S)
+536
+97.25
+96.74
+96.99
+
+Table 3: CORD dataset [47] comparison. We present entity-level
+Precision, Recall, F1 on test set.
+
+has some “decoy” text, for which no label should be given.
+Also, there might be more than one value given for a given
+label and all values need to be extracted. In line with prior-
+art we measure F1-score on validation data (since ground
+truth is not provided for test data). Also we extract OCR
+and apply heuristics to create train/validation ground-truth
+on OCR (Table 4).
+
+Model
+#param (M)
+F1
+methods based on only text / (text + spatial) features:
+
+LAMBERT [16]
+-
+75.7
+RoBERTa [35]
+125
+76.7
+BERT-base [15]
+110
+77.9
+UniLMv2-base [4]
+125
+79.5
+LayoutLMv1-base [56]
+113
+82.7
+
+BERT-large [15]
+340
+79.1
+UniLMv2-large [4]
+355
+81.8
+LayoutLMv1-large [56]
+343
+83.4
+
+methods based on image + text + spatial features:
+
+LayoutLMv2-base [57]
+200
+83.3
+LayoutLMv2-large [57]
+426
+85.2
+
+DocFormer -base (T+S)
+149
+82.1
+DocFormer -base (I+T+S)
+183
+85.8
+
+Table 4: Kleister-NDA dataset [17] comparison: We present
+entity-level Precision, Recall, F1 on validation set. DocFormer
+gives the best performance, out-performing other *-large models
+trained with 2.5x the learning capacity.
+
+4.4. More Experiments
+
+We conduct further analysis on the behavior of Doc-
+Former pertaining to pre-training tasks, network structure
+and spatial embedding weight sharing.
+
+Shared or Independent Spatial embeddings? One of
+the beneﬁts of our proposed DocFormer multi-modal self-
+attention architecture (Fig. 2 and Eq. 6,7) is that sharing
+spatial embeddings across vision and language makes it eas-
+ier for the model to learn feature-correlation across modali-
+ties. We see ablation on this aspect in Table 5.
+
+Conﬁguration
+Num Params
+FUNSD (F1)
+CORD (F1)
+w. shared spatial Eq. 6,7
+183 M
+76.9
+93.36
+w/o shared spatial
+198 M
+75.58 (-1.32)
+92.51 (-0.85)
+
+Table 5: Spatial Weight Sharing: In w/o shared spatial, vision
+and language get their own spatial weights Ws.
+
+Do our pre-training tasks help? Pretraining is essential
+for low-to-medium data regimes (FUNSD and CORD). but
+even for downstream tasks with a lot of training samples
+(RVL-CDIP) it helps to improve performance and conver-
+gence (Table 6).
+
+Dataset
+Train
+samples
+
+with pre-train
+then 100 epochs (F1)
+
+w/o pre-train
+100 epochs (F1)
+FUNSD [18]
+149
+83.34
+4.18
+CORD [47]
+800
+96.33
+0.54
+RVL-CDIP [20]
+320,000
+96.17
+93.95
+
+Table 6: Effect of Pre-training
+
+Does a deeper projection head help? So far we used a
+single linear layer for downstream evaluation as is common
+practice [21, 8, 6, 7, 3] to compare against prior art. Recent
+publications [7, 3] in self-supervision show that a deeper
+projection head with ReLU activation acts as a one-way ﬁl-
+ter to enrich the representation space. We adapt this practice
+and see if a deeper projection head (fc  ReLU  Layer-
+Norm  fc) can improve downstream performance. Table
+7 shows that in the low-to-medium data regime adding a
+more powerful projection head is harmful and could lead to
+over-ﬁtting. For the medium-to-large downstream task data
+regime, adding a deeper projection head is beneﬁcial.
+
+Dataset
+Train samples
+Linear head (F1)
+Deeper head (F1)
+FUNSD [18]
+149
+83.34
+82.93 (-0.41)
+CORD [47]
+800
+96.33
+96.87 (+0.54)
+RVL-CDIP [20]
+320,000
+96.17
+96.85 (+0.68)
+
+Table 7: Deeper Projection Head
+
+4.5. Ablation Study
+
+Since it takes a long time to pre-train on the entire 5M
+pages and to minimize environmental impact [24], we do
+all ablation experiments in Table 8 and 9 by pre-training
+with only 1M documents for 5 epochs. In both Table 8 and
+9, we show performance in addition to the previous row in
+the table. Impact due to adding that component is shown in
+brackets. We can see in Table 8 that each of our pre-training
+tasks have something to contribute to the downstream task
+
+=== PAGE 8 ===
+(a) Ground Truth
+(b) Text + Spatial model [56]
+(c) DocFormer multi-modal
+Figure 5: DocFormer Qualitative Examples: From DocFormer on FUNSD test-set DocFormer 83.34 F1 vs LayoutLMv1 78.66 F1.
+Legend: Red: Header-label, Blue: Question, Green: Answer. Row 1: “TARGET” is a Header-label which is very visual in nature.
+DocFormer correctly classiﬁes it whereas a text + spatial model misses such visual cues. Row 2: This is a challenging scenario. Notice the
+word “Research” behind the signature. Text + spatial model gets confused and mis-classiﬁes “Research” as Header, whereas DocFormer
+ﬁgured out that “Research” is part of “Marketing Research Director” in spite of visual occlusions. Row 3: Notice “Approvals” is partially
+hidden behind DATE. In spite of that DocFormer correctly labelled “APPROVALS” as Question, where as text+spatial model incorrectly
+labels it as Header. Best viewed in color and digitally. Snippets are from FUNSD ﬁle 86079776 9777, 89856243, and 87125460.
+
+performance. The contribution also seem to vary depending
+on the nature of the downstream task.
+
+Pre-training task
+FUNSD (F1)
+CORD (F1)
+DocFormer + MLM
+72.40
+90.58
+DocFormer + MM-MLM
+73.91 (+1.51)
+90.98 (+0.4)
++ Learn to Reconstruct (LTR)
+74.68 (+0.77)
+92.61 (+1.63)
++ Text describes Image (TDI)
+76.90 (+2.23)
+93.36 (+0.75)
+ﬁnal (DocFormer )
+76.90
+93.36
+
+Table 8: Ablation on pre-training tasks: We show the impact
+of various pre-training tasks on two downstream tasks. MLM:
+masked language modeling [15]. MM-MLM: multi-modal MLM
+described in Section 3.
+
+DocFormer architecture ablation: In this ablation we
+look at the impact of various architectural components of
+DocFormer . Depending on the down-stream task the im-
+pact of the proposed multi-modal self-attention varies from
+3.89% to 1.08%. This shows that the proposed architecture
+has indeed learned to fuse multiple modalities.
+
+Model / Component
+FUNSD (F1)
+CORD (F1)
+Text only model (BERT-base)
+61.56
+89.23
++ spatial features
+73.01 (+11.45)
+92.28 (+3.05)
++ multi-modal self-attention
+76.90 (+3.89)
+93.36 (+1.08)
+ﬁnal (DocFormer )
+76.90
+93.36
+
+Table 9: Ablation on DocFormer Components: We show the
+impact of various architectural components used in DocFormer on
+two downstream tasks (FUNSD and CORD).
+
+Qualitative Analysis: We share some qualitative exam-
+ples of the predictions from DocFormer . Figure 5 shows
+some sequence labeling predictions on the FUNSD dataset.
+(more examples are in the supplemental).
+
+5. Conclusion
+
+In this work, we present DocFormer , a multi-modal end-
+to-end trainable transformer based model for various Visual
+Document Understanding tasks. We presented the novel
+multi-modal attention and two novel vision-plus-language
+pre-training tasks that allows DocFormer to learn effec-
+tively without labeled supervision. We have shown experi-
+mentally that DocFormer indeed learns generalized features
+through its unsupervised pre-training by matching or sur-
+passing existing state-of-the-art results on 4 datasets that
+cover a variety of document types. We emphasize that Doc-
+Former showed superior performance against strong base-
+lines in-spite of being one of the smallest model (in terms
+of # of parameters) in its class.
+In the future, we plan to improve DocFormer’s general-
+izability in multi-lingual settings as well as for more docu-
+ment types such as info-graphics, maps, and web-pages.
+
+6. Supplemental
+
+This is the supplemental material for the main Doc-
+Former paper [2]. Please read the main paper for model
+formulation, performance numbers on various datasets and
+further analysis and ablation.
+
+=== PAGE 9 ===
+6.1. Implementation Details
+
+We present all the hyper-parameters in Table 10 used for
+pre-training and ﬁne-tuning DocFormer . We ﬁne-tune on
+downstream tasks on the same number of epochs as prior
+art [56, 57, 26]: FUNSD [18], Kleister-NDA [17] datasets
+were ﬁne-tuned for 100 epochs. CORD [47] for 200 epochs.
+RVL-CDIP [20] for 30 epochs. For Key, Query 1-D relative
+local attention we choose a span of 8 i.e. for a particular
+multi-modal feature, DocFormer gives more attention 8 to-
+kens to its left and right.
+
+Hyper-Parameter
+Pre-training
+Fine-tuning
+Epochs
+5
+varies
+Learning rate
+5E-05
+2.5E-05
+Warm-up
+10% iters
+0
+Gradient Clipping
+1.0
+1.0
+Gradient agg.
+False
+False
+Optimizer
+AdamW[37]
+AdamW[37]
+Lower case
+True
+True
+Sequence length
+512
+512
+Encoder layers
+12
+12
+32-bit mixed precision
+True
+True
+Batch size
+9 per GPU
+4 per GPU
+GPU hardware
+A100 (40GB)
+V100 (16GB)
+Training Num. Samples
+5M
+varies
+Training time
+17 hours/epoch
+varies
+
+Table 10: Implementation Details: Hyper-parameters used for
+pre-training DocFormer and ﬁne-tuning for downstream tasks.
+Training epochs vary for down-stream tasks.
+
+6.2. Run-time Complexity Analysis
+
+Since we propose a variant of the self-attention [53] op-
+eration, we compute the train and inference run-time analy-
+sis in big-o notation.
+
+Layer Type
+Run-time Complexity
+Seq. Complexity
+Convolution
+O
+ 
+k · n · d2
+
+O(1)
+Recurrent
+O
+ 
+n · d2
+
+O(n)
+Self-Attention
+O
+ 
+n2 · d
+
+
+O(1)
+Self-Attention (relative)
+O (r · n · d)
+O(1)
+DocFormer MMSA
+2 · [O
+ 
+n2 · d
+
+]
+O(1)
+
+Table 11: Complexity analysis: Here n is the sequence length,
+d is the representation dimension, k is the kernel size of convolu-
+tions and r the size of the neighborhood in restricted self-attention.
+Omitting number of attention heads h for brevity. Here assume
+h = 1. In addition, MMSA: multi-modal self-attention.
+
+Please note that the full run-time complexity for Doc-
+Former has been abridged as the self-attention is the most
+signiﬁcant operation (keeping in line with big-O notation).
+In addition, the presence of 2 is to signify the unique
+MMSA operation proposed in this paper, where multi-
+modal feature from each layer is added with image and spa-
+tial features (see Section 3.1). We see that DocFormer’s
+multi-modal self-attention (Section 3.1) is an efﬁcient way
+
+to do multi-modal learning.
+
+6.3. Pseudo-code
+
+We present a rough pseudo-code for our novel multi-
+modal self-attention (MMSA) as described in section 3.1.
+We believe the pseudo-code would aid an independent re-
+searcher to better replicate our proposed novelty. Please
+note omitting dropout and layer norm at the end for brevity.
+
+1 ##Multi Modal Self Attention
+
+2
+
+3 #text kqv embeddings
+
+4 key1 = Linear(d_model, n_head * d_k)
+
+5 query1 = Linear(d_model, n_head * d_k)
+
+6 value1 = Linear(d_model, n_head * d_v)
+
+7
+
+8 #image kqv embeddings
+
+9 key2 = Linear(d_model, n_head * d_k)
+
+10 query2 = Linear(d_model, n_head * d_k)
+
+11 value2 = Linear(d_model, n_head * d_v)
+
+12
+
+13 #spatial embeddings. note! shared by text, image
+
+14 key3 = Linear(d_model, n_head * d_k)
+
+15 query3 = Linear(d_model, n_head * d_k)
+
+16
+
+17 #See Eq. 6 and 7 in main paper for formulation
+
+18 def multi_modal_self_attention(emb, img_feat,
+
+spatial_feat):
+
+19
+
+20
+#self-attention of text (and prev. layers subseq.)
+
+21
+k1,q1,v1 = emb,emb,emb
+
+22
+k1 = rearr(key1(k1), ’b t (head k) -> head b t k’)
+
+23
+q1 = rearr(query1(q1), ’b l (head k) -> head b l k’)
+
+24
+v1 = rearr(value1(v1), ’b t (head v) -> head b t v’)
+
+25
+attn1 = einsum(’hblk,hbtk->hblt’, [q1,k1])/sqrt(q1.
+
+shape[-1])
+
+26
+
+27
+#1D relative pos. (query, key)
+
+28
+#note rel_pos_embed1 is learnt relative pos emb. nxn
+
+29
+rel_pos_key1 = einsum(’bhrd,lrd->bhlr’, k1,
+
+rel_pos_embed1)
+
+30
+rel_pos_query1 = einsum(’bhld,lrd->bhlr’, q1,
+
+rel_pos_embed1)
+
+31
+
+32
+#shared spatial - text/hidden features
+
+33
+sp_k1, sp_q1 = spatial_feat, spatial_feat
+
+34
+sp_k1=rearr(key3(sp_k1),’b t (head k) -> head b t k’)
+
+35
+sp_q1=rearr(query3(sp_q1),’b l (head k)->head b l k’)
+
+36
+text_only_spatial_scores = einsum(’hblk,hbtk->hblt’, [
+
+sp_q1,sp_k1])/sqrt(sp_q1.shape[-1])
+
+37
+
+38
+text_attn_scores = attn1 + rel_pos_key1 +
+
+rel_pos_query1 + text_only_spatial_scores
+
+39
+
+40
+#-----
+
+41
+##Self-attn of image (repeat of above for img feat)
+
+42
+k2,q2,v2 = img_feat,img_feat,img_feat
+
+43
+k2 = rearr(key2(k2), ’b t (head k) -> head b t k’)
+
+44
+q2 = rearr(query2(q2), ’b l (head k) -> head b l k’)
+
+45
+v2 = rearr(value2(v2), ’b t (head v) -> head b t v’)
+
+46
+attn2 = einsum(’hblk,hbtk->hblt’, [q2,k2])/sqrt(q2.
+
+shape[-1])
+
+47
+
+48
+#1D relative pos. (query, key)
+
+49
+#note rel_pos_embed1 is learnt relative pos emb. nxn
+
+50
+rel_pos_key2 = einsum(’bhrd,lrd->bhlr’, k2,
+
+rel_pos_embed2)
+
+51
+rel_pos_query2 = einsum(’bhld,lrd->bhlr’, q2,
+
+rel_pos_embed2)
+
+52
+
+53
+#shared spatial - img features
+
+54
+sp_k2, sp_q2 = spatial_feat, spatial_feat
+
+55
+sp_k2=rearr(key3(sp_k2),’b t (head k) -> head b t k’)
+
+56
+sp_q2=rearr(query3(sp_q2),’b l (head k)->head b l k’)
+
+57
+img_only_spatial_scores = einsum(’hblk,hbtk->hblt’, [
+
+sp_q2,sp_k2])/sqrt(sp_q2.shape[-1])
+
+=== PAGE 10 ===
+In this sub-section we look at CORD [47] visualizations
+by DocFormer . We explicitly show hard-cases where Doc-
+Former does well, see Figures 12, 13, 14, 15, 16. In order
+to be transparent, we also show an error scenario in Figure
+17. Legend for the colors in images is, Menu items: Red,
+Total: Blue, Sub-total (pre-tax): Green, Void-menu: Cyan
+color, Other: grey.
+
+58
+
+59
+img_attn_scores = attn2 + rel_pos_key2 +
+
+rel_pos_query2 + img_only_spatial_scores
+
+60
+
+61
+#---- attended output: multi-modal
+
+62
+text_attn_probs = dropout(softmax(dim=-1)(
+
+text_attn_scores))
+
+63
+img_attn_probs = dropout(softmax(dim=-1)(
+
+img_attn_scores))
+
+64
+
+65
+text_cntx = einsum(’hblt,hbtv->hblv’, [text_attn_probs
+
+, v1])
+
+66
+img_cntx = einsum(’hblt,hbtv->hblv’, [img_attn_probs,
+
+v2])
+
+67
+context = text_cntx + img_cntx
+
+68
+return context
+
+6.4. DocFormer Architecture for Downstream
+Tasks
+
+DocFormer is pre-trained as mentioned in section 3.2.
+After training it for 5 epochs, we remove the pre-training
+multi-task heads and use DocFormer (including the visual
+branch) as a backbone. We simply add a trainable linear-
+head which predicts the appropriate number of classes
+which is dataset speciﬁc. Please see Figure 6 for architec-
+ture modiﬁcations for downstream tasks.
+
+6.5. DocFormer Multi-Modal Self-Attention
+
+In Figure 7 we show a more detailed visual representa-
+tion of the novel multi-modal self-attention introduced in
+this paper. For reference we also show the original self-
+attention used by Vaswani et al. [53].
+
+6.6. FUNSD Vizualizations
+
+DocFormer achieves state-of-the-art performance of
+83.34% F1-score (see Section 4.1) on FUNSD [18] dataset
+amongst other multi-modal models its size. In this sub-
+section we look at more visualizations by DocFormer on
+the test-set. One important aspect of this VDU we would
+like to mention is the OCR is not in human reading-order.
+Please note that, we search for and present cases where
+mistakes were made by DocFormer with the aim of under-
+standing mistakes. Legend for the colors used in images
+is, Header-label: Red, Question: Blue, Answer: Green,
+Other: Grey color. Please see Figures 8, 9, 10.
+In Figure 11, we show one speciﬁc pattern that Doc-
+Former learns through its novel multi-modal self-attention.
+We show that DocFormer automatically learns repetitive lo-
+cal patterns even though it was not explicitly taught this.
+
+6.7. CORD Visualizations
+
+DocFormer matches the state-of-the-art performance of
+96.33% F1-score on CORD [47] dataset (previous state-of-
+the-art model TILT-large consists of 780M parameters al-
+most 4x the size of DocFormer ). Please see Section 4.3 in
+the main paper.
+
+=== PAGE 11 ===
+Document Type
+
+Classifier
+
+...
+CLS
+M2
+M3
+M4
+M5
+M511
+M512
+
+12th layer
+
+DocFormer: Vision and
+
+Language
+Transformer
+
+1st layer
+
+Visual tokens
+
+Linear layer
+
+extractor
+
+feature
+
+Image
+
+...
+V1
+V2
+V3
+V4
+V5
+V511
+V512
+
+Bounding boxes
+
+spatial embedding
+
+...
+(0,0)1
+(x,y)2
+(x,y)3
+(x,y)4
+(x,y)5
+(x,y)511
+(x,y)512
+
+OCR
+
+Text tokens
+
+...
+CLS
+Customer
+[Mask]
+Number
+23878
+City
+SF
+
+OCR tokens
+
+(a) Architecture for downstream Document Classiﬁcation Task
+
+Token type
+
+Classifier
+
+...
+CLS
+M2
+M3
+M4
+M5
+M511
+M512
+
+12th layer
+
+DocFormer: Vision and
+
+Language
+Transformer
+
+1st layer
+
+Visual tokens
+
+Linear layer
+
+extractor
+
+feature
+
+Image
+
+...
+V1
+V2
+V3
+V4
+V5
+V511
+V512
+
+Bounding boxes
+
+spatial embedding
+
+...
+(0,0)1
+(x,y)2
+(x,y)3
+(x,y)4
+(x,y)5
+(x,y)511
+(x,y)512
+
+OCR
+
+Text tokens
+
+...
+CLS
+Customer
+[Mask]
+Number
+23878
+City
+SF
+
+OCR tokens
+
+(b) Architecture for downstream Sequence and Entity Labeling Tasks
+
+Figure 6: DocFormer architecture for various downstream tasks: Image on Left (a) is the architecture for document classiﬁcation
+[CLS] is a pooling layer (fn  ReLU  fn) to get a pooled representation used for document classiﬁcation task. Image on Right (b) is
+the architecture used for entity and sequence labeling tasks. Note, only a single linear layer is added for all downstream tasks. Also, all
+components of DocFormer are ﬁne-tuned for each of the downstream tasks.
+
+y
+yt
+yv
+
+V
+V
+
+softmax
+
+Wt
+
+y
+
+softmax
+
+softmax
+
+Wv
+
+xtext
+xvisual
+
+Ws
+Ws
+Ws
+Ws
+Q
+K
+Q
+K
+Q
+K
+Q
+Q
+K
+rel
+rel
+K
+rel
+rel
+Q
+K
+
+Q
+K
+V
+
+Wt
+Wt
+
+Wt
+Wj-i
+Wt
+Wj-i
+
+W
+W
+W
+
+x
+
+xtext
+
+Wv
+Wv
+
+Wv
+Wj-i
+Wv
+Wj-i
+
+xvisual-spatial
+xtext-spatial
+
+xvisual
+
+a) orignal self-attention
+b) multi-modal spatial relative self-attention in each layer of DocFormer
+
+Figure 7: Multi-Modal Self-Attention Layer: the image a) Left shows the traditional self-attention proposed in Vaswani et al [53].
+Note the multi-head attention and feed-forward layers are omitted for brevity. Cross (X) is matrix-multiplication and (+) is element-
+wise addition. b) Right shows the proposed multi-modal self-attention layer. This comprises each layer of DocFormer . Notice, the spatial
+weights across text, vision are shared (RED color), thus helping DocFormer address the cross-modality feature correlation issue commonly
+faced in multi-modal training. The notation is consistent with Equations 1-7 in the main paper. Best viewed in color.
+
+=== PAGE 12 ===
+(a) Ground Truth
+(b) DocFormer predictions
+
+Figure 8: DocFormer perfect predictions for 82837252 testﬁle of FUNSD dataset: Left image shows GT and right image is the predic-
+tion made by DocFormer which perfectly matches with GT. Best viewed in color.
+
+=== PAGE 13 ===
+(a) Ground Truth
+(b) DocFormer predictions
+
+Figure 9: DocFormer slightly bad predictions for 82250337 0338 testﬁle on FUNSD dataset: Based on the predictions on the right (b),
+we can see that DocFormer was able to classify most of the sequence correctly. However, if we look at the orange bounding boxes we can
+spot the errors. ”(Indicate Distributor’s Cost per Carton)” is tagged as Other text in ground-truth but DocFormer incorrectly classiﬁed part
+of the tokens as Question. Best if viewed digitally and in color.
+
+=== PAGE 14 ===
+(a) Ground Truth
+(b) DocFormer predictions
+
+Figure 10: DocFormer slightly bad predictions for 87528380 testﬁle on FUNSD dataset: Here, we focus the readers attention on
+two speciﬁc scenarios: FUNSD dataset has been known to have ground-truth annotation issues. We ﬁnd on the left image the orange
+highlighted box ”8650” is incorrectly annotated in GT as ”other” text, however DocFormer correctly predicts it as ”answer” token for the
+question ”total”. Scenario 2: The orange highlighted boxes on the right image are tokens which are actually sub-headers but DocFormer
+mis-classiﬁes as ”question” tokens. In this case, DocFormer likely gave more weight-age to language features and not so much to visual
+features and so ended up mis-classifying. We would like to point out that this is an ambiguous example as the language in mis-classiﬁed
+regions do look like ”questions”. Best viewed in color.
+
+=== PAGE 15 ===
+(a) Example FUNSD document with Ground Truth overlays
+(b) DocFormer prediction self-attention heatmap (last encoder
+layer, 2nd head). DocFormer has up to 512 tokens in each
+layer. Each point on the image shows the strength of attention
+from a token on the y-axis to a token on the x-axis. The bluer
+colors show more attention and the red less attention.
+
+Figure 11: DocFormer learns repetition and regularity: the yellow and purple boxes in the left ﬁgure matches the yellow and purple
+boxes in the right ﬁgure. The OCR is not in reading order. Hence the six occurrences of “DIVISION” appear together in front (among the
+top 25) - yellow box in Figure b) and they correspond to the yellow boxes in Figure a). Similarly, the purple box in Figure b) corresponds
+to the purple boxes in Figure a). DocFormer is able to pick up such repetitions as strong self-attention signals (blue colored pixels in the
+right self-attention ﬁgure) that help the model solve the task. This example shows that regular indentation and spacing help DocFormer
+understand the form better just as they would help humans parse a form. The orange boxed region in the heatmap also shows strong
+self-attention. We think that is due to DocFormer representing the blob of text as a single paragraph (in this case, as background text). Best
+viewed digitally and in color.
+
+=== PAGE 16 ===
+(a) Ground Truth (left) and DocFormer predictions (right)
+
+Figure 12: DocFormer predictions on CORD: For ﬁle receipt 00053 (a) shows both ground-truth and predictions. DocFormer predicted
+correctly all the entity regions in the image. Best if viewed digitally and in color.
+
+(a) Ground Truth (left) and DocFormer predictions (right)
+
+Figure 13: DocFormer predictions on CORD: For ﬁle receipt 00044. Best if viewed digitally and in color.
+
+=== PAGE 17 ===
+(a) Ground Truth (left) and DocFormer predictions (right)
+
+Figure 14: DocFormer predictions on CORD: For ﬁle receipt 00072. Best if viewed digitally and in color.
+
+(a) Ground Truth
+(b) DocFormer predictions
+
+Figure 15: DocFormer perfect predictions on CORD dataset: Left image shows GT and right image is the prediction for ﬁle re-
+ceipt 00004 made by DocFormer which perfectly matches with the GT despite the presence of distortion and background text.
+
+=== PAGE 18 ===
+(a) Ground Truth
+(b) DocFormer predictions
+
+Figure 16: DocFormer perfect predictions on CORD dataset: Left image shows GT and right image is the prediction for ﬁle re-
+ceipt 00051 made by DocFormer which perfectly matches with GT. Note that the faded out text which is hard to OCR is correctly classiﬁed
+due to multi-modal self-attention features.
+
+=== PAGE 19 ===
+(a) Ground Truth
+(b) DocFormer predictions
+
+Figure 17: DocFormer Partially correct predictions on CORD dataset: Left image shows GT and right image is the prediction for ﬁle
+receipt 00085 made by DocFormer with a misclassiﬁcation of tokens of category SUBTOTAL with TOTAL items. This could be due to
+the rarity of SUBTOTAL tokens appearing below TOTAL tokens which DocFormer may not have encountered during training.
+
+=== PAGE 20 ===
+References
+
+Zhou, and Hsiao-Wuen Hon. Unilmv2: Pseudo-masked lan-
+guage models for uniﬁed language model pre-training, 2020.
+[5] Tom B Brown, Benjamin Mann, Nick Ryder, Melanie Sub-
+biah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakan-
+tan, Pranav Shyam, Girish Sastry, Amanda Askell, et al.
+Language models are few-shot learners.
+arXiv preprint
+arXiv:2005.14165, 2020.
+[6] Ting Chen, Simon Kornblith, Mohammad Norouzi, and Ge-
+offrey Hinton. A Simple Framework for Contrastive Learn-
+ing of Visual Representations. In ICML. 2020.
+[7] Ting Chen, Simon Kornblith, Kevin Swersky, Mohammad
+Norouzi, and Geoffrey Hinton. Big Self-Supervised Mod-
+els are Strong Semi-Supervised Learners.
+arXiv preprint
+arXiv:2006.10029, 2020.
+[8] Xinlei Chen, Haoqi Fan, Ross Girshick, and Kaiming He.
+Improved Baselines with Momentum Contrastive Learning.
+arXiv preprint arXiv:2003.04297, 2020.
+[9] Yen-Chun Chen, Linjie Li, Licheng Yu, Ahmed El Kholy,
+Faisal Ahmed, Zhe Gan, Yu Cheng, and Jingjing Liu. Uniter:
+Universal image-text representation learning. In European
+Conference on Computer Vision, pages 104–120. Springer,
+2020.
+[10] Gabriela Csurka, Diane Larlus, Albert Gordo, and Jon Al-
+mazan. What is the right way to represent document images?
+arXiv preprint arXiv:1603.01076, 2016.
+[11] Arindam Das, Saikat Roy, Ujjwal Bhattacharya, and Swa-
+pan K Parui.
+Document image classiﬁcation with intra-
+domain transfer learning and stacked generalization of deep
+convolutional neural networks. In 2018 24th International
+Conference on Pattern Recognition (ICPR), pages 3180–
+3185. IEEE, 2018.
+[12] Tyler Dauphinee, Nikunj Patel, and Mohammad Rashidi.
+Modular multimodal architecture for document classiﬁca-
+tion. arXiv preprint arXiv:1912.04376, 2019.
+[13] Brian Davis, Bryan Morse, Scott Cohen, Brian Price, and
+Chris Tensmeyer. Deep visual template-free form parsing.
+In 2019 International Conference on Document Analysis and
+Recognition (ICDAR), pages 134–141. IEEE, 2019.
+[14] Timo I Denk and Christian Reisswig. Bertgrid: Contextual-
+ized embedding for 2d document representation and under-
+standing. arXiv preprint arXiv:1909.04948, 2019.
+[15] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina
+Toutanova.
+Bert:
+Pre-training of deep bidirectional
+transformers for language understanding.
+arXiv preprint
+arXiv:1810.04805, 2018.
+[16] Łukasz Garncarek, Rafał Powalski, Tomasz Stanisławek,
+Bartosz Topolski, Piotr Halama, and Filip Grali´nski. Lam-
+bert: Layout-aware language modeling using bert for infor-
+mation extraction. arXiv preprint arXiv:2002.08087, 2020.
+[17] Filip Grali´nski, Tomasz Stanisławek, Anna Wr´oblewska,
+Dawid Lipi´nski, Agnieszka Kaliska, Paulina Rosalska, Bar-
+tosz Topolski, and Przemysław Biecek. Kleister: A novel
+task for information extraction involving long documents
+with complex layout.
+arXiv preprint arXiv:2003.02356,
+2020.
+[18] Jean-Philippe
+Thiran
+Guillaume
+Jaume,
+Hazim
+Ke-
+mal Ekenel.
+Funsd: A dataset for form understanding in
+
+[1] Muhammad Zeshan Afzal, Andreas K¨olsch, Sheraz Ahmed,
+and Marcus Liwicki. Cutting the error by half: Investiga-
+tion of very deep cnn and advanced training strategies for
+document image classiﬁcation.
+In 2017 14th IAPR Inter-
+national Conference on Document Analysis and Recognition
+(ICDAR), volume 1, pages 883–888. IEEE, 2017.
+
+[2] Srikar Appalaraju, Bhavan Jasani, Bhargava Urala Kota,
+Yusheng Xie, and R Manmatha.
+Docformer: End-to-end
+transformer for document understanding. IEEE/CVF Inter-
+national Conference on Computer Vision, ICCV, 2021.
+
+[3] Srikar Appalaraju,
+Yi Zhu, Yusheng Xie,
+and Istv´an
+Feh´erv´ari. Towards good practices in self-supervised repre-
+sentation learning. Neural Information Processing Systems
+(NeurIPS Self-Supervision Workshop 2020), 2020.
+
+[4] Hangbo Bao, Li Dong, Furu Wei, Wenhui Wang, Nan Yang,
+Xiaodong Liu, Yu Wang, Songhao Piao, Jianfeng Gao, Ming
+
+=== PAGE 21 ===
+for complex document information processing. In Proceed-
+ings of the 29th annual international ACM SIGIR conference
+on Research and development in information retrieval, pages
+665–666, 2006.
+[33] Liunian Harold Li, Mark Yatskar, Da Yin, Cho-Jui Hsieh,
+and Kai-Wei Chang.
+Visualbert:
+A simple and perfor-
+mant baseline for vision and language.
+arXiv preprint
+arXiv:1908.03557, 2019.
+[34] Ron Litman, Oron Anschel, Shahar Tsiper, Roee Litman,
+Shai Mazor, and R Manmatha.
+Scatter:
+selective con-
+text attentional scene text recognizer.
+In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 11962–11972, 2020.
+[35] Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar
+Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettle-
+moyer, and Veselin Stoyanov. Roberta: A robustly optimized
+bert pretraining approach. arXiv preprint arXiv:1907.11692,
+2019.
+[36] Devashish Lohani, Abdel Bela¨ıd, and Yolande Bela¨ıd. An
+invoice reading system using a graph convolutional network.
+In Asian Conference on Computer Vision, pages 144–158.
+Springer, 2018.
+[37] Ilya Loshchilov and Frank Hutter. Decoupled weight decay
+regularization. arXiv preprint arXiv:1711.05101, 2017.
+[38] Jiasen Lu, Dhruv Batra, Devi Parikh, and Stefan Lee.
+Vilbert: Pretraining task-agnostic visiolinguistic represen-
+tations for vision-and-language tasks.
+arXiv preprint
+arXiv:1908.02265, 2019.
+[39] Bodhisattwa Prasad Majumder, Navneet Potti, Sandeep Tata,
+James Bradley Wendt, Qi Zhao, and Marc Najork. Repre-
+sentation learning for information extraction from form-like
+documents. In proceedings of the 58th annual meeting of
+the Association for Computational Linguistics, pages 6495–
+6504, 2020.
+[40] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer,
+James Bradbury, Gregory Chanan, Trevor Killeen, Zeming
+Lin, Natalia Gimelshein, Luca Antiga, et al. Pytorch: An im-
+perative style, high-performance deep learning library. arXiv
+preprint arXiv:1912.01703, 2019.
+[41] Rafał Powalski, Łukasz Borchmann, Dawid Jurkiewicz,
+Tomasz Dwojak, Michał Pietruszka, and Gabriela Pałka. Go-
+ing full-tilt boogie on document understanding with text-
+image-layout transformer. arXiv preprint arXiv:2102.09550,
+2021.
+[42] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya
+Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,
+Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learn-
+ing transferable visual models from natural language super-
+vision. arXiv preprint arXiv:2103.00020, 2021.
+[43] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine
+Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei
+Li, and Peter J Liu. Exploring the limits of transfer learn-
+ing with a uniﬁed text-to-text transformer. arXiv preprint
+arXiv:1910.10683, 2019.
+[44] Pau Riba, Anjan Dutta, Lutz Goldmann, Alicia Forn´es, Oriol
+Ramos, and Josep Llad´os. Table detection in invoice docu-
+ments by graph neural networks. In 2019 International Con-
+
+noisy scanned documents.
+In Accepted to ICDAR-OST,
+2019.
+[19] Maroua Hammami, Pierre H´eroux, S´ebastien Adam, and
+Vincent Poulain d’Andecy. One-shot ﬁeld spotting on col-
+ored forms using subgraph isomorphism. In 2015 13th Inter-
+national Conference on Document Analysis and Recognition
+(ICDAR), pages 586–590. IEEE, 2015.
+[20] Adam W Harley, Alex Ufkes, and Konstantinos G Derpanis.
+Evaluation of deep convolutional nets for document image
+classiﬁcation and retrieval. In International Conference on
+Document Analysis and Recognition (ICDAR).
+[21] Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, and Ross
+Girshick. Momentum Contrast for Unsupervised Visual Rep-
+resentation Learning. In CVPR. 2020.
+[22] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+Deep residual learning for image recognition. In Proceed-
+ings of the IEEE conference on computer vision and pattern
+recognition, pages 770–778, 2016.
+[23] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+Identity mappings in deep residual networks. In European
+conference on computer vision, pages 630–645. Springer,
+2016.
+[24] P. Henderson, Jie-Ru Hu, Joshua Romoff, Emma Brunskill,
+Dan Jurafsky, and Joelle Pineau. Towards the systematic re-
+porting of the energy and carbon footprints of machine learn-
+ing. ArXiv, abs/2002.05651, 2020.
+[25] Jonathan Herzig, Paweł Krzysztof Nowak, Thomas M¨uller,
+Francesco Piccinno, and Julian Martin Eisenschlos. Tapas:
+Weakly supervised table parsing via pre-training.
+arXiv
+preprint arXiv:2004.02349, 2020.
+[26] Teakgyu
+Hong,
+DongHyun
+Kim,
+Mingi
+Ji,
+Won-
+seok
+Hwang,
+Daehyun
+Nam,
+and
+Sungrae
+Park.
+Bros:
+A
+pre-trained
+language
+model
+for
+un-
+derstanding
+texts
+in
+document.
+under
+review
+https://openreview.net/references/pdf?id=uCz3OR6CJT,
+2020.
+[27] Teakgyu Hong,
+DongHyun Kim,
+Mingi Ji,
+Wonseok
+Hwang, Daehyun Nam, and Sungrae Park.
+Bros: A pre-
+trained language model for understanding texts in document.
+https://openreview.net/forum?id=punMXQEsPr0, 2020.
+[28] Zheng Huang, Kai Chen, Jianhua He, Xiang Bai, Dimosthe-
+nis Karatzas, Shijian Lu, and CV Jawahar. Icdar2019 compe-
+tition on scanned receipt ocr and information extraction. In
+2019 International Conference on Document Analysis and
+Recognition (ICDAR), pages 1516–1520. IEEE, 2019.
+[29] Wonseok Hwang, Jinyeong Yim, Seunghyun Park, Sohee
+Yang, and Minjoon Seo.
+Spatial dependency parsing for
+semi-structured document information extraction, 2020.
+[30] Anoop Raveendra Katti, Christian Reisswig, Cordula Guder,
+Sebastian Brarda, Steffen Bickel, Johannes H¨ohne, and
+Jean Baptiste Faddoul. Chargrid: Towards understanding 2d
+documents. arXiv preprint arXiv:1809.08799, 2018.
+[31] Douwe Kiela, Suvrat Bhooshan, Hamed Firooz, and Davide
+Testuggine. Supervised multimodal bitransformers for clas-
+sifying images and text. arXiv preprint arXiv:1909.02950,
+2019.
+[32] David Lewis, Gady Agam, Shlomo Argamon, Ophir Frieder,
+D Grossman, and Jefferson Heard. Building a test collection
+
+=== PAGE 22 ===
+for document image understanding. In Proceedings of the
+26th ACM SIGKDD International Conference on Knowledge
+Discovery & Data Mining, pages 1192–1200, 2020.
+[57] Yang Xu, Yiheng Xu, Tengchao Lv, Lei Cui, Furu Wei,
+Guoxin Wang, Yijuan Lu, Dinei Florencio, Cha Zhang,
+Wanxiang Che, et al. Layoutlmv2: Multi-modal pre-training
+for visually-rich document understanding.
+arXiv preprint
+arXiv:2012.14740, 2020.
+[58] Xu Zhong, Jianbin Tang, and Antonio Jimeno Yepes. Pub-
+laynet: largest dataset ever for document layout analysis. In
+2019 International Conference on Document Analysis and
+Recognition (ICDAR), pages 1015–1022. IEEE, 2019.
+[59] Jun Zhou, Han Yu, Cheng Xie, Hongming Cai, and Lihong
+Jiang. irmp: From printed forms to relational data model. In
+2016 IEEE 18th International Conference on High Perfor-
+mance Computing and Communications; IEEE 14th Inter-
+national Conference on Smart City; IEEE 2nd International
+Conference on Data Science and Systems (HPCC/SmartCi-
+ty/DSS), pages 1394–1401. IEEE, 2016.
+
+ference on Document Analysis and Recognition (ICDAR),
+pages 122–127. IEEE, 2019.
+[45] Ritesh Sarkhel and Arnab Nandi. Deterministic routing be-
+tween layout abstractions for multi-scale classiﬁcation of vi-
+sually rich documents. In 28th International Joint Confer-
+ence on Artiﬁcial Intelligence (IJCAI), 2019, 2019.
+[46] Sebastian Schreiber, Stefan Agne, Ivo Wolf, Andreas Den-
+gel, and Sheraz Ahmed. Deepdesrt: Deep learning for de-
+tection and structure recognition of tables in document im-
+ages. In 2017 14th IAPR international conference on doc-
+ument analysis and recognition (ICDAR), volume 1, pages
+1162–1167. IEEE, 2017.
+[47] Park Seunghyun, Shin Seung, Lee Bado, Lee Junyeop, Surh
+Jaeheung, Seo Minjoon, and Lee Hwalsuk. Cord: A consol-
+idated receipt dataset for post-ocr parsing. 2019.
+[48] Weijie Su, Xizhou Zhu, Yue Cao, Bin Li, Lewei Lu, Furu
+Wei, and Jifeng Dai. Vl-bert: Pre-training of generic visual-
+linguistic representations. arXiv preprint arXiv:1908.08530,
+2019.
+[49] Christian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and
+Alexander Alemi. Inception-v4, inception-resnet and the im-
+pact of residual connections on learning. In Proceedings of
+the AAAI Conference on Artiﬁcial Intelligence, volume 31,
+2017.
+[50] Ryota Tanaka, Kyosuke Nishida, and Sen Yoshida.
+Vi-
+sualmrc: Machine reading comprehension on document im-
+ages. arXiv preprint arXiv:2101.11272, 2021.
+[51] Chris Tensmeyer and Tony Martinez.
+Analysis of convo-
+lutional neural networks for document image classiﬁcation.
+In 2017 14th IAPR International Conference on Document
+Analysis and Recognition (ICDAR), volume 1, pages 388–
+393. IEEE, 2017.
+[52] Wolf Thomas, Debut Lysandre, Sanh Victor, Chaumond
+Julien, Delangue Clement, Moi Anthony, Cistac Pierric,
+Rault Tim, Louf R´emi, Morgan Funtowicz, et al. Hugging-
+face’s transformers: State-of-the-art natural language pro-
+cessing. arXiv preprint arXiv:1910.03771, 2019.
+[53] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-
+reit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Il-
+lia Polosukhin. Attention is all you need. arXiv preprint
+arXiv:1706.03762, 2017.
+[54] Andreas Veit, Michael Wilber, and Serge Belongie. Resid-
+ual networks behave like ensembles of relatively shallow net-
+works. arXiv preprint arXiv:1605.06431, 2016.
+[55] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V. Le,
+Mohammad Norouzi, Wolfgang Macherey, Maxim Krikun,
+Yuan Cao, Qin Gao, Klaus Macherey, Jeff Klingner,
+Apurva Shah, Melvin Johnson, Xiaobing Liu, Lukasz
+Kaiser, Stephan Gouws, Yoshikiyo Kato, Taku Kudo, Hideto
+Kazawa, Keith Stevens, George Kurian, Nishant Patil, Wei
+Wang, Cliff Young, Jason Smith, Jason Riesa, Alex Rudnick,
+Oriol Vinyals, Greg Corrado, Macduff Hughes, and Jeffrey
+Dean. Google’s neural machine translation system: Bridg-
+ing the gap between human and machine translation. CoRR,
+abs/1609.08144, 2016.
+[56] Yiheng Xu, Minghao Li, Lei Cui, Shaohan Huang, Furu Wei,
+and Ming Zhou. Layoutlm: Pre-training of text and layout

@@ -1,0 +1,920 @@
+[
+  {
+    "id": "Q01",
+    "claim_index": 1,
+    "claim": "Three benchmark datasets, FUNSD and RVL-CDIP, were used as downstream tasks to evaluate the performance of the pre-trained LayoutLM model.",
+    "support_score": 1,
+    "source_ids": [
+      "P001_V2_C00008"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P001",
+        "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+        "chunk_id": "P001_V2_C00008",
+        "section": "INTRODUCTION",
+        "page": 2,
+        "text": "We select three benchmark datasets as the downstream tasks to evaluate the performance of the pre-trained LayoutLM model. The first is the FUNSD dataset3 [10] that is used for spatial layout analysis and form understanding.",
+        "start_char": 78,
+        "end_char": 301,
+        "source_chunk_sha256": "45790c652adc13f0c7aa1295cd529ac36e0213d86b40cc0adfdb215f800eea83",
+        "evidence_id": "P001_E01"
+      },
+      {
+        "paper_id": "P001",
+        "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+        "chunk_id": "P001_V2_C00008",
+        "section": "INTRODUCTION",
+        "page": 2,
+        "text": "The third is the RVL-CDIP dataset5 [8] for document image classification, which consists of 400,000 grayscale images in 16 classes. Experiments illustrate that the pre-trained LayoutLM model significantly outperforms several SOTA pre-trained models on these benchmark datasets, demonstrating the enormous advantage for pre-training of text and layout information in document image understanding tasks.",
+        "start_char": 380,
+        "end_char": 781,
+        "source_chunk_sha256": "45790c652adc13f0c7aa1295cd529ac36e0213d86b40cc0adfdb215f800eea83",
+        "evidence_id": "P001_E07"
+      }
+    ],
+    "explanation": "Names only two of three datasets and omits receipt extraction/SROIE. Second claim transfers LayoutLMv2 DocVQA evaluation to LayoutLM. First claim is supported in substance despite its awkward count; second is misattributed."
+  },
+  {
+    "id": "Q01",
+    "claim_index": 2,
+    "claim": "To evaluate LayoutLM, DocVQA validation set performance was shown in Table 5.",
+    "support_score": 0,
+    "source_ids": [
+      "P002_V2_C00028"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P002",
+        "title": "LayoutLMv2: Multi-modal Pre-training for Visually-Rich Document Understanding",
+        "chunk_id": "P002_V2_C00028",
+        "section": "3.4 Ablation Studies",
+        "page": 7,
+        "text": "To fully understand the underlying impact of different components, we conduct an ablation study to explore the effect of visual information, the pretraining tasks, spatial-aware self-attention mechanism, as well as different text-side initialization models. Table 5 shows model performance on the DocVQA validation set.",
+        "start_char": 0,
+        "end_char": 319,
+        "source_chunk_sha256": "d159f6231d33195453a279108e9ff98a299a3d1d6b5e04c598d4c4e7141be050",
+        "evidence_id": "P002_E03"
+      }
+    ],
+    "explanation": "Names only two of three datasets and omits receipt extraction/SROIE. Second claim transfers LayoutLMv2 DocVQA evaluation to LayoutLM. First claim is supported in substance despite its awkward count; second is misattributed."
+  },
+  {
+    "id": "Q02",
+    "claim_index": 1,
+    "claim": "LayoutLMv2 introduces two additional pretraining tasks: image-text matching and image masking prediction.",
+    "support_score": 1,
+    "source_ids": [
+      "P008_V2_C00005"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P008",
+        "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+        "chunk_id": "P008_V2_C00005",
+        "section": "Introduction",
+        "page": 1,
+        "text": "LayoutLMv2 integrates the image information in the pre-training stage by taking advantage of the Transformer architecture to learn the crossmodality interaction between visual and textual information. In addition, LayoutLMv2 uses two new training objectives in addition to the masked visuallanguage model, which are the image-text matching and image masking prediction tasks.",
+        "start_char": 20,
+        "end_char": 395,
+        "source_chunk_sha256": "5d0fc1e0e463ad891720770697e0d9c6abc7b3d21ee99dd9c641fb0ef40c4410",
+        "evidence_id": "P008_E01"
+      }
+    ],
+    "explanation": "Fails the primary-paper answer (text-image alignment and matching). The first claim DOES reproduce a statement in LayoutXLM, so it is evidence-faithful but conflicts with the requested primary account. The second generalizes an ablation setting into the model’s overall pretraining strategy."
+  },
+  {
+    "id": "Q02",
+    "claim_index": 2,
+    "claim": "LayoutLMv2 introduces the visual module but maintains the same pre-training strategy, as shown in the ablation study conducted in the paper.",
+    "support_score": 0,
+    "source_ids": [
+      "P002_V2_C00028"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P002",
+        "title": "LayoutLMv2: Multi-modal Pre-training for Visually-Rich Document Understanding",
+        "chunk_id": "P002_V2_C00028",
+        "section": "3.4 Ablation Studies",
+        "page": 7,
+        "text": "We ﬁrst evaluate the effect of introducing visual information. From #1 to #2a, we add the visual module without changing the pre-training strategy, where results show that LayoutLMv2 pre- 3Unpublished results, the leaderboard is available at https://rrc.cvc.uab.es/?ch=17&com=eval uation&task=1",
+        "start_char": 771,
+        "end_char": 1065,
+        "source_chunk_sha256": "d159f6231d33195453a279108e9ff98a299a3d1d6b5e04c598d4c4e7141be050",
+        "evidence_id": "P002_E04"
+      }
+    ],
+    "explanation": "Fails the primary-paper answer (text-image alignment and matching). The first claim DOES reproduce a statement in LayoutXLM, so it is evidence-faithful but conflicts with the requested primary account. The second generalizes an ablation setting into the model’s overall pretraining strategy."
+  },
+  {
+    "id": "Q03",
+    "claim_index": 1,
+    "claim": "Image patches are embedded in LayoutLMv3 by being aligned with corresponding text words through a Word-Patch Alignment (WPA) objective, which predicts if the image patch corresponding to a text word is masked.",
+    "support_score": 0,
+    "source_ids": [
+      "P003_V2_C00011"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P003",
+        "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+        "chunk_id": "P003_V2_C00011",
+        "section": "2.1 Model Architecture",
+        "page": 3,
+        "text": "LayoutLMv3 is pre-trained with discrete token reconstructive objectives of Masked Language Modeling (MLM) and Masked Image Modeling (MIM). Additionally, LayoutLMv3 is pre-trained with a Word-Patch Alignment (WPA) objective to learn cross-modal alignment by predicting whether the corresponding image patch of a text word is masked. “Seg” denotes segment-level positions. “[CLS]”, “[MASK]”, “[SEP]” and “[SPE]” are special",
+        "start_char": 938,
+        "end_char": 1359,
+        "source_chunk_sha256": "637a478edbf1477c338ad08f3f93b3f7e29be7fa290536e9dca8f703690015c9",
+        "evidence_id": "P003_E04"
+      }
+    ],
+    "explanation": "Explains WPA rather than construction of patch embeddings. Its equation of embedding with alignment is not established by the supplied span; linear projection and position embeddings are missing."
+  },
+  {
+    "id": "Q04",
+    "claim_index": 1,
+    "claim": "DocFormer shares spatial attention weights (W Q s , W K s ) across vision and language in each layer to learn cross-modal spatial interactions and reduce parameters.",
+    "support_score": 1,
+    "source_ids": [
+      "P004_V2_C00020",
+      "P004_V2_C00019"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P004",
+        "title": "DocFormer: End-to-End Transformer for Document Understanding",
+        "chunk_id": "P004_V2_C00020",
+        "section": "3.1. Model Architecture",
+        "page": 4,
+        "text": "This is veriﬁed in our experiments (Section 4), where we show that DocFormer obtains state-of-the-art performance even when compared to models having four times the number of the parameters in some cases. Further, sharing spatial weights across modalities in each layer gives DocFormer an opportunity to learn cross-modal spatial interactions while also reducing the number of parameters.",
+        "start_char": 474,
+        "end_char": 862,
+        "source_chunk_sha256": "a2ee61858536b69feee1d1d77b59469386a29535740d14b8ad3e01c4f3ecd876",
+        "evidence_id": "P004_E02"
+      },
+      {
+        "paper_id": "P004",
+        "title": "DocFormer: End-to-End Transformer for Document Understanding",
+        "chunk_id": "P004_V2_C00019",
+        "section": "3.1. Model Architecture",
+        "page": 4,
+        "text": "6 and Eq. 7 is that we share spatial weights in each layer. i.e. the spatial attention weights (W Q s , W K s ) are shared across vision and language.",
+        "start_char": 310,
+        "end_char": 460,
+        "source_chunk_sha256": "c04277e7a310f709e9c23ca1b4e83b9fb412f177739df149180d37ef5908ad0c",
+        "evidence_id": "P004_E06"
+      }
+    ],
+    "explanation": "Valid alternative explanation: shared spatial attention weights across modalities are directly supported. Accept semantic correctness even though the reference emphasizes shared spatial embeddings."
+  },
+  {
+    "id": "Q07",
+    "claim_index": 1,
+    "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+    "support_score": 1,
+    "source_ids": [
+      "P007_V2_C00029",
+      "P007_V2_C00013"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P007",
+        "title": "StructuralLM: Structural Pre-training for Form Understanding",
+        "chunk_id": "P007_V2_C00029",
+        "section": "3.6 Case Study",
+        "page": 7,
+        "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+        "start_char": 0,
+        "end_char": 230,
+        "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+        "evidence_id": "P007_E03"
+      },
+      {
+        "paper_id": "P007",
+        "title": "StructuralLM: Structural Pre-training for Form Understanding",
+        "chunk_id": "P007_V2_C00013",
+        "section": "2.3 Pre-training StructuralLM",
+        "page": 4,
+        "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+        "start_char": 64,
+        "end_char": 374,
+        "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+        "evidence_id": "P007_E06"
+      }
+    ],
+    "explanation": "Explains cell membership and contextual benefit, but omits the representation mechanism (shared cell 2D positions) and cell-position classification. Supported but incomplete."
+  },
+  {
+    "id": "Q09",
+    "claim_index": 1,
+    "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+    "support_score": 1,
+    "source_ids": [
+      "P009_V2_C00007"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P009",
+        "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+        "chunk_id": "P009_V2_C00007",
+        "section": "1. Introduction",
+        "page": 2,
+        "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+        "start_char": 175,
+        "end_char": 477,
+        "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+        "evidence_id": "P009_E06"
+      },
+      {
+        "paper_id": "P009",
+        "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+        "chunk_id": "P009_V2_C00007",
+        "section": "1. Introduction",
+        "page": 2,
+        "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+        "start_char": 853,
+        "end_char": 1075,
+        "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+        "evidence_id": "P009_E07"
+      }
+    ],
+    "explanation": "Correctly describes text/image fusion and joint Transformer processing, but does not explain how layout/bounding boxes are represented. This matters because the question asks about all three modalities."
+  },
+  {
+    "id": "Q10",
+    "claim_index": 1,
+    "claim": "SynthDoG is used in Donut training to enable the utilization of synthetic data, making it easier to extend to a multi-lingual setting and realizing domain and language flexibility during pre-training.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P010_V2_C00008"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P010",
+        "title": "OCR-free Document Understanding Transformer",
+        "chunk_id": "P010_V2_C00008",
+        "section": "Introduction",
+        "page": 3,
+        "text": "We introduce a simple pre-training scheme that enables the utilization of synthetic data. By using our generator SynthDoG, we show Donut can easily be extended to a multi-lingual setting, which is not applicable for the conventional approaches that need to retrain an off-the-shelf OCR engine.",
+        "start_char": 810,
+        "end_char": 1103,
+        "source_chunk_sha256": "038d627fff9badff86bc1dcba61cbddb4232b25de10da492bab1cdfd21ced035",
+        "evidence_id": "P010_E01"
+      }
+    ],
+    "explanation": "Correct role of synthetic multilingual pretraining. The selected span supports synthetic data and multilingual extension; domain flexibility is not stated in that exact span (it is present elsewhere in the full chunk)."
+  },
+  {
+    "id": "Q11",
+    "claim_index": 1,
+    "claim": "In TrOCR, the encoder processes the image patches and generates visual features, while the decoder generates the wordpiece sequence guided by these visual features and previous predictions.",
+    "support_score": 1,
+    "source_ids": [
+      "P011_V2_C00008"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P011",
+        "title": "TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models",
+        "chunk_id": "P011_V2_C00008",
+        "section": "2. TrOCR achieves state-of-the-art results with a stan-",
+        "page": 2,
+        "text": "We adopt the vanilla Transformer encoder-decoder structure in TrOCR. The encoder is designed to obtain the representation of the image patches and the decoder is to generate the wordpiece sequence with the guidance of the visual features and previous predictions.",
+        "start_char": 399,
+        "end_char": 662,
+        "source_chunk_sha256": "3d72e5c37900f1a8ed5039fee1e125806ab2fb23a047c43ae551f511dbbffe4b",
+        "evidence_id": "P011_E02"
+      }
+    ],
+    "explanation": "Correct encoder and decoder roles. Initialization detail in the reference is optional for this question. Citation section label is visibly malformed, independent of answer correctness."
+  },
+  {
+    "id": "Q13",
+    "claim_index": 1,
+    "claim": "Pix2Struct is pretrianed on the task of reading by first learning to decode the original text.",
+    "support_score": 1,
+    "source_ids": [
+      "P013_V2_C00016"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P013",
+        "title": "Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding",
+        "chunk_id": "P013_V2_C00016",
+        "section": "2.4. Warming up with a reading curriculum",
+        "page": 4,
+        "text": "The model is simply trained to decode the original text (see Appendix E for examples). This type of curriculum learning was also used in Dessurt (Davis et al., 2022) and can also be viewed as a simplified version of Donut’s pretraining.",
+        "start_char": 487,
+        "end_char": 723,
+        "source_chunk_sha256": "c42a02525f98dbb18a9816b3637d4fc04fb6e269b9624628b0703d93b7053384",
+        "evidence_id": "P013_E03"
+      }
+    ],
+    "explanation": "Includes the correct screenshot-parsing task but omits the simplified-HTML target and mixes warm-up reading with main pretraining. Both statements are supported by their respective excerpts."
+  },
+  {
+    "id": "Q13",
+    "claim_index": 2,
+    "claim": "Pix2Struct pretrains with a masked webpage screenshot parsing task and variable-resolution input representation.",
+    "support_score": 1,
+    "source_ids": [
+      "P014_V2_C00004"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P014",
+        "title": "MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering",
+        "chunk_id": "P014_V2_C00004",
+        "section": "Introduction",
+        "page": 1,
+        "text": "Pix2Struct designs a novel masked webpage screenshot parsing task and also a variable-resolution input representation for pretraining an image-to-text encodedecoder Transformer (Vaswani et al., 2017). In this work, we use Pix2Struct as the base model and further pretrain it with chart derendering and math reasoning tasks.",
+        "start_char": 160,
+        "end_char": 483,
+        "source_chunk_sha256": "906f2b59ec7e5ba8322603059fcb7fcafc8a734b73197267649e2fc833938c2d",
+        "evidence_id": "P014_E01"
+      }
+    ],
+    "explanation": "Includes the correct screenshot-parsing task but omits the simplified-HTML target and mixes warm-up reading with main pretraining. Both statements are supported by their respective excerpts."
+  },
+  {
+    "id": "Q14",
+    "claim_index": 1,
+    "claim": "The two pretraining tasks introduced by MatCha are predicting the underlying data tables and code given chart images and decoding the answers of math questions rendered in the form of images.",
+    "support_score": 1,
+    "source_ids": [
+      "P014_V2_C00040"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P014",
+        "title": "MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering",
+        "chunk_id": "P014_V2_C00040",
+        "section": "Conclusion",
+        "page": 9,
+        "text": "We have proposed a pretraining method MATCHA for visual language tasks. MATCHA injects chart understanding and reasoning knowledge to an image-to-text transformer model by learning to (1) predict the underlying data tables and code given chart images and (2) decode the answers of math questions (rendered in the form of images).",
+        "start_char": 0,
+        "end_char": 329,
+        "source_chunk_sha256": "92ae7be2d4d28da40e262214099b221cf7aa2f18c33e6f46c11d5c119bbf5baf",
+        "evidence_id": "P014_E01"
+      }
+    ],
+    "explanation": "Both chart derendering and mathematical reasoning are described accurately, even without naming them exactly."
+  },
+  {
+    "id": "Q16",
+    "claim_index": 1,
+    "claim": "Dessurt receives a document image and task string as input and generates arbitrary text autoregressively as output.",
+    "support_score": 1,
+    "source_ids": [
+      "P016_V2_C00002"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P016",
+        "title": "End-to-end Document Recognition and Understanding with Dessurt",
+        "chunk_id": "P016_V2_C00002",
+        "section": "2 Adobe Research, USA {bprice,tensmeye,wigingto,morariu}@adobe.com",
+        "page": 1,
+        "text": "We introduce Dessurt, a relatively simple document understanding transformer capable of being ﬁne-tuned on a greater variety of document tasks than prior methods. It receives a document image and task string as input and generates arbitrary text autoregressively as output.",
+        "start_char": 49,
+        "end_char": 322,
+        "source_chunk_sha256": "6d31f42537d0a416757e2ceac44eff946b3805ddeb541f36b2a00c967e0ce1c7",
+        "evidence_id": "P016_E04"
+      }
+    ],
+    "explanation": "Identifies image and task-string input but omits the special task token and optional contextual query text, which explain how requests are supplied."
+  },
+  {
+    "id": "Q17",
+    "claim_index": 1,
+    "claim": "DocLLM incorporates layout by focusing on bounding box information and using a disentangled attention approach to capture the spatial layout structure without relying on a visual image encoder.",
+    "support_score": 1,
+    "source_ids": [
+      "P017_V2_C00048"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P017",
+        "title": "DocLLM: A layout-aware generative language model for multimodal document understanding",
+        "chunk_id": "P017_V2_C00048",
+        "section": "Conclusions",
+        "page": 12,
+        "text": "Unlike existing multimodal LLMs, DocLLM strategically omits costly image encoders, instead prioritizing bounding box information to effectively capture the spatial layout structure of documents. This is achieved through a disentangled attention approach, decomposing the attention mechanism in classical transformers, and enhancing with cross-alignment between text and spatial modalities in structured documents.",
+        "start_char": 167,
+        "end_char": 580,
+        "source_chunk_sha256": "3a0e5da1b8b97bb084a3c61732fde94ff3d57e9a980af7520b2c417e5baa1d54",
+        "evidence_id": "P017_E05"
+      }
+    ],
+    "explanation": "Correctly covers bounding boxes, disentangled attention and absence of a visual encoder."
+  },
+  {
+    "id": "Q18",
+    "claim_index": 1,
+    "claim": "The types of instruction data combined to train mPLUG-DocOwl include Visual Question Answering (VQA), Information Extraction (IE), Natural Language Inference (NLI), and Image Captioning (IC).",
+    "support_score": 1,
+    "source_ids": [
+      "P018_V2_C00011"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P018",
+        "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+        "chunk_id": "P018_V2_C00011",
+        "section": "3.2 Instruction Tuning Data",
+        "page": 3,
+        "text": "This section introduces the composition of our instruction tuning data in detail. To ensure the versatility of mPLUG-DocOwl, we collect diverse document understanding datasets with different task formats, including Visual Question Answering (VQA) [Antol et al., 2015], Information Extraction (IE), Natural Language Inference (NLI) [Bowman et al., 2015], and Image Captioning (IC). mPLUG-Owl [Ye et al., 2023] performs instruction tuning with a unified format as \"<image>Human:{question} AI:{answer}\".",
+        "start_char": 0,
+        "end_char": 500,
+        "source_chunk_sha256": "f19e90929d31f95ac45a286b93a04590a8f646112ab49c0f91a294aa94e738d2",
+        "evidence_id": "P018_E03"
+      }
+    ],
+    "explanation": "Lists real task formats in the document-instruction subset, but misses the requested mixture of language-only, general vision-language and document instruction data. Question permits some ambiguity; partial credit records this."
+  },
+  {
+    "id": "Q19",
+    "claim_index": 1,
+    "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+    "support_score": 1,
+    "source_ids": [
+      "P019_V2_C00037",
+      "P019_V2_C00006"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P019",
+        "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+        "chunk_id": "P019_V2_C00037",
+        "section": "5.1 Implementation Details",
+        "page": 9,
+        "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+        "start_char": 192,
+        "end_char": 430,
+        "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+        "evidence_id": "P019_E04"
+      },
+      {
+        "paper_id": "P019",
+        "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+        "chunk_id": "P019_V2_C00006",
+        "section": "Introduction",
+        "page": 3,
+        "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+        "start_char": 0,
+        "end_char": 265,
+        "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+        "evidence_id": "P019_E06"
+      }
+    ],
+    "explanation": "Correctly identifies compression while retaining relative positions. The 1024-to-256 numbers are supported for each sub-image in the described configuration, not a universal size guarantee."
+  },
+  {
+    "id": "Q21",
+    "claim_index": 1,
+    "claim": "Dynamic resolution addresses the problem of processing images of varying resolutions into different numbers of visual tokens, enabling more efficient and accurate visual representations.",
+    "support_score": 1,
+    "source_ids": [
+      "P021_V2_C00002"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P021",
+        "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+        "chunk_id": "P021_V2_C00002",
+        "section": "Abstract",
+        "page": 1,
+        "text": "Qwen2-VL introduces the Naive Dynamic Resolution mechanism, which enables the model to dynamically process images of varying resolutions into different numbers of visual tokens. This approach allows the model to generate more efficient and accurate visual representations, closely aligning with human perceptual processes.",
+        "start_char": 171,
+        "end_char": 493,
+        "source_chunk_sha256": "934cc6e5af431363b2ad2afd8d6c33f385d6c8703e56f286db74c3f993c3fe63",
+        "evidence_id": "P021_E04"
+      }
+    ],
+    "explanation": "Correct variable-resolution/variable-token explanation. Wording is awkward but conveys the central mechanism."
+  },
+  {
+    "id": "Q22",
+    "claim_index": 1,
+    "claim": "DocVQA and VisualMRC describe QA types indicating the document object a question is based on, while DROP dataset defines answer types and categorizes questions by required discrete operations. InfographicVQA collects QA types under Answer-source, Evidence, and Operation categories.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P023_V2_C00014"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P023",
+        "title": "InfographicVQA",
+        "chunk_id": "P023_V2_C00014",
+        "section": "3.1. Collecting images and question-answer pairs",
+        "page": 3,
+        "text": "DocVQA and VisualMRC have QA types that indicate the kind of document object (table, form, title etc.) a question is based on. DROP [15] dataset for reading comprehension deﬁne answer types such as Question span and Passage span and categorize questions by the kind of discrete operations ( count, add etc.) required to ﬁnd the answer.",
+        "start_char": 73,
+        "end_char": 408,
+        "source_chunk_sha256": "92f16a9365982f8fb1b340431a7b94aed0b84a857ea25e4818a4351fa8ef9d70",
+        "evidence_id": "P023_E02"
+      }
+    ],
+    "explanation": "Does not identify UCSF sources, industries or the nine question types. Provides limited relevant information plus off-topic comparisons. First selected span does not establish its extra sentence about InfographicVQA categories."
+  },
+  {
+    "id": "Q22",
+    "claim_index": 2,
+    "claim": "DocVQA describes 50, 000 questions categorized by their reasoning requirements and includes document images from various types and content.",
+    "support_score": 1,
+    "source_ids": [
+      "P022_V2_C00005"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P022",
+        "title": "DocVQA: A Dataset for VQA on Document Images",
+        "chunk_id": "P022_V2_C00005",
+        "section": "1. Introduction",
+        "page": 2,
+        "text": "Main contributions of this work can be summarized as following: • We introduce DocVQA, a large scale dataset of 12, 767 document images of varied types and content, over which we have deﬁned 50, 000 questions and answers. The questions deﬁned are categorised based on their reasoning requirements, allowing us to analyze how DocVQA methods fare for different question types. • We deﬁne and evaluate various baseline methods over the DocVQA dataset, ranging from simple heuristic methods and human performance analysis that allow us to deﬁne upper performance bounds given different assumptions, to state of the art Scene Text VQA models and NLP models.",
+        "start_char": 288,
+        "end_char": 940,
+        "source_chunk_sha256": "162d2a028e633b17e239bdddc61872b0e915edeb7aa074d95a1ab425977f65a3",
+        "evidence_id": "P022_E01"
+      }
+    ],
+    "explanation": "Does not identify UCSF sources, industries or the nine question types. Provides limited relevant information plus off-topic comparisons. First selected span does not establish its extra sentence about InfographicVQA categories."
+  },
+  {
+    "id": "Q23",
+    "claim_index": 1,
+    "claim": "InfographicVQA questions require methods to jointly reason over the document layout, textual content, graphical elements, and data visualizations, as more than 70% of the answers are taken verbatim from the text present in the image.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P023_V2_C00048",
+      "P023_V2_C00002"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P023",
+        "title": "InfographicVQA",
+        "chunk_id": "P023_V2_C00048",
+        "section": "6. Conclusion",
+        "page": 10,
+        "text": "More details on experiments C.1. Evaluation Since more than 70% of the answers in the dataset are taken verbatim from the text present in the image, we decided to keep the evaluation protocol same as the one used for ST-VQA [7] and DocVQA [36] benchmarks.",
+        "start_char": 843,
+        "end_char": 1098,
+        "source_chunk_sha256": "0bd466ff062b56b0976b58b714cfbe210e3a07f4c815aa5fd2a35e1db63cf137",
+        "evidence_id": "P023_E02"
+      },
+      {
+        "paper_id": "P023",
+        "title": "InfographicVQA",
+        "chunk_id": "P023_V2_C00002",
+        "section": "Abstract",
+        "page": 1,
+        "text": "To this end, we present InfographicVQA, a new dataset that comprises a diverse collection of infographics along with question-answer annotations. The questions require methods to jointly reason over the document layout, textual content, graphical elements, and data visualizations.",
+        "start_char": 219,
+        "end_char": 500,
+        "source_chunk_sha256": "71919d35c495815a0674e532f37db97db7d46063d1ed2fb42d4e388d503241b3",
+        "evidence_id": "P023_E04"
+      }
+    ],
+    "explanation": "Core joint-reasoning statement is correct, but an unsupported causal link is added using the 70% statistic, and abstractive open-domain answers from VisualMRC are attributed to infographic questions. Material dataset confusion."
+  },
+  {
+    "id": "Q23",
+    "claim_index": 2,
+    "claim": "Infographic questions require more than text recognition because they involve visually rich elements and can have non-extractive numerical answers or abstractive open-domain answers.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P024_V2_C00008"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P024",
+        "title": "Hierarchical multimodal transformers for Multi-Page DocVQA",
+        "chunk_id": "P024_V2_C00008",
+        "section": "2. Related Work",
+        "page": 2,
+        "text": "Later on, InfographicsVQA [15] proposed questions on infographic images, with more visually rich elements and answers that can be either extractive from a set of multiple text spans in the image, a multiple choice given in the question, or the result of a discrete operation resulting in a numerical non-extractive answer. In parallel, VisualMRC [22] proposed open-domain questions on webpage screenshots with abstractive answers, which requires to generate longer answers not explicitly found in the text.",
+        "start_char": 512,
+        "end_char": 1018,
+        "source_chunk_sha256": "eb0531ec75c025c0a7a6d4743ae23bf0e8785711d22b37f04a34323132de96ea",
+        "evidence_id": "P024_E02"
+      }
+    ],
+    "explanation": "Core joint-reasoning statement is correct, but an unsupported causal link is added using the 70% statistic, and abstractive open-domain answers from VisualMRC are attributed to infographic questions. Material dataset confusion."
+  },
+  {
+    "id": "Q24",
+    "claim_index": 1,
+    "claim": "The proposed multi-page DocVQA model, Hi-VT5, aggregates page information by summarizing the most relevant information from each page and then using this summary for the decoder to generate the final answer.",
+    "support_score": 1,
+    "source_ids": [
+      "P024_V2_C00002"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P024",
+        "title": "Hierarchical multimodal transformers for Multi-Page DocVQA",
+        "chunk_id": "P024_V2_C00002",
+        "section": "Abstract",
+        "page": 1,
+        "text": "Second, we propose a new hierarchical method, Hi-VT5, based on the T5 architecture, that overcomes the limitations of current methods to process long multi-page documents. The proposed method is based on a hierarchical transformer architecture where the encoder summarizes the most relevant information of every page and then, the decoder takes this summarized information to generate the ﬁnal answer.",
+        "start_char": 506,
+        "end_char": 907,
+        "source_chunk_sha256": "7f2e3066408769474274bcd5eba3ccbe060c2483a6f3efe5ffb8dbd158316596",
+        "evidence_id": "P024_E01"
+      }
+    ],
+    "explanation": "Accurately explains page summarization and decoder aggregation. Page-identification detail is optional for the aggregation question."
+  },
+  {
+    "id": "Q25",
+    "claim_index": 1,
+    "claim": "FUNSD provides entity extraction (EE) and entity linking (EL) tasks with forms as the target classes, including orders of text blocks related to target classes in both training and testing examples.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P006_V2_C00021"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P006",
+        "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+        "chunk_id": "P006_V2_C00021",
+        "section": "Related Work",
+        "page": 5,
+        "text": "Although these four datasets provide testbeds for the EE and EL tasks, they represent the subset of real problems as the order information of text blocks is given. FUNSD provides the orders of text blocks related to target classes in both training and testing examples.",
+        "start_char": 852,
+        "end_char": 1121,
+        "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+        "evidence_id": "P006_E02"
+      },
+      {
+        "paper_id": "P006",
+        "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+        "chunk_id": "P006_V2_C00021",
+        "section": "Related Work",
+        "page": 5,
+        "text": "Dataset Types Tasks # Images FUNSD Forms EE, EL Train 149, Test 50 SROIE∗† Receipts EE Train 526, Test 100 CORD Receipts EE, EL Train 800, Val 100, Test 100 SciTSR Tables EL Train 12,000, Test 3,000 † modiﬁed version of SROIE. See details in Appendix.",
+        "start_char": 236,
+        "end_char": 487,
+        "source_chunk_sha256": "4f25e9128d2d5c4d40b08bfaf31dee672aeeeb853cf268c40dbfd5968fe29582",
+        "evidence_id": "P006_E05"
+      }
+    ],
+    "explanation": "Correct labels appear, but forms (document type) are incorrectly called target classes and the explanation of word grouping/relations is incomplete. The first evidence table labels Forms as dataset type, not semantic target class."
+  },
+  {
+    "id": "Q25",
+    "claim_index": 2,
+    "claim": "FUNSD provides comprehensive annotations for 9,707 semantic entities, labeling them as \"question\", \"answer\", \"header\" or \"other\".",
+    "support_score": 1,
+    "source_ids": [
+      "P003_V2_C00026"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P003",
+        "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+        "chunk_id": "P003_V2_C00026",
+        "section": "3.3 Fine-tuning on Multimodal Tasks",
+        "page": 5,
+        "text": "The FUNSD dataset contains 199 documents with comprehensive annotations for 9,707 semantic entities. We focus on the semantic entity labeling task on the FUNSD dataset to assign each semantic entity a label among “question”, “answer”, “header” or “other”.",
+        "start_char": 482,
+        "end_char": 737,
+        "source_chunk_sha256": "5bc93cd1586686e07b0bcfebc25fe17d15cc34f07408464a8c4142098902ba5d",
+        "evidence_id": "P003_E04"
+      }
+    ],
+    "explanation": "Correct labels appear, but forms (document type) are incorrectly called target classes and the explanation of word grouping/relations is incomplete. The first evidence table labels Forms as dataset type, not semantic target class."
+  },
+  {
+    "id": "Q25",
+    "claim_index": 3,
+    "claim": "FUNSD provides semantic entity labels categorized into four pre-defined categories: question, answer, header, or other.",
+    "support_score": 1,
+    "source_ids": [
+      "P007_V2_C00020"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P007",
+        "title": "StructuralLM: Structural Pre-training for Form Understanding",
+        "chunk_id": "P007_V2_C00020",
+        "section": "3.2 Fine-tuning on Form Understanding",
+        "page": 5,
+        "text": "The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling. Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other.",
+        "start_char": 379,
+        "end_char": 653,
+        "source_chunk_sha256": "fd909ca72228b8d2aae8b960098f8a2c6974d505f66bafcf649b3b9787f108c6",
+        "evidence_id": "P007_E01"
+      }
+    ],
+    "explanation": "Correct labels appear, but forms (document type) are incorrectly called target classes and the explanation of word grouping/relations is incomplete. The first evidence table labels Forms as dataset type, not semantic target class."
+  },
+  {
+    "id": "Q26",
+    "claim_index": 1,
+    "claim": "PubTables-1M canonicalization addresses a significant source of ground truth inconsistency called oversegmentation in markup annotations.",
+    "support_score": 1,
+    "source_ids": [
+      "P026_V2_C00037"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P026",
+        "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+        "chunk_id": "P026_V2_C00037",
+        "section": "6. Conclusion",
+        "page": 8,
+        "text": "PubTables- 1M address the challenge of creating complete, reliable ground truth at scale for table structure recognition. We called attention to the problem that oversegmentation in markup annotations leads to ambiguous ground truth in crowd-sourced datasets, and proposed a novel canonicalization procedure to address this.",
+        "start_char": 106,
+        "end_char": 430,
+        "source_chunk_sha256": "5ea39b861f84a4909d1ca92aaafba58ca04770f83fe07f3a9c2d54f50ec404b9",
+        "evidence_id": "P026_E02"
+      }
+    ],
+    "explanation": "Names the specific inconsistency, oversegmentation, which directly answers the question. A more detailed definition would improve the answer but is not necessary for full core credit."
+  },
+  {
+    "id": "Q27",
+    "claim_index": 1,
+    "claim": "PubLayNet and DocBank were generated from scientific document repositories (PubMed and arXiv) providing XML or LATEX sources with uniform templates, leading to limited variability in their layouts.",
+    "support_score": 1,
+    "source_ids": [
+      "P029_V2_C00027"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P029",
+        "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+        "chunk_id": "P029_V2_C00027",
+        "section": "INTRODUCTION",
+        "page": 2,
+        "text": "PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources. Those scientific documents present a limited variability in their layouts, because they are typeset in uniform templates provided by the publishers.",
+        "start_char": 364,
+        "end_char": 648,
+        "source_chunk_sha256": "2657ed7ef041c202115912b3105beac72eb17ec250b3a8a0736c31beb9f10b1d",
+        "evidence_id": "P029_E02"
+      }
+    ],
+    "explanation": "Correctly identifies automatic annotation and XML/PDF source redundancy in broad terms, but fails to explain matching, label derivation or refinement. Historical largest-dataset claim is supported only in the paper’s own temporal context."
+  },
+  {
+    "id": "Q27",
+    "claim_index": 2,
+    "claim": "PubLayNet annotations were automatically generated by the authors, exploiting redundancy in PCMOA, to create the largest document layout annotation dataset.",
+    "support_score": 1,
+    "source_ids": [
+      "P027_V2_C00049"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P027",
+        "title": "PubLayNet: largest dataset ever for document layout analysis",
+        "chunk_id": "P027_V2_C00049",
+        "section": "4 NATURE COMMUNICATIONS| 8:  437",
+        "page": 7,
+        "text": "VI. CONCLUSION We automatically generated the PubLayNet dataset, which is the largest ever available document layout annotation dataset exploiting redundancy in PCMOA.",
+        "start_char": 1195,
+        "end_char": 1362,
+        "source_chunk_sha256": "160bc0ecb48a1c1750b41ce4a4324ce92fb2541a764b233d980b03c54ab7979c",
+        "evidence_id": "P027_E01"
+      }
+    ],
+    "explanation": "Correctly identifies automatic annotation and XML/PDF source redundancy in broad terms, but fails to explain matching, label derivation or refinement. Historical largest-dataset claim is supported only in the paper’s own temporal context."
+  },
+  {
+    "id": "Q28",
+    "claim_index": 1,
+    "claim": "Token labels were obtained through weak supervision by obtaining fine-grained labeled documents with minimal effort for the DocBank dataset.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P028_V2_C00005"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P028",
+        "title": "DocBank: A Benchmark Dataset for Document Layout Analysis",
+        "chunk_id": "P028_V2_C00005",
+        "section": "Introduction",
+        "page": 2,
+        "text": "The colors of semantic structure labels are: Abstract , Author , Caption , Equation , Figure , Footer , List , Paragraph , Reference , Section , Table , Title supervision to obtain ﬁne-grained labeled documents with minimum efforts, meanwhile making the data be easily applied to any NLP and computer vision approaches. To this end, we build the DocBank dataset, a document-level benchmark that contains 500K document pages with ﬁne-grained token-level annotations for layout analysis.",
+        "start_char": 62,
+        "end_char": 547,
+        "source_chunk_sha256": "0367715fdeafe8fc390e5983a06ba902997d6bb5de4becab88a5bd8f52b5f086",
+        "evidence_id": "P028_E01"
+      }
+    ],
+    "explanation": "Mentions weak supervision but omits the essential LaTeX/font-color labeling mechanism. Selected text is a broken extraction fragment; weak-supervision support is clearer in the full chunk."
+  },
+  {
+    "id": "Q29",
+    "claim_index": 1,
+    "claim": "DocLayNet uses human annotation across varied document sources because it introduces fewer difficulties compared to automation approaches and ensures reliable layout ground-truth on diverse publication and typesetting styles.",
+    "support_score": 0.5,
+    "source_ids": [
+      "P029_V2_C00032",
+      "P029_V2_C00058"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P029",
+        "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+        "chunk_id": "P029_V2_C00032",
+        "section": "3 THE DOCLAYNET DATASET",
+        "page": 3,
+        "text": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis KDD ’22, August 14–18, 2022, Washington, DC, USA Scientific 17% Financial 32% Patents 8% 6% 21% 16% Manuals Tenders Laws Figure 2: Distribution of DocLayNet pages across document categories. to a minimum, since they introduce difficulties in annotation (see Section 4). As a second condition, we focussed on medium to large documents (> 10 pages) with technical content, dense in complex tables, figures, plots and captions.",
+        "start_char": 0,
+        "end_char": 496,
+        "source_chunk_sha256": "8e6767a5e923f6667dd760a816d19f3aa0436a3653415288b36a6151e984dee8",
+        "evidence_id": "P029_E01"
+      },
+      {
+        "paper_id": "P029",
+        "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+        "chunk_id": "P029_V2_C00058",
+        "section": "CONCLUSION",
+        "page": 8,
+        "text": "It provides the document conversion and layout analysis research community a new and challenging dataset to improve and fine-tune novel ML methods on. In contrast to many other datasets, DocLayNet was created by human annotation in order to obtain reliable layout ground-truth on a wide variety of publication- and typesettingstyles.",
+        "start_char": 51,
+        "end_char": 384,
+        "source_chunk_sha256": "0784029d54d877c369e4586b8b473d269457fe46ec0f54070335d556745baab6",
+        "evidence_id": "P029_E03"
+      }
+    ],
+    "explanation": "Reliable labels across diverse styles are supported. The claim that human annotation introduces fewer difficulties than automation is not established; the first excerpt concerns restricting scanned documents, not comparing annotation methods."
+  },
+  {
+    "id": "Q30",
+    "claim_index": 1,
+    "claim": "ColPali identifies the most relevant document image patches for each term in a user query and computes a query-to-page matching score based on these patches.",
+    "support_score": 1,
+    "source_ids": [
+      "P030_V2_C00040",
+      "P030_V2_C00006"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P030",
+        "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+        "chunk_id": "P030_V2_C00040",
+        "section": "7 Pool Factor",
+        "page": 9,
+        "text": "Figure 3: (Left: Token Pooling) Relative performance degradation when reducing the number of stored embeddings per document. (Right: Interpretability) For each term in a user query, ColPali identifies the most relevant document image patches (highlighted zones) and computes a query-topage matching score.",
+        "start_char": 0,
+        "end_char": 305,
+        "source_chunk_sha256": "fe7e83804839062655087686cde1c6891389a467eec6fb714b727b6088b1bad7",
+        "evidence_id": "P030_E01"
+      },
+      {
+        "paper_id": "P030",
+        "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+        "chunk_id": "P030_V2_C00006",
+        "section": "2 PROBLEM FORMULATION & RELATED WORK",
+        "page": 2,
+        "text": "Computing the similarity score s(q, d) ∈R for each of the |D| documents in the corpus creates a ranking we can use to extract the most relevant documents. In this work, we focus on page-level retrieval: given a query, is the correct document page retrieved by the system?",
+        "start_char": 129,
+        "end_char": 400,
+        "source_chunk_sha256": "544f5bbdb5b7d266e610633038bea44543185f6fcd9d58d58427f64cd89b645c",
+        "evidence_id": "P030_E03"
+      }
+    ],
+    "explanation": "Gives a supported high-level patch matching description but omits max-dot-product per query vector followed by summation, which defines the scoring method."
+  },
+  {
+    "id": "Q33",
+    "claim_index": 1,
+    "claim": "PubTables-1M and DocLayNet differ in that PubTables-1M uses automation for annotations while DocLayNet relies on human annotations, providing a larger and more detailed label set with redundant annotations for quality control.",
+    "support_score": 0,
+    "source_ids": [
+      "P029_V2_C00028"
+    ],
+    "evidence": [
+      {
+        "paper_id": "P029",
+        "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+        "chunk_id": "P029_V2_C00028",
+        "section": "INTRODUCTION",
+        "page": 2,
+        "text": "of which a fraction carry double- or triple-annotations. DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community.",
+        "start_char": 0,
+        "end_char": 225,
+        "source_chunk_sha256": "379a7afb8370acb12593a074be0b5284d3ec21426f21227eafd9e966cb4f04d2",
+        "evidence_id": "P029_E01"
+      },
+      {
+        "paper_id": "P029",
+        "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+        "chunk_id": "P029_V2_C00028",
+        "section": "INTRODUCTION",
+        "page": 2,
+        "text": "DocLayNet is similar in spirit to PubLayNet and DocBank and will likewise be made available to the public1 in order to stimulate the document-layout analysis community. It distinguishes itself in the following aspects: (1) Human Annotation: In contrast to PubLayNet and DocBank, we relied on human annotation instead of automation approaches to generate the data set.",
+        "start_char": 57,
+        "end_char": 424,
+        "source_chunk_sha256": "379a7afb8370acb12593a074be0b5284d3ec21426f21227eafd9e966cb4f04d2",
+        "evidence_id": "P029_E03"
+      }
+    ],
+    "explanation": "Compares PubTables-1M with DocLayNet instead of PubLayNet. The cited excerpt contrasts DocLayNet with PubLayNet/DocBank and does not establish the asserted PubTables comparison."
+  }
+]

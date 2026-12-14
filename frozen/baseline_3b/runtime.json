@@ -1,0 +1,49 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "min_cosine": 0.55,
+  "threshold_calibrated": false,
+  "max_input_tokens": 4096,
+  "max_new_tokens": 180,
+  "decoding": "greedy; do_sample=False",
+  "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+  "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.6.0",
+    "sentence-transformers": "6.3.0",
+    "huggingface-hub": "1.32.0",
+    "faiss-cpu": "1.10.0",
+    "numpy": "2.4.6"
+  },
+  "index_build_versions": {
+    "numpy": "2.4.6",
+    "faiss-cpu": "1.10.0",
+    "sentence-transformers": "3.4.1",
+    "transformers": "4.48.3",
+    "torch": "2.14.1+cpu"
+  },
+  "pipeline": "baseline_v4",
+  "verifier_model": "cross-encoder/nli-deberta-v3-base",
+  "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "nli_threshold": 0.8,
+  "nli_threshold_calibrated": false,
+  "max_attempts": 2,
+  "retrieval_section_boost": 1.15,
+  "comparison_retrieval": "per-paper aspect query",
+  "max_claims": 3,
+  "max_words_per_claim": 60,
+  "max_candidate_units": 32,
+  "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+  "dependency_versions": {
+    "transformers": "5.6.0",
+    "sentence-transformers": "6.3.0",
+    "huggingface-hub": "1.32.0",
+    "datasets": "5.0.0",
+    "pyarrow": "23.0.1",
+    "torch": "2.14.1+cu130"
+  },
+  "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+  "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged"
+}

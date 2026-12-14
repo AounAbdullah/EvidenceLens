@@ -1,0 +1,2175 @@
+{
+  "question": "How does UDOP represent text, image and layout jointly?",
+  "paper_ids": null,
+  "config": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "min_cosine": 0.55,
+    "threshold_calibrated": false,
+    "max_input_tokens": 4096,
+    "max_new_tokens": 180,
+    "decoding": "greedy; do_sample=False",
+    "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+    "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+    "gpu": "Tesla T4",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.6.0",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "1.32.0",
+      "faiss-cpu": "1.10.0",
+      "numpy": "2.4.6"
+    },
+    "index_build_versions": {
+      "numpy": "2.4.6",
+      "faiss-cpu": "1.10.0",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.48.3",
+      "torch": "2.14.1+cpu"
+    },
+    "pipeline": "baseline_v4",
+    "verifier_model": "cross-encoder/nli-deberta-v3-base",
+    "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "nli_threshold": 0.8,
+    "nli_threshold_calibrated": false,
+    "max_attempts": 2,
+    "retrieval_section_boost": 1.15,
+    "comparison_retrieval": "per-paper aspect query",
+    "max_claims": 3,
+    "max_words_per_claim": 60,
+    "max_candidate_units": 32,
+    "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+    "dependency_versions": {
+      "transformers": "5.6.0",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "1.32.0",
+      "datasets": "5.0.0",
+      "pyarrow": "23.0.1",
+      "torch": "2.14.1+cu130"
+    },
+    "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+    "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged"
+  },
+  "retrieval": [
+    {
+      "paper_id": null,
+      "retrieval_query": "How does UDOP represent text, image and layout jointly?",
+      "candidates": [
+        {
+          "chunk_id": "P009_V2_C00003",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "Abstract",
+          "page": 1,
+          "text": "similar to traditional vision-language frameworks: one line of work [1,11,29,30, 36,37,52–55] inherits vision-language models that encode images with a vision network (e.g., vision transformer) and feed the encodings to the multimodal encoder along with text [17,27,44,47]; another line of work uses one joint encoder [22,46] for both text and image [16]. Some models regard documents as text-only inputs [10,12,15,26,48]. In these works, the layout modality is represented as shallow positional embeddings, e.g., adding a 2D positional embedding to text embeddings. The strong correlation between modalities inherent in document data are not fully exploited. Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme. UDOP is pretrained on both large-scale unlabeled document corpora using innovative self-supervised objectives and diverse labeled data. UDOP also learns to generate document images from text and layout modalities",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 1,
+          "mode": "hybrid",
+          "score": 0.032018442622950824,
+          "bm25_score": 11.74341447661895,
+          "cosine_similarity": 0.8013660907745361,
+          "bm25_rank": 4,
+          "dense_rank": 1,
+          "adjusted_rank_score": 0.032018442622950824
+        },
+        {
+          "chunk_id": "P009_V2_C00017",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "3. Universal Document Processing",
+          "page": 3,
+          "text": "We introduce UDOP, a novel document AI framework with uniﬁed learning objectives and model architecture for text, vision, and layout as shown in Figure 1. In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token. S0 Date: Mon, Dec 11, 1995 S1 S0 ... S2 S1 + + + V0 S3 Text tokens Unified Encoder V2 S2 V0 V3 S3 V1 V1 V2 V4 V3 Image V4 is in image patch Text token is in is in S1 V0 S2 V2 S3 V3 , , . S0 V4 V1 do not contain any text is usually task prompt . . Figure 2. Layout-induced vision-text embedding. (x1 i , y1 i ) and (x2 i , y2 i ) respectively represent the coordinates of the left-upper and right-bottom corner of the bounding box. Thus, suppose we have M word tokens, the input is the triple, (v, {si}M i=1, {(x1 i , y1 i , x2 i",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 2,
+          "mode": "hybrid",
+          "score": 0.031746031746031744,
+          "bm25_score": 12.62704474097458,
+          "cosine_similarity": 0.7872029542922974,
+          "bm25_rank": 3,
+          "dense_rank": 3,
+          "adjusted_rank_score": 0.031746031746031744
+        },
+        {
+          "chunk_id": "P009_V2_C00007",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "1. Introduction",
+          "page": 2,
+          "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located. This simple and novel layout-induced representation greatly enhances the interaction between the text and vision modalities. Besides the layout-induced representation, to form a uniform paradigm for different vision, text, layout tasks, UDOP ﬁrst builds a homogeneous vocabulary for texts and document layout that converts layout, i.e. bounding boxes, to discretized tokens. Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework. Besides the challenges of modalities uniﬁcation and task paradigms discussed above, another issue is previous works utilized self-supervised learning objectives that were originally designed for single-modality learning, e.g., masked language modeling, or classical vision-language pretraining, e.g., contrastive learning. We, on the other hand, propose novel self-supervised learning objectives designed to allow holistic document learning, including layout",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 3,
+          "mode": "hybrid",
+          "score": 0.031544957774465976,
+          "bm25_score": 14.873516034558035,
+          "cosine_similarity": 0.7646602392196655,
+          "bm25_rank": 1,
+          "dense_rank": 6,
+          "adjusted_rank_score": 0.031544957774465976
+        },
+        {
+          "chunk_id": "P009_V2_C00006",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "1. Introduction",
+          "page": 2,
+          "text": "Vision-Text-Layout Text reconstruction with layout. <text_layout_0> Retail: Week of March 14, 1994 Transformer Visual text recognition. <text_0> <100><350><118><372> </text_0> Week of March 14, 1994 Question answering. Unified Encoder What is the date? Layout modeling. <layout_0> Ship Date </layout_0> to Retail: Week of March 14, 1994 Layout analysis. Title Ship Date (0.1, 0.65, 0.11, 0.68) (0.12, 0.65, 0.14, 0.68) (0.16, 0.65, 0.18, 0.68) to ..... Masked image reconstruction. ... <text_layout_0> Ship Date <0><10><2><20> <text_0> Ship Date Decoder Text-Layout Week of March 14, 1994 Decoder Vision Outputs <layout_0> <100><350><118><372> Vision Decoder Ship Date ... Title <20><50><40><80> Text Outputs <100><350><118> <372>... OCR Ship Date to Retail: Week of Bounding Boxes March 14, 1994 Vision Task Text (x0, y0, x1, y2) Layout Outputs Mixed Task Text Task Layout Task Figure 1. UDOP uniﬁes vision, text, and layout through vision-text-layout Transformer and uniﬁed generative pretraining tasks including vision task, text task, layout task, and mixed task. We show the task prompts (left) and task targets (right) for all self-supervised objectives (joint text-layout reconstruction, visual text recognition, layout modeling, and masked autoencoding) and two example supervised objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 4,
+          "mode": "hybrid",
+          "score": 0.03128054740957967,
+          "bm25_score": 10.612511343944444,
+          "cosine_similarity": 0.7955528497695923,
+          "bm25_rank": 6,
+          "dense_rank": 2,
+          "adjusted_rank_score": 0.03128054740957967
+        },
+        {
+          "chunk_id": "P009_V2_C00046",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "7. Conclusion",
+          "page": 10,
+          "text": "In this work, we propose UDOP, a foundation model for document AI. UDOP uniﬁes the vision, text and layout modalities of documents by utilizing their strong spatial correlations through layout-induced vision-text representations and Vision-Text-Layout transformer. It also unites all selfsupervised and supervised document tasks with a generative framework. UDOP achieves SOTA on 8 tasks and currently ranks the 1st place on the Document Understanding Benchmark Leaderboard. For the ﬁrst time in document AI, UDOP achieves customizable realistic document generation and editing. We discuss the limitations and societal impact of our work in the appendix.",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 5,
+          "mode": "hybrid",
+          "score": 0.031009615384615385,
+          "bm25_score": 11.322511596985347,
+          "cosine_similarity": 0.7867504954338074,
+          "bm25_rank": 5,
+          "dense_rank": 4,
+          "adjusted_rank_score": 0.031009615384615385
+        },
+        {
+          "chunk_id": "P009_V2_C00042",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "6.2. Ablation Analysis",
+          "page": 9,
+          "text": "Change Line Break Rearrange Ending Figure 5. Document generation with customized layout (right). Left is the original document. We change the layout of the document text including line breaks change and text rearrangement. All edits are done with one model run. Table 5. Ablations on model architecture. Model Question Answering Information Extraction Table QA/NLI Avg. DocVQA InfoVQA KLC PWC DeepForm WTQ TabFact UDOP-Dual 84.4 47.1 81.9 28.0 85.2 46.7 79.5 64.6 UDOP 84.7 47.4 82.8 28.0 85.5 47.2 78.9 64.8 Figure 6. MAE demonstrations with 75% masking. Middle: reconstruction, Right: original. Modality-Speciﬁc Model Variant. In the ﬁeld of multimodal learning, a common model architecture is the twotower model, where vision and text are encoded by two modality-speciﬁc encoders respectively [38,56]. Therefore, we explore an variant of UDOP such that instead of having one uniﬁed encoder, we separately use a text encoder (to encode both text and layout tokens) and a vision encoder. Position bias are used in both encoders to represent layout information following previous works. We name this variant UDOP-Dual. For UDOP-Dual, the text-layout encoder-decoder follows T5-large, and the vision encoderdecoder has the same conﬁguration as MAE-large. It has in total 1098M trainable parameters. As shown in Table 5 and Table 11, using one uniﬁed encoder is better than having separated encoders in most datasets. The exceptions are WTQ",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 6,
+          "mode": "hybrid",
+          "score": 0.03021353930031804,
+          "bm25_score": 12.639495188645022,
+          "cosine_similarity": 0.744244396686554,
+          "bm25_rank": 2,
+          "dense_rank": 11,
+          "adjusted_rank_score": 0.03021353930031804
+        },
+        {
+          "chunk_id": "P009_V2_C00008",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "1. Introduction",
+          "page": 2,
+          "text": "utilized self-supervised learning objectives that were originally designed for single-modality learning, e.g., masked language modeling, or classical vision-language pretraining, e.g., contrastive learning. We, on the other hand, propose novel self-supervised learning objectives designed to allow holistic document learning, including layout modeling, text and layout reconstruction, and vision recognition that account for text, vision and layout modeling together (Sec. 4). Besides sequential generation, UDOP can also generate vision documents by leveraging masked autoencoders (MAE) [14] by reconstructing the document image from text and layout modalities. With such generation capacity, UDOP is the ﬁrst document AI model to achieve high-quality customizable, joint document editing and generation. Finally, our uniform sequence-to-sequence generation framework enables us to conveniently incorporate all major document supervised learning tasks to pretraining, i.e., document layout analysis, information extraction, document classiﬁcation, document Q&A, and Table QA/NLI, despite their signiﬁcant differences in task and data format. In contrast, pretraining in previous document AI works is constrained to unlabeled data only (or using one single auxiliary supervised dataset such as FUNSD [55]), while abundant labeled datasets with high quality supervision signals are ignored due to the lack of modeling ﬂexibility. Overall, UDOP is pretrained on 11M public unlabeled documents, together with 11 supervised datasets of 1.8M examples. Ablation study in Table 4 shows that UDOP only pretrained with the proposed self-supervised objectives",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 7,
+          "mode": "hybrid",
+          "score": 0.029211087420042643,
+          "bm25_score": 10.39254808618948,
+          "cosine_similarity": 0.7456520199775696,
+          "bm25_rank": 7,
+          "dense_rank": 10,
+          "adjusted_rank_score": 0.029211087420042643
+        },
+        {
+          "chunk_id": "P009_V2_C00004",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "Abstract",
+          "page": 1,
+          "text": "pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme. UDOP is pretrained on both large-scale unlabeled document corpora using innovative self-supervised objectives and diverse labeled data. UDOP also learns to generate document images from text and layout modalities via masked image reconstruction. To the best of our knowledge, this is the ﬁrst time in the ﬁeld of document AI that one model simultaneously achieves highquality neural document editing and content customization. Our method sets the state-of-the-art on 8 Document AI tasks, e.g., document understanding and QA, across diverse data domains like ﬁnance reports, academic papers, and websites. UDOP ranks ﬁrst on the leaderboard of the Document Understanding Benchmark.1",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 8,
+          "mode": "hybrid",
+          "score": 0.028991596638655463,
+          "bm25_score": 10.19313358421607,
+          "cosine_similarity": 0.75555419921875,
+          "bm25_rank": 10,
+          "dense_rank": 8,
+          "adjusted_rank_score": 0.028991596638655463
+        },
+        {
+          "chunk_id": "P009_V2_C00032",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "5.1. Model Pretraining",
+          "page": 6,
+          "text": "Model Conﬁguration. In UDOP, the uniﬁed encoder and text-layout decoder follows the encoder-decoder architecture of T5-large [39]. The vision decoder is MAE-large decoder [14]. Overall UDOP has 794M trainable parameters. For tokenizer, we use T5 tokenizer and embedding from Hugging Face Transformers [51]. We also extend the vocabulary to accommodate special tokens (e.g., new sentinel and layout tokens). Data. For self-supervised learning, we use IIT-CDIP Test Collection 1.0 [25], a large-scale document collections commonly-used in previous works [16,53,55]. It contain 11 million scanned document with contains text and token-level bounding boxes extracted by OCR. Supervised datasets are as introduced in Section 4.2. Curriculum Learning. We use large image resolution, 1024, in our ﬁnal settings since low resolution makes document text unidentiﬁable for both detection and generation. It will result in (1024/16)2 = 4096 image patch sequence length which takes longer training time than small image resolution, e.g., 224. Therefore, we use curriculum learning to start from a relatively small resolution and gradually scale up to 1024 resolution. In practice, we use scale with 3 resolutions during the pretraining 224 →512 →1024. We show the performance of the 3 stages in Appendix E. Training. We use Adam [23] optimizer with learning rate 5e-5, 1000 warmup steps, batch size 512, weight decay of 1e- 2, β1 = 0.9, and β2 = 0.98.",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 9,
+          "mode": "hybrid",
+          "score": 0.028258706467661692,
+          "bm25_score": 8.497736582722546,
+          "cosine_similarity": 0.7640620470046997,
+          "bm25_rank": 15,
+          "dense_rank": 7,
+          "adjusted_rank_score": 0.028258706467661692
+        },
+        {
+          "chunk_id": "P009_V2_C00040",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "6.1. Visualization Analysis",
+          "page": 8,
+          "text": "Replace Title Add Text Replace Text Change Serial Numbers Figure 4. Document generation with customized content (right). Left is the original document. We show four document edits within the same ﬁgure including title replacement, text addition, text replacement, and tilted text replacement. All edits are done with one model run. Document Generation & Editing. For the ﬁrst time in Document AI, UDOP achieves controllable high-quality document generation and editing. As shown in Fig. 4), one can edit and add to the document image content with customized contents. The generated content is of high resolution and is consistent with the context in font, size, style and orientation (e.g., vertical numbers in Fig. 4). More generation examples are available in Appendix B. This is done by masking the regions to edit in the document image, and specifying the customized content in the text input, and their positions through layout embeddings. This novel functionality can generate augmentation document data for future research. Layout Customization. UDOP can perform controllable high-quality document layout edits. We show examples in Figure 5, where our model can edit the layout of the document by regenerating the document from scratch. This is done by keeping only a few image patch as prompt, change the bounding boxes of the content, and then regenerate the document image with the new layout.",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 10,
+          "mode": "hybrid",
+          "score": 0.02782608695652174,
+          "bm25_score": 10.235675021835817,
+          "cosine_similarity": 0.733224630355835,
+          "bm25_rank": 9,
+          "dense_rank": 15,
+          "adjusted_rank_score": 0.02782608695652174
+        },
+        {
+          "chunk_id": "P001_V2_C00002",
+          "paper_id": "P001",
+          "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+          "section": "ABSTRACT",
+          "page": 1,
+          "text": "Pre-training techniques have been verified successfully in a variety of NLP tasks in recent years. Despite the widespread use of pre-training models for NLP applications, they almost exclusively focus on text-level manipulation, while neglecting layout and style information that is vital for document image understanding. In this paper, we propose the LayoutLM to jointly model interactions between text and layout information across scanned document images, which is beneficial for a great number of real-world document image understanding tasks such as information extraction from scanned documents. Furthermore, we also leverage image features to incorporate words’ visual information into LayoutLM. To the best of our knowledge, this is the first time that text and layout are jointly learned in a single framework for documentlevel pre-training. It achieves new state-of-the-art results in several downstream tasks, including form understanding (from 70.72 to 79.27), receipt understanding (from 94.02 to 95.24) and document image classification (from 93.07 to 94.42). The code and pre-trained LayoutLM models are publicly available at https://aka.ms/layoutlm. CCS CONCEPTS • Information systems →Business intelligence; • Computing methodologies →Information extraction; Transfer learning; • Applied computing →Document analysis. KEYWORDS LayoutLM; pre-trained models; document image understanding ACM Reference Format: Yiheng Xu, Minghao Li, Lei Cui, Shaohan Huang, Furu Wei, and Ming Zhou. 2020. LayoutLM: Pre-training of Text and Layout for Document Image Understanding. In Proceedings of",
+          "source_url": "https://arxiv.org/abs/1912.13318",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "b3ad1d84ec202b6a7199f796992643ff42139672f64cf1376442a790167fd308",
+          "rank": 11,
+          "mode": "hybrid",
+          "score": 0.027777777777777776,
+          "bm25_score": 9.167569604707657,
+          "cosine_similarity": 0.7437714338302612,
+          "bm25_rank": 12,
+          "dense_rank": 12,
+          "adjusted_rank_score": 0.027777777777777776
+        },
+        {
+          "chunk_id": "P002_V2_C00032",
+          "paper_id": "P002",
+          "title": "LayoutLMv2: Multi-modal Pre-training for Visually-Rich Document Understanding",
+          "section": "Related Work",
+          "page": 8,
+          "text": "the feature map instead of pooled ROI features, and beneﬁts from the new TIA pre-training task. Xu et al. (2020) proposed LayoutLM to jointly model interactions between text and layout information across scanned document images, beneﬁting a great number of real-world document image understanding tasks such as information extraction from scanned documents. This work is a natural extension of the vanilla LayoutLM, which takes advantage of textual, layout, and visual information in a single multi-modal pre-training framework. 5",
+          "source_url": "https://arxiv.org/abs/2012.14740",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2150217aa027efd2c16e5d9ccf7f8f7a7ed0eb0b6b9d61a90322f8205ce56d69",
+          "rank": 12,
+          "mode": "hybrid",
+          "score": 0.02651914295749912,
+          "bm25_score": 8.544232708679244,
+          "cosine_similarity": 0.7309002876281738,
+          "bm25_rank": 13,
+          "dense_rank": 18,
+          "adjusted_rank_score": 0.02651914295749912
+        },
+        {
+          "chunk_id": "P007_V2_C00029",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.6 Case Study",
+          "page": 7,
+          "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 13,
+          "mode": "hybrid",
+          "score": 0.02485334979932078,
+          "bm25_score": 7.498488372529346,
+          "cosine_similarity": 0.7305973768234253,
+          "bm25_rank": 22,
+          "dense_rank": 19,
+          "adjusted_rank_score": 0.02485334979932078
+        },
+        {
+          "chunk_id": "P009_V2_C00009",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "1. Introduction",
+          "page": 2,
+          "text": "ignored due to the lack of modeling ﬂexibility. Overall, UDOP is pretrained on 11M public unlabeled documents, together with 11 supervised datasets of 1.8M examples. Ablation study in Table 4 shows that UDOP only pretrained with the proposed self-supervised objectives exhibits great improvements over previous models, and adding the supervised data to pretraining further improves the performance. We evaluate UDOP on FUNSD [18], CORD [34], RVL- CDIP [13], DocVQA [33], and DUE-Benchmark [2]. UDOP ranks the 1st place on the DUE-Benchmark leaderboard with 7 tasks, and also achieves SOTA on CORD, hence making UDOP a powerful and uniﬁed foundation Document AI model for diverse document understanding tasks, To summarize, our major contributions include:",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 14,
+          "mode": "hybrid",
+          "score": 0.024056467876692595,
+          "bm25_score": 7.813377417319619,
+          "cosine_similarity": 0.7173651456832886,
+          "bm25_rank": 18,
+          "dense_rank": 29,
+          "adjusted_rank_score": 0.024056467876692595
+        },
+        {
+          "chunk_id": "P009_V2_C00021",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "3.1. A Uniﬁed Vision, Text, and Layout Encoder",
+          "page": 4,
+          "text": "Then for each text token embedding si, the joint representation is the sum of its image patch feature2 and the text feature: s′ i = si + vj, where φ(si, vj) = 1. For image patches vj without any text tokens, i.e. ∀i, φ(si, vj) = 0, the joint representation, v′ j is itself: v′ j = vj. Note we do not have a designated joint representation for image patch containing tokens, since features of these image patches are already integrated with the text embeddings. Then {s′ i} and {v′ j} are fed into the VTL transformer encoder. These joint representations greatly enhance the interaction between vision, text and layout in the model input stage by explicitly leveraging their spatial correlations. To further unify layout and text representation, inspired by the recent progress in generative object detection [4,49], we discretize the layout modality, i.e., continuous coordinates text bounding box, to layout tokens. Suppose we have bounding box (x1 i , y1 i , x2 i , y2 i ) normalized in [0, 1]. The resulting layout token will be each coordinate multiplied by vocabulary size and then rounded to nearest integer. For example, if we have bounding box (0.1, 0.2, 0.5, 0.6) with layout vocabulary size 500, the layout tokens will then be <50><100><250><300>. Layout tokens can be conveniently inserted",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 15,
+          "mode": "hybrid",
+          "score": 0.015384615384615385,
+          "bm25_score": 5.36769891486211,
+          "cosine_similarity": 0.7650346159934998,
+          "bm25_rank": null,
+          "dense_rank": 5,
+          "adjusted_rank_score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "P009_V2_C00023",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "3.2. Vision-Text-Layout Decoder",
+          "page": 4,
+          "text": "As introduced in the previous section, the VTL encoder is able to compactly and jointly encode vision, text, and their layout. To perform various document generative tasks (will be discussed in Section 4), the VTL decoder is designed to jointly generate all vision, text, and layout modalities. The VTL decoder consists of a text-layout decoder and a vision decoder, as shown in Figure 1 (middle). The textlayout decoder is a uni-directional Transformer decoder to generate text and layout tokens in a sequence-to-sequence 2Some text token like manually crafted prompts have no locations. So, we set their layout bounding boxes to be (0, 0, 0, 0), i.e., they fall into a pseudo image patch. manner. For the vision decoder, we adopt the decoder of MAE [14] and directly generate the image pixels with text and layout information. Details of the image decoding process will be discussed in the segment “Masked Image Reconstruction with Text and Layout ” of Section 4.1. Both text-layout decoder and vision decoder will cross-attend to the VTL encoder. Information such as model conﬁgurations are presented in Section 5.1.",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 16,
+          "mode": "hybrid",
+          "score": 0.014705882352941176,
+          "bm25_score": 10.33222084103708,
+          "cosine_similarity": 0.6973761320114136,
+          "bm25_rank": 8,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "P009_V2_C00027",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "4.1. Self-Supervised Pretraining Tasks",
+          "page": 5,
+          "text": "<100><350><118><372> <layout_1> <100><370><118><382>” Note this pretraining task has a different sentinel token, <layout_sent_0>, from the previous task “Joint Text-Layout Reconstruction” because the generation content is different (layout vs. text + layout). We use large masking ratio 75% since masking with small ratio results in an easy task. (3) Visual Text Recognition identiﬁes text at given location in the image. E.g., to recognize the text tokens at <100><350><118><372> and <100><370><118><382>, the input and target is: Input Sequence: “Visual Text Recognition. <text_0> <100><350><118> <372> </text_0> to Retail: Week <text_1> <100><370> <118><382> </text_1> March 14, 1994” Target Sequence: “<text_0> Ship Date <text_1> of” Note this pretraining task also has a different sentinel token, <text_0> . We use masking ratio 50% to distinguish this task from “Joint Text-Layout Reconstruction” and set the layout (bounding box) of sentinel token, e.g., <text_0>, and layout token, e.g., <0><10><2><20>, to (0,0,0,0). This objective helps model learn joint vision-text embedding by understanding vision-text correspondence. (4) Masked Image Reconstruction with Text and Layout Text Characters 'D' 'a' 't' 'e' ':' 'M' 'o' 'n' 'D' 'e' 'c' ... Embeddings + Cross Attention All OCR Text Date: Mon, Dec Vision Decoder 11, 1995 ... Unified Encoder Vision-Text Output Embed Character Embed Image Patch Placeholder Embed - Masked Placeholder Embed - Not Masked Figure 3. Masked autoencoding with text and layout. aims to",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 17,
+          "mode": "hybrid",
+          "score": 0.014492753623188406,
+          "bm25_score": 5.334457429590122,
+          "cosine_similarity": 0.7497276067733765,
+          "bm25_rank": null,
+          "dense_rank": 9,
+          "adjusted_rank_score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "P009_V2_C00041",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "6.2. Ablation Analysis",
+          "page": 8,
+          "text": "Pretraining Objectives. Table 4 presents the ablation study of pretraining objectives on DocVQA and RVL-CDIP validation sets. We ﬁrst develop a MLM (Masked Language Modeling) baseline that is a UDOP model pre-trained only on the BERT’s MLM [9] that masks 15% of the input tokens. UDOP models (224 image resolution) pretrained with layout/text self-supervised objectives (“Layout Modeling”, “Visual Text Dataition”, and “Joint Text-Layout Reconstruction”) outperforms the one trained with masked language modeling (MLM), conﬁrming their effectiveness. Table 4 also shows relative effectiveness of each pretraining task. Layout modeling improves upon Joint Text-Layout Modeling; Masked Image Reconstruction improves on text-based pretraining tasks. Adding vision self-supervised learning (masked image reconstruction) and supervised learning further improves the performance. Table 4. Ablation study on pre-training objectives. Pretrain Objectives #Pretrain Data DocVQA RVL-CDIP MLM 11.0M 79.7 ± 0.4 95.3 ± 0.3 Joint Text-Layout 11.0M 82.8 ± 0.1 95.4 ± 0.3 + Visual Text Recognition 11.0M 83.3 ± 0.2 95.4 ± 0.2 + Layout Modeling 11.0M 84.0 ± 0.3 95.6 ± 0.2 + Image Reconstruction 11.0M 84.4 ± 0.2 96.2 ± 0.2 + Supervised 12.8M 85.0± 0.2 96.3 ± 0.1",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 18,
+          "mode": "hybrid",
+          "score": 0.014084507042253521,
+          "bm25_score": 9.96276682810688,
+          "cosine_similarity": 0.7156744003295898,
+          "bm25_rank": 11,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "P009_V2_C00020",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "3.1. A Uniﬁed Vision, Text, and Layout Encoder",
+          "page": 3,
+          "text": "embeddings {si}M i=1 by vocabulary look-up. Layout-Induced Vision-Text Embedding. Next, we build a uniﬁed representation for vision, text, and layout as shown in Figure 2. We deﬁne the layout indicator function φ of image patch and token embeddings as follows:    1, if the center of si’s bounding box is within the image patch vj. 0, otherwise. (1) φ(si, vj) =  ",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 19,
+          "mode": "hybrid",
+          "score": 0.0136986301369863,
+          "bm25_score": 5.240296168608053,
+          "cosine_similarity": 0.73988938331604,
+          "bm25_rank": null,
+          "dense_rank": 13,
+          "adjusted_rank_score": 0.0136986301369863
+        },
+        {
+          "chunk_id": "P006_V2_C00014",
+          "paper_id": "P006",
+          "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+          "section": "Related Work",
+          "page": 3,
+          "text": "relations. As shown in Figure 3, relative positions provides co-modality of spatial relations between text blocks regardless of their absolute position. This property can make the model better recognize entities which have similar key-value structures. For formal description, we use p = (x, y) to denote a (a) Encodes absolute spatial information. (b) Encodes relative spatial information. Figure 3: Comparison between absolute and relative positions. “Project #” and “Total Sample” have their paired values, “72-31” and “285”, respectively. In (a), the paired text blocks have different modalities based their absolute positions. On the other hand, in (b), they can hold co-modality to represent positions of their semantically coupled text blocks. point on 2D space and a bounding box of a text block consists of four vertices, such as ptl, ptr, pbr, and pbl, that indicate top-left, top-right, bottom-right, and bottom-left points, respectively. BROS ﬁrst normalizes all the 2D points of the text blocks using the size of the image. Then, BROS calculates relative positions of the vertices from the same vertices of the other bounding boxes of text blocks and applies sinusoidal functions as ¯pi,j = [f sinu(xi −xj); f sinu(yi −yj)]. Here, f sinu : R →RDs indicates a sinusoidal function, which is used in Vaswani et al. (2017), Ds is the dimensions of sinusoid embedding, and the semicolon",
+          "source_url": "https://arxiv.org/abs/2108.04539",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "e8c68991e909aeb84f2fe7249d712444cf1e048e34bfc9ef32246fd6911a3c38",
+          "rank": 20,
+          "mode": "hybrid",
+          "score": 0.013513513513513514,
+          "bm25_score": 4.619668191083595,
+          "cosine_similarity": 0.7363881468772888,
+          "bm25_rank": null,
+          "dense_rank": 14,
+          "adjusted_rank_score": 0.013513513513513514
+        },
+        {
+          "chunk_id": "P009_V2_C00045",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "6.3. Effectiveness of the Vision Modality",
+          "page": 10,
+          "text": "In the ﬁeld of Document AI, the effectiveness of the vision modality, i.e., document images, is unclear. We explore this by removing the visual embedding from the model input, with results shown in Table 7. It shows that the vision modality is more prominent on visually-rich tasks, e.g., InfographicsVQA, compared with text-dominant data such as DocVQA. Table 7. Effectiveness of the vision modality. Model DocVQA InfoVQA UDOP 84.7 47.4 UDOP w/o image input embeddings 84.4 45.0",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 21,
+          "mode": "hybrid",
+          "score": 0.013513513513513514,
+          "bm25_score": 8.512981003808274,
+          "cosine_similarity": 0.6575755476951599,
+          "bm25_rank": 14,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.013513513513513514
+        },
+        {
+          "chunk_id": "P002_V2_C00007",
+          "paper_id": "P002",
+          "title": "LayoutLMv2: Multi-modal Pre-training for Visually-Rich Document Understanding",
+          "section": "Introduction",
+          "page": 2,
+          "text": "absolute 2-D position embeddings that LayoutLM uses to model the page layout, the relative position embeddings explicitly provide a broader view for the contextual spatial modeling. For the pre-training strategies, we use two new training objectives for LayoutLMv2 in addition to the masked visual-language modeling. The ﬁrst is the proposed text-image alignment strategy, which aligns the text lines and the corresponding image regions. The second is the text-image matching strategy popular in previous vision-language pre-training models (Tan and Bansal, 2019; Lu et al., 2019; Su et al., 2020; Chen et al., 2020; Sun et al., 2019), where the model learns whether the document image and textual content are correlated. We select six publicly available benchmark datasets as the downstream tasks to evaluate the performance of the pre-trained LayoutLMv2 model, which are the FUNSD dataset (Jaume et al., 2019) for form understanding, the CORD dataset (Park et al., 2019) and the SROIE dataset (Huang et al., 2019) for receipt understanding, the Kleister-NDA dataset (Grali´nski et al., 2020) for long document understanding with a complex layout, the RVL-CDIP dataset (Harley et al., 2015) for document image classiﬁcation, and the DocVQA dataset (Mathew et al., 2021) for visual question answering on document images. Experiment results show that the LayoutLMv2 model signiﬁcantly outperforms strong baselines, including the vanilla LayoutLM, and achieves new state-of-the-art results",
+          "source_url": "https://arxiv.org/abs/2012.14740",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2150217aa027efd2c16e5d9ccf7f8f7a7ed0eb0b6b9d61a90322f8205ce56d69",
+          "rank": 22,
+          "mode": "hybrid",
+          "score": 0.013157894736842105,
+          "bm25_score": 4.197826341042036,
+          "cosine_similarity": 0.7328682541847229,
+          "bm25_rank": null,
+          "dense_rank": 16,
+          "adjusted_rank_score": 0.013157894736842105
+        },
+        {
+          "chunk_id": "P009_V2_C00044",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "6.2. Ablation Analysis",
+          "page": 10,
+          "text": "UDOP is further improved with this auxiliary training and outperforms TILT. Table 6. Training UDOP on auxiliary QA datasets as in TILT. The performance of UDOP on DocVQA and InfographicsVQA is further improved (performance without the auxiliary training was not reported in the TILT paper). Model DocVQA InfoVQA TILTlarge(w/ auxiliary training) 87.1 61.2 UDOP (w/o auxiliary training) 84.7 47.4 UDOP (w/ auxiliary training) 87.8 63.0",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 23,
+          "mode": "hybrid",
+          "score": 0.013157894736842105,
+          "bm25_score": 8.214374751807508,
+          "cosine_similarity": 0.612830400466919,
+          "bm25_rank": 16,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.013157894736842105
+        },
+        {
+          "chunk_id": "P009_V2_C00019",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "3.1. A Uniﬁed Vision, Text, and Layout Encoder",
+          "page": 3,
+          "text": "We fuse the vision, text, and layout modalities in the input stage using one uniﬁed transformer encoder. For traditional vision-text data, the text modality is usually the high-level description of the corresponding image or task prompt (e.g., question). While in document images, text is embedded inside the image, i.e., text and image pixels have one-toone correspondence. To leverage this correspondence, we propose a new Vision-Text-Layout (VTL) Transformer architecture to dynamically fuse and unite the image pixels and text tokens based on the layout information. Concretely, given the document image v ∈RH×W ×C, M word tokens {si}M i=1 inside the image and the extracted layout structure {(x1 i , y1 i , x2 i , y2 i )}M i=1, we ﬁrst partition v into H P × W P image patches, where each patch is of size P × P × C. We then encode each patch with a D-dim vector and group all patch embeddings into a sequence of vectors {vi ∈RD}N i=1 where N = H P × W P . Text tokens are also converted to numerical D-dim embeddings {si}M i=1 by vocabulary look-up. Layout-Induced Vision-Text Embedding. Next, we build a uniﬁed representation for vision, text, and layout as shown in Figure 2. We deﬁne the layout indicator function φ of image patch and token embeddings as follows:",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 24,
+          "mode": "hybrid",
+          "score": 0.012987012987012988,
+          "bm25_score": 5.608177944310904,
+          "cosine_similarity": 0.7310612201690674,
+          "bm25_rank": null,
+          "dense_rank": 17,
+          "adjusted_rank_score": 0.012987012987012988
+        },
+        {
+          "chunk_id": "P009_V2_C00025",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "4.1. Self-Supervised Pretraining Tasks",
+          "page": 4,
+          "text": "We propose various innovative self-supervised learning objectives for unlabeled documents. The unlabeled document contains OCR text inputs with token-level bounding boxes and the document image. In the rest of this subsection, we use the following input text as example: “Ship Date to Retail: Week of March 14, 1994” (1) Joint Text-Layout Reconstruction requires the model to reconstruct the missing texts and locate them in the document image. Concretely, we mask a percentage of text tokens and ask the model to both the tokens and their bounding boxes (i.e. layout tokens). E.g., assume masking “Ship Date” and “of”, the input sequence and target sequence is given below: Input Sequence: “Joint Text-Layout Reconstruction. <text_layout_0> to Retail: Week <text_layout_1> March 14, 1994” Target Sequence: “<text_layout_0> Ship Date <100><350><118><372> <text_layout_1> of <100><370><118><382>” Here <text_layout_0> and <text_layout_1> denote the text-layout sentinel tokens, <100><350><118><372> and <100><370><118><382>” represent the layout tokens of “Date to” and “of” respectively. We use masking ratio 15% similar to Masked Language Modeling (MLM) [9] as this task can be interpreted as masked text-layout modeling. (2) Layout Modeling asks the model to predict positions of (group of) text tokens, given the document image and context text. E.g., to predict positions of “Ship Date” and “of”, the input sequence and target sequence is given below:",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 25,
+          "mode": "hybrid",
+          "score": 0.012987012987012988,
+          "bm25_score": 8.178005252037806,
+          "cosine_similarity": 0.6848270297050476,
+          "bm25_rank": 17,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012987012987012988
+        },
+        {
+          "chunk_id": "P003_V2_C00015",
+          "paper_id": "P003",
+          "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+          "section": "2.2 Pre-training Objectives",
+          "page": 4,
+          "text": "a span masking strategy with span lengths drawn from a Poisson distribution (𝜆= 3) [21, 27]. The pre-training objective is to maximize the log-likelihood of the correct masked text tokens y𝑙based on the contextual representations of corrupted sequences of image tokens X𝑀′ and text tokens Y𝐿′, where 𝑀′ and 𝐿′ represent the masked positions. We denote parameters of the Transformer model with 𝜃and minimize the subsequent cross-entropy loss: 𝐿′ ∑︁ 𝑙=1 log𝑝𝜃 \u0010 yℓ| X𝑀′, Y𝐿′\u0011 (1) 𝐿𝑀𝐿𝑀(𝜃) = − As we keep the layout information unchanged, this objective facilitates the model to learn the correspondence between layout information and text and image context. Objective II: Masked Image Modeling (MIM). To encourage the model to interpret visual content from contextual text and image representations, we adapt the MIM pre-training objective in BEiT [3] to our multimodal Transformer model. The MIM objective is a symmetry to the MLM objective, that we randomly mask a percentage of about 40% image tokens with the blockwise masking strategy [3]. The MIM objective is driven by a cross-entropy loss to reconstruct the masked image tokens x𝑚under the context of their surrounding text and image tokens. 𝑀′ ∑︁ 𝑚=1 log𝑝𝜃 \u0010 x𝑚| X𝑀′, Y𝐿′\u0011 (2) 𝐿𝑀𝐼𝑀(𝜃) = − The labels of image tokens come from an image tokenizer, which can transform dense image pixels into discrete",
+          "source_url": "https://arxiv.org/abs/2204.08387",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "107b2d233c3fb40ed893654bb0796dc6c240492370e35c007d104581f4d6def6",
+          "rank": 26,
+          "mode": "hybrid",
+          "score": 0.012658227848101266,
+          "bm25_score": 7.749048379356834,
+          "cosine_similarity": 0.6745355725288391,
+          "bm25_rank": 19,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012658227848101266
+        },
+        {
+          "chunk_id": "P001_V2_C00007",
+          "paper_id": "P001",
+          "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+          "section": "INTRODUCTION",
+          "page": 2,
+          "text": "a document. The architecture of LayoutLM is shown in Figure 2. We add these two input embeddings because the 2-D position embedding can capture the relationship among tokens within a document, meanwhile the image embedding can capture some appearance features such as font directions, types, and colors. In addition, we adopt a multi-task learning objective for LayoutLM, including a Masked Visual-Language Model (MVLM) loss and a Multi-label Document Classification (MDC) loss, which further enforces joint pre-training for text and layout. In this work, our focus is the document pre-training based on scanned document images, while digital-born documents are less challenging because they can be considered as a special case where OCR is not required, thus they are out of the scope of this paper. Specifically, the LayoutLM is pre-trained on the IIT-CDIP Test Collection 1.02 [14], which contains more than 6 million scanned documents with 11 million scanned document images. The scanned documents are in a variety of categories, including letter, memo, email, filefolder, form, handwritten, invoice, advertisement, budget, news 2https://ir.nist.gov/cdip/ articles, presentation, scientific publication, questionnaire, resume, scientific report, specification, and many others, which is ideal for large-scale self-supervised pre-training. We select three benchmark datasets as the downstream tasks to evaluate the performance of the pre-trained LayoutLM model. The first is the FUNSD dataset3 [10] that is used for spatial",
+          "source_url": "https://arxiv.org/abs/1912.13318",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "b3ad1d84ec202b6a7199f796992643ff42139672f64cf1376442a790167fd308",
+          "rank": 27,
+          "mode": "hybrid",
+          "score": 0.0125,
+          "bm25_score": 2.411719026205605,
+          "cosine_similarity": 0.7289618849754333,
+          "bm25_rank": null,
+          "dense_rank": 20,
+          "adjusted_rank_score": 0.0125
+        },
+        {
+          "chunk_id": "P007_V2_C00002",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Abstract",
+          "page": 1,
+          "text": "Large pre-trained language models achieve state-of-the-art results when ﬁne-tuned on downstream NLP tasks. However, they almost exclusively focus on text-only representation, while neglecting cell-level layout information that is important for form image understanding. In this paper, we propose a new pre-training approach, StructuralLM, to jointly leverage cell and layout information from scanned documents. Speciﬁcally, we pre-train StructuralLM with two new designs to make the most of the interactions of cell and layout information: 1) each cell as a semantic unit; 2) classiﬁcation of cell positions. The pre-trained StructuralLM achieves new state-of-the-art results in different types of downstream tasks, including form understanding (from 78.95 to 85.14), document visual question answering (from 72.59 to 83.94) and document image classiﬁcation (from 94.43 to 96.08). arXiv:2105.11210v1 [cs.CL] 24 May 2021 1",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 28,
+          "mode": "hybrid",
+          "score": 0.0125,
+          "bm25_score": 7.681660787504071,
+          "cosine_similarity": 0.6941701769828796,
+          "bm25_rank": 20,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.0125
+        },
+        {
+          "chunk_id": "P008_V2_C00012",
+          "paper_id": "P008",
+          "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+          "section": "2.1 Model Architecture",
+          "page": 3,
+          "text": "in the vanilla LayoutLM and also used in LayoutLMv2, aiming to model the rich text in visually-rich documents. In this pre-training objective, the model is required to predict the masked text token based on its remaining text context and whole layout clues. Similar to the LayoutLM/LayoutLMv2, we train the LayoutXLM with the Multilingual Masked Visual- Language Modeling objective (MMVLM). In LayoutLM/LayoutLMv2, an English word is treated as the basic unit, and its layout information is obtained by extracting the bounding box of each word with OCR tools, then subtokens of each word share the same layout information. However, for LayoutXLM, this strategy is not applicable because the deﬁnition of the linguistic unit is different from language to language. To prevent the languagespeciﬁc pre-processing, we decide to obtain the character-level bounding boxes. After the tokenization using SentencePiece with a unigram language model, we calculate the bounding box of each token by merging the bounding boxes of all characters it contains. In this way, we can efﬁciently unify the multilingual multimodal inputs. Text-Image Alignment The Text-Image Alignment (TIA) task is designed to help the model capture the ﬁne-grained alignment relationship between text and image. We randomly select some text lines and then cover their corresponding image regions on the document image. The model needs to predict a binary label for each token",
+          "source_url": "https://arxiv.org/abs/2104.08836",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "196bfd15c845c64d1a2fb821858c05a82c561b46a1b1d6e8373cbd30a9ca9f00",
+          "rank": 29,
+          "mode": "hybrid",
+          "score": 0.012345679012345678,
+          "bm25_score": 4.917362189460093,
+          "cosine_similarity": 0.7269812226295471,
+          "bm25_rank": null,
+          "dense_rank": 21,
+          "adjusted_rank_score": 0.012345679012345678
+        },
+        {
+          "chunk_id": "P009_V2_C00037",
+          "paper_id": "P009",
+          "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+          "section": "5.2. Downstream Evaluations",
+          "page": 7,
+          "text": "The metric is F1 and the task format is the same as FUNSD. RVL-CDIP is the document classiﬁcation dataset that we have discussed previously. It has 320k/40k/40k images for training/validation/test. The metric is classiﬁcation accuracy. DUE-Benchmark contains 7 datasets and 3 domains, including document question answering (DocVQA [33], In- fographicsVQA [32]), key information extraction (KLC [41], PWC [19], DeepForm [43]), and Table QA/NLI (WTQ [35], TabFact [5]). Task prompt formats can be found in Section 4.2 and details of datasets can be found in the appendix. Results. Pretrained models are ﬁnetuned on each evaluation dataset. As shown in Table 2, our models UDOP achieve SOTA performance on all 7 tasks of DUE-Benchmark, ranking the 1st place on the leaderboard as of November 11, 2022. It also sets SOTA on CORD and (Table 3). It is worth noting that UDOP is an open-vocabulary generative model and uses one single model for all tasks. In comparison, most baselines leverage task-speciﬁc network for each dataset and are classiﬁcation-based models. Nonetheless, UDOP still exhibits better results than those models. Curriculum learning on image resolution (appendix Table 8) shows that with larger resolution, UDOP steadily gains stronger performance. E.g., UDOP average performance on DUE-Benchmark with 224, 512 and 1024 resolution is 63.9, 64.3 and 65.1 respectively. Note our model with 224 resolution already outperform previous",
+          "source_url": "https://arxiv.org/abs/2212.02623",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "2dfac7562aee16fe2a9467b00df768099251f90d0216375dfa2e0147f387485e",
+          "rank": 30,
+          "mode": "hybrid",
+          "score": 0.012345679012345678,
+          "bm25_score": 7.6547212769995445,
+          "cosine_similarity": 0.7159361839294434,
+          "bm25_rank": 21,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012345679012345678
+        }
+      ]
+    }
+  ],
+  "candidate_units": [
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00003",
+      "section": "Abstract",
+      "page": 1,
+      "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+      "start_char": 660,
+      "end_char": 1066,
+      "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+      "evidence_id": "P009_E01"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00003",
+      "section": "Abstract",
+      "page": 1,
+      "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+      "start_char": 799,
+      "end_char": 1225,
+      "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+      "evidence_id": "P009_E02"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00003",
+      "section": "Abstract",
+      "page": 1,
+      "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+      "start_char": 1067,
+      "end_char": 1376,
+      "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+      "evidence_id": "P009_E03"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00017",
+      "section": "3. Universal Document Processing",
+      "page": 3,
+      "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+      "start_char": 155,
+      "end_char": 590,
+      "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+      "evidence_id": "P009_E04"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+      "start_char": 0,
+      "end_char": 351,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E05"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+      "start_char": 175,
+      "end_char": 477,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E06"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+      "start_char": 853,
+      "end_char": 1075,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E07"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+      "start_char": 993,
+      "end_char": 1158,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E08"
+    }
+  ],
+  "selected_units": [
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00003",
+      "section": "Abstract",
+      "page": 1,
+      "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+      "start_char": 660,
+      "end_char": 1066,
+      "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+      "evidence_id": "P009_E01"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00003",
+      "section": "Abstract",
+      "page": 1,
+      "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+      "start_char": 799,
+      "end_char": 1225,
+      "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+      "evidence_id": "P009_E02"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00003",
+      "section": "Abstract",
+      "page": 1,
+      "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+      "start_char": 1067,
+      "end_char": 1376,
+      "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+      "evidence_id": "P009_E03"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00017",
+      "section": "3. Universal Document Processing",
+      "page": 3,
+      "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+      "start_char": 155,
+      "end_char": 590,
+      "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+      "evidence_id": "P009_E04"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+      "start_char": 0,
+      "end_char": 351,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E05"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+      "start_char": 175,
+      "end_char": 477,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E06"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+      "start_char": 853,
+      "end_char": 1075,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E07"
+    },
+    {
+      "paper_id": "P009",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "chunk_id": "P009_V2_C00007",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+      "start_char": 993,
+      "end_char": 1158,
+      "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+      "evidence_id": "P009_E08"
+    }
+  ],
+  "attempts": [
+    {
+      "raw_generation": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+      "input_tokens": 680,
+      "output_tokens": 50,
+      "hit_token_cap": false,
+      "generation_seconds": 2.088,
+      "prompt_sha256": "ec51882c732b2dbe1087c836ede8a4ba87d626732fa18ef7e64ccb5c6a146373",
+      "paper_id": "P009",
+      "attempt": 1,
+      "checks": [
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0006469949730671942,
+            "entailment": 0.0025073541328310966,
+            "neutral": 0.996845543384552
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0019868742674589157,
+            "entailment": 0.0026637157425284386,
+            "neutral": 0.9953494668006897
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.014004094526171684,
+            "entailment": 0.005833787377923727,
+            "neutral": 0.9801621437072754
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.020243488252162933,
+            "entailment": 0.04584973677992821,
+            "neutral": 0.9339067339897156
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00025550287682563066,
+            "entailment": 0.0018604093929752707,
+            "neutral": 0.9978840947151184
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00015961517055984586,
+            "entailment": 0.001351047307252884,
+            "neutral": 0.998489260673523
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.002398200798779726,
+            "entailment": 0.1196155920624733,
+            "neutral": 0.8779862523078918
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+              "start_char": 993,
+              "end_char": 1158,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.01030966266989708,
+            "entailment": 0.007015320938080549,
+            "neutral": 0.9826750755310059
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E02"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.03661637008190155,
+            "entailment": 0.019805658608675003,
+            "neutral": 0.9435779452323914
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.010749421082437038,
+            "entailment": 0.0024734281469136477,
+            "neutral": 0.986777126789093
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0013610230525955558,
+            "entailment": 0.0016982314409688115,
+            "neutral": 0.9969407320022583
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00032075069611892104,
+            "entailment": 0.0024019156116992235,
+            "neutral": 0.9972773194313049
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00027366846916265786,
+            "entailment": 0.0018364079296588898,
+            "neutral": 0.9978899359703064
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0004127073916606605,
+            "entailment": 0.0019281269051134586,
+            "neutral": 0.9976592063903809
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E01",
+            "P009_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "Also to perform different tasks, many models have to use task-speciﬁc heads, which is inefﬁcient and requires manual design for each task. To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation.",
+              "start_char": 660,
+              "end_char": 1066,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E01"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+              "start_char": 993,
+              "end_char": 1158,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0029161989223212004,
+            "entailment": 0.0060124583542346954,
+            "neutral": 0.991071343421936
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02",
+            "P009_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0015334334457293153,
+            "entailment": 0.001894294167868793,
+            "neutral": 0.9965722560882568
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02",
+            "P009_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.008413273841142654,
+            "entailment": 0.003339804010465741,
+            "neutral": 0.9882469773292542
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02",
+            "P009_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00025093904696404934,
+            "entailment": 0.0027335346676409245,
+            "neutral": 0.9970155954360962
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02",
+            "P009_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0002880500687751919,
+            "entailment": 0.001308153965510428,
+            "neutral": 0.9984038472175598
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02",
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0006314025376923382,
+            "entailment": 0.004677696153521538,
+            "neutral": 0.9946908354759216
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E02",
+            "P009_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "To address these challenges, we propose Universal Docu- We propose Universal Document Processing (UDOP), a foundation Document AI model which uniﬁes text, image, and layout modalities together with varied task formats, including document understanding and generation. UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation.",
+              "start_char": 799,
+              "end_char": 1225,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E02"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+              "start_char": 993,
+              "end_char": 1158,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.026277612894773483,
+            "entailment": 0.02055007591843605,
+            "neutral": 0.9531722664833069
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E03",
+            "P009_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.011303164064884186,
+            "entailment": 0.005049257073551416,
+            "neutral": 0.9836476445198059
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E03",
+            "P009_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0003904758777935058,
+            "entailment": 0.003111389232799411,
+            "neutral": 0.9964981079101562
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E03",
+            "P009_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00019979152421001345,
+            "entailment": 0.0023804577067494392,
+            "neutral": 0.9974198341369629
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E03",
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.008760791271924973,
+            "entailment": 0.14429686963558197,
+            "neutral": 0.8469423055648804
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E03",
+            "P009_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00003",
+              "section": "Abstract",
+              "page": 1,
+              "text": "UDOP leverages the spatial correlation between textual content and document image to model image, text, and layout modalities with one uniform representation. With a novel Vision-Text-Layout Transformer, UDOP uniﬁes pretraining and multi-domain downstream tasks into a prompt-based sequence generation scheme.",
+              "start_char": 1067,
+              "end_char": 1376,
+              "source_chunk_sha256": "ebdf81f2b19b647c6e210096fcebcf7fd3764741396998233ccb1e46cb4cd2e7",
+              "evidence_id": "P009_E03"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+              "start_char": 993,
+              "end_char": 1158,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.01629977859556675,
+            "entailment": 0.5914191603660583,
+            "neutral": 0.39228108525276184
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E04",
+            "P009_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0009480648441240191,
+            "entailment": 0.0032188785262405872,
+            "neutral": 0.9958330988883972
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E04",
+            "P009_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0006974851712584496,
+            "entailment": 0.006291007157415152,
+            "neutral": 0.9930115342140198
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E04",
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0022322109434753656,
+            "entailment": 0.24901139736175537,
+            "neutral": 0.7487564086914062
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E04",
+            "P009_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00017",
+              "section": "3. Universal Document Processing",
+              "page": 3,
+              "text": "In this section, we will concretely discuss the proposed Vision-Text- Layout Transformer in UDOP, and will introduce the uni- ﬁed generative pretraining method in the next section. In document processing, given a document image v, typically optical character recognition (OCR) is used on v to extract text tokens {si} in the document and their bounding boxes {(x1 i , y1 i , x2 i , y2 i )}, i.e., the layout information for each token.",
+              "start_char": 155,
+              "end_char": 590,
+              "source_chunk_sha256": "76a9fed7764013041ca80dc3e9b291b5e1fcf9d4592e2db0b27fa84312ed6f2c",
+              "evidence_id": "P009_E04"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+              "start_char": 993,
+              "end_char": 1158,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0076693641021847725,
+            "entailment": 0.07696997374296188,
+            "neutral": 0.915360689163208
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E05",
+            "P009_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0005474532954394817,
+            "entailment": 0.000790497986599803,
+            "neutral": 0.998661994934082
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E05",
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.000902755418792367,
+            "entailment": 0.00610263692215085,
+            "neutral": 0.9929946064949036
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E05",
+            "P009_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "objectives (question answering and layout analysis). ment Processing (UDOP), a foundation Document AI model that uniﬁes vision, text, and layout and different document tasks. Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec.",
+              "start_char": 0,
+              "end_char": 351,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E05"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout. UDOP unites all downstream tasks with a sequence-to-sequence generation framework.",
+              "start_char": 993,
+              "end_char": 1158,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.001091916230507195,
+            "entailment": 0.0037977395113557577,
+            "neutral": 0.9951103329658508
+          }
+        },
+        {
+          "claim": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+          "evidence_ids": [
+            "P009_E06",
+            "P009_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Different from regarding image and document text as two separate inputs in previous works, in UDOP we propose to model them with the uniform layout-induced representation (Sec. 3.1): in the input stage, we add embeddings of text tokens with the features of the image patch where the tokens are located.",
+              "start_char": 175,
+              "end_char": 477,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E06"
+            },
+            {
+              "paper_id": "P009",
+              "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+              "chunk_id": "P009_V2_C00007",
+              "section": "1. Introduction",
+              "page": 2,
+              "text": "Second, we propose Vision-Text-Layout (VTL) Transformer, consisting of a modality-agnostic encoder, text-layout decoder and vision decoder. VTL Transformer allows UDOP to jointly encode and decode vision, text, and layout.",
+              "start_char": 853,
+              "end_char": 1075,
+              "source_chunk_sha256": "4d71b19789ec73559ca66a087b3fd93761b3ecf979adedb25d1418bc8f9585eb",
+              "evidence_id": "P009_E07"
+            }
+          ],
+          "accepted": true,
+          "reason": "nli_pass",
+          "scores": {
+            "contradiction": 0.00012144282663939521,
+            "entailment": 0.9967346787452698,
+            "neutral": 0.0031437971629202366
+          }
+        }
+      ],
+      "status": "accepted"
+    }
+  ],
+  "claims": [
+    {
+      "text": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer.",
+      "evidence_ids": [
+        "P009_E06",
+        "P009_E07"
+      ]
+    }
+  ],
+  "human_verified": false,
+  "section_labels_reviewed": false,
+  "automated_support_check_passed": true,
+  "status": "answered",
+  "reason": "automatic_support_checks_passed",
+  "answer": "UDOP represents text, image, and layout jointly by adding text token embeddings with the features of the image patches where the tokens are located, and then jointly encoding and decoding vision, text, and layout with a Vision-Text-Layout Transformer. [P009, 1. Introduction, p. 2; P009_V2_C00007]",
+  "elapsed_seconds": 3.051,
+  "question_id": "Q09"
+}

@@ -1,0 +1,2049 @@
+{
+  "question": "What role does the H-Reducer play in mPLUG-DocOwl 1.5?",
+  "paper_ids": null,
+  "config": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "min_cosine": 0.55,
+    "threshold_calibrated": false,
+    "max_input_tokens": 4096,
+    "max_new_tokens": 180,
+    "decoding": "greedy; do_sample=False",
+    "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+    "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+    "gpu": "Tesla T4",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.6.0",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "1.32.0",
+      "faiss-cpu": "1.10.0",
+      "numpy": "2.4.6"
+    },
+    "index_build_versions": {
+      "numpy": "2.4.6",
+      "faiss-cpu": "1.10.0",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.48.3",
+      "torch": "2.14.1+cpu"
+    },
+    "pipeline": "baseline_v4",
+    "verifier_model": "cross-encoder/nli-deberta-v3-base",
+    "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "nli_threshold": 0.8,
+    "nli_threshold_calibrated": false,
+    "max_attempts": 2,
+    "retrieval_section_boost": 1.15,
+    "comparison_retrieval": "per-paper aspect query",
+    "max_claims": 3,
+    "max_words_per_claim": 60,
+    "max_candidate_units": 32,
+    "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+    "dependency_versions": {
+      "transformers": "5.6.0",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "1.32.0",
+      "datasets": "5.0.0",
+      "pyarrow": "23.0.1",
+      "torch": "2.14.1+cu130"
+    },
+    "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+    "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged"
+  },
+  "retrieval": [
+    {
+      "paper_id": null,
+      "retrieval_query": "What role does the H-Reducer play in mPLUG-DocOwl 1.5?",
+      "candidates": [
+        {
+          "chunk_id": "P019_V2_C00037",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "5.1 Implementation Details",
+          "page": 9,
+          "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024. It costs about 128 A100 days. During the Multi-task finetuning, the model is trained for 6,500 iterations with the batch size set as 256 and the learning rate set as 2e-5. This further costs about 24 A100 days. 4https://openai.com/chatgpt 9",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 1,
+          "mode": "hybrid",
+          "score": 0.031754032258064516,
+          "bm25_score": 18.417994959498436,
+          "cosine_similarity": 0.6492726802825928,
+          "bm25_rank": 2,
+          "dense_rank": 4,
+          "adjusted_rank_score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "P019_V2_C00006",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "Introduction",
+          "page": 3,
+          "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images. Considering texts in document images are most organized from left to right, H-Reducer merges visual features at the horizontal level. Our Unified Structure Learning comprises structure-aware parsing tasks and multi-grained text localization tasks. To learn the organization of text contents, the former mainly teaches the model to parse the texts in the image in a structure-aware style, such as using line feeds and spaces to represent the structure of documents or webpages, and using extended Markdown syntax to represent the structure of tables and charts. Multi-grained text localization tasks further enhance the ability to correlate visually situated texts and concrete positions in the image. To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 2,
+          "mode": "hybrid",
+          "score": 0.03057889822595705,
+          "bm25_score": 15.919005781890203,
+          "cosine_similarity": 0.6371403932571411,
+          "bm25_rank": 3,
+          "dense_rank": 8,
+          "adjusted_rank_score": 0.03057889822595705
+        },
+        {
+          "chunk_id": "P018_V2_C00021",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "4.3 Qualitative Analysis",
+          "page": 7,
+          "text": "Human: Convert each row of the table into json format. mPLUG-DocOwl: {\"Game\":1,\"Date\":1,\"Location\":\"Redland Field\",\"Time\":1:42,\"Attendance\":30,511,\"Ga me\":2,\"Date\":2,\"Location\":\"Redland Field\",\"Time\":1:42,\"Attendance\":29,698,\"Ga me\":3,\"Date\":3,\"Location\":\"Comiskey Park (I)\",\"Time\":1:30,\"Attendance\":34,363,\"Game \":4,\"Date\":4,\"Location\":\"Comiskey Park (I)\",\"Time\":1:37,\"Attendance\":34,379,\"Game \":5,\"Date\":6,\"Location\":\"Redland Field\",\"Time\":1:45,\"Attendance\":32,006,\"Ga me\":6,\"Date\":7,\"Location\":\"Redland Field\",\"Time\":2:06,\"Attendance\":13,923,\"Ga me\":7,\"Date\":8,\"Location\":\"Redland Field\",\"Time\":1:47,\"Attendance\":32,930} Mini-GPT4: | Date | Time | Score: B Score: D (a) Human: What's the name of the shop? What does the shop sell? mPLUG-DocOwl: The shop is called the Scrub Shop, and it sells medical uniforms. Mini-GPT4: The name of the shop is Scrub Shop. The shop sells various types of clothing such as dresses, tops, pants, and accessories. Score: A Score: B (b) Figure 5: Qualitative comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc. Part one. documents and distinguishing company and person names. Case (f) shows that mPLUG-DocOwl can not only recognize small and blurry text but also perform simple calculations following the user intent. LLMDoc Results Figure 5 and Figure 6 present the comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc. Figure 5 (a) requires models to convert a table into JSON format. Our mPLUG-DocOwl correctly understands the instruction and return a string in JSON format, but misses the last row. Mini-GPT4 fails to comprehend the instruction and doesn’t understand the content within the table. In Figure 5 (b), both mPLUG-DocOwl and Mini-GPT4 correctly recognize the name of the shop. However, Mini-GPT4 overlooks a smaller sign indicating clothes in this shop are medical",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 3,
+          "mode": "hybrid",
+          "score": 0.029709507042253523,
+          "bm25_score": 15.394060935097736,
+          "cosine_similarity": 0.6340839862823486,
+          "bm25_rank": 4,
+          "dense_rank": 11,
+          "adjusted_rank_score": 0.029709507042253523
+        },
+        {
+          "chunk_id": "P019_V2_C00014",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "3.1 Model Architecture",
+          "page": 5,
+          "text": "Document Parsing VQA Table Parsing LLM Chart Parsing H-Reducer LLM Information Extraction H-Reducer Image Captioning ViT Natural Image Parsing Multi-grained Text Localization ViT Natural Language Inference Stage 1: Unified Structure Learning Stage 2: Multi-task Tuning (a) Twitter. According to the image, there are 560 million and 70 million active users for Twitter and Pinterest. Thus, Twitter has more active users. MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion. In this work, we design a more appropriate vision-to-text module for Visual Document Understanding, namely H-Reducer, which not only",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 4,
+          "mode": "hybrid",
+          "score": 0.029551337359792925,
+          "bm25_score": 18.698631084506914,
+          "cosine_similarity": 0.6147012114524841,
+          "bm25_rank": 1,
+          "dense_rank": 16,
+          "adjusted_rank_score": 0.029551337359792925
+        },
+        {
+          "chunk_id": "P018_V2_C00022",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "4.3 Qualitative Analysis",
+          "page": 7,
+          "text": "to comprehend the instruction and doesn’t understand the content within the table. In Figure 5 (b), both mPLUG-DocOwl and Mini-GPT4 correctly recognize the name of the shop. However, Mini-GPT4 overlooks a smaller sign indicating clothes in this shop are medical uniforms. As for chart understanding in Figure 6 (c), Mini-GPT4 gives a wrong answer and redundant response, while our mPLUG-DocOwl gives a concise and correct response. In Figure 6 (d), Bernadette’s actual purpose is to confirm with Suzy if she would like to have the copy sent overnight. This not only requires the model to accurately recognize the text, but also to understand the relationships between involved persons. mPLUG-DocOwl recognizes the phrase \"request a copy of chapter,\" but misunderstands the subject and object. Mini-GPT4 only comprehends that this image is a mail scenario and provides a vague and hallucinatory response. In Figure 6 (e), mPLUG-DocOwl gives a correct summary of the two latest news but Mini-GPT4 generates news irrelevant to the webpage screenshot. 7",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 5,
+          "mode": "hybrid",
+          "score": 0.028850145288501453,
+          "bm25_score": 13.262451878868857,
+          "cosine_similarity": 0.642104983329773,
+          "bm25_rank": 13,
+          "dense_rank": 6,
+          "adjusted_rank_score": 0.028850145288501453
+        },
+        {
+          "chunk_id": "P018_V2_C00018",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "4.2 Benchmark Evaluation",
+          "page": 5,
+          "text": "Besides human evaluation, we also compare our mPLUG-DocOwl with ocr-free state-ofthe-art document understanding models on public datasets. Table 1 shows the comparison with Dessurt [Davis et al., 2022], Donut [Kim et al., 2022] and Pix2Struct [Lee et al., 2022] on DUE-Benchmark [Borchmann et al., 2021], which mainly requires the text recognition and layout understanding abilities on documents and tables. Besides, Table 2 presents the evaluation on the chart, natural image and webpage datasets, which ask stronger ability to relate visual semantics and text information. Without finetuning on each dataset, our mPLUG-DocOwl achieves comparable or even better performance. Figure 3: Human evaluation of mPLUG-DocOwl, mPLUG-Owl and MiniGPT-4 on LLMDoc. 5",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 6,
+          "mode": "hybrid",
+          "score": 0.02877846790890269,
+          "bm25_score": 14.465632526833236,
+          "cosine_similarity": 0.6349724531173706,
+          "bm25_rank": 9,
+          "dense_rank": 10,
+          "adjusted_rank_score": 0.02877846790890269
+        },
+        {
+          "chunk_id": "P018_V2_C00017",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "Experiment",
+          "page": 5,
+          "text": "the rating criteria proposed in Self-Instruct [Wang et al., 2022], we perform the human evaluation to score the model’s responses, where A > B > C > D and A represents ‘correct and satisfying response’, B means ‘acceptable response with minor imperfections’, C refers to ‘response to the instruction but has significant errors’ and D means ‘irrelevant or invalid response’. We compare mPLUG-DocOwl with other popular mult-modal large language models, including mPLUG-Owl [Ye et al., 2023] and Mini- GPT4 [Zhu et al., 2023], on LLMDoc. As shown in Figure 3, mPLUG-DocOwl achieves significantly better performance, with 37 responses being scored as “A”, demonstrating the stronger understanding ability of mPLUG- DocOwl in diverse document scenarios. Besides, it’s worth noting that all models have some responses scored as “C” or “D”, showing that instruction understanding performance in the document domain is still far from promising and needs more endeavor. 4.2",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 7,
+          "mode": "hybrid",
+          "score": 0.028373015873015873,
+          "bm25_score": 11.7338236066587,
+          "cosine_similarity": 0.6539031267166138,
+          "bm25_rank": 20,
+          "dense_rank": 3,
+          "adjusted_rank_score": 0.028373015873015873
+        },
+        {
+          "chunk_id": "P018_V2_C00020",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "4.3 Qualitative Analysis",
+          "page": 6,
+          "text": "Benchmark Results. Qualitative results on different types of images are shown in Figure 4. Crucial regions and corresponding responses are annotated with the same colors. Case (a) shows that mPLUG-DocOwl can accurately find the answer from a webpage screenshot with complex contents. Case (b) shows that mPLUG-DocOwl is even able to understand hand-drawn tables and correctly recognize handwritten fonts. In case (c), mPLUG-DocOwl can summarize key points from a chart. It successfully understands that the table is about internet usage and infers that “Never” means “Never used internet”. However, it also generates illusory outputs, such as \"in the United States\". The question in case (d) requires the model to understand the “Result” column, compare the points and return the date with the best results. Case (e) demonstrates that our model is capable of processing scanned 6",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 8,
+          "mode": "hybrid",
+          "score": 0.02832415420928403,
+          "bm25_score": 11.696291072440228,
+          "cosine_similarity": 0.6581870913505554,
+          "bm25_rank": 22,
+          "dense_rank": 2,
+          "adjusted_rank_score": 0.02832415420928403
+        },
+        {
+          "chunk_id": "P017_V2_C00039",
+          "paper_id": "P017",
+          "title": "DocLLM: A layout-aware generative language model for multimodal document understanding",
+          "section": "4.3 Downstream Evaluation",
+          "page": 9,
+          "text": "VQA, possibly due to the higher complexity of reasoning and abstraction involved in VQA datasets compared to tasks like KIE or CLS. DocLLM-1B demonstrates performance close to that of our larger model, suggesting that the smaller model can derive significant benefits from the architecture of DocLLM. In the STDD setting, our model demonstrates superior performance compared to Llama2 across four out of five datasets, and achieves the best score overall for two of them (KIE task again). DocLLM also outperforms mPLUG-DocOwl on DocVQA and both mPLUG-DocOwl and UReader on KLC, despite both baselines having been instruction-tuned on these datasets. However, it is important to note that classification accuracy is notably lower in our model. This discrepancy may stem from the fact that our model has been trained using only one classification dataset, limiting its ability to generalize effectively to new datasets. 5",
+          "source_url": "https://arxiv.org/abs/2401.00908",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "a4ed0ec31c1407707ffee631a2c49fc651d79c16e68816788db99212174f5f0b",
+          "rank": 9,
+          "mode": "hybrid",
+          "score": 0.028021349599695006,
+          "bm25_score": 11.3759528689165,
+          "cosine_similarity": 0.6659733653068542,
+          "bm25_rank": 26,
+          "dense_rank": 1,
+          "adjusted_rank_score": 0.028021349599695006
+        },
+        {
+          "chunk_id": "P019_V2_C00049",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "5.4 Text Localization Evaluation",
+          "page": 12,
+          "text": "Besides proving the effectiveness of H-Reducer through downstream text-rich image understanding performance in Table 4, we further directly compare the text localization performance after the Unified Structure Learning to validate its superiority in preserving spatial features. We build a text localization evaluation set DocLocal4K with 4,250 samples balanced on 4 granularities and covering both text recognition and text grounding tasks. The detailed statistics of DocLocal4K are shown in Table 6. Considering that document images are much more diverse and complex than other images, there are more samples in this domain than others. The IOU@0.5 is used to evaluate the text grounding performance. As for text recognition, the word, phrase, line, and block granularity is evaluated with BLEU1, BLEU2, BLEU3, and BLEU4 [33], respectively. As shown in Table 7, when trained with the same iterations, the H-Reducer achieves much better performance on both Text Recognition and Text Grounding tasks, showing that H-Reducer with the 1x4 merging shape helps the LLM better understand concrete positions in images. 5.5",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 10,
+          "mode": "hybrid",
+          "score": 0.027799227799227798,
+          "bm25_score": 14.206859281893369,
+          "cosine_similarity": 0.6247950792312622,
+          "bm25_rank": 10,
+          "dense_rank": 14,
+          "adjusted_rank_score": 0.027799227799227798
+        },
+        {
+          "chunk_id": "P019_V2_C00044",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "5.3 Ablation Study",
+          "page": 11,
+          "text": "As shown in Table 4, we further perform a comprehensive ablation study to validate the effectiveness of our H-Reducer and Unified Structure Learning. Firstly, initializing from a stronger general MLLMs brings better performance on text-rich images (r2 vs r1), showing general vision-and-language knowledge benefits visual document understanding. Tuning the visual encoder during multi-task fine-tuning significantly improves the document understanding performance (r3 vs r2). This suggests that the visual representation of document images may be the main shortcoming of MLLMs and inspires us to design Unified Structure Learning to enhance the representation ability of the visual encoder for visually situated texts and structure. Effectiveness of H-Reducer. When using the Shape-adaptive Cropping Module, the image resolution supported by the MLLM is the product of the cropping number and basic resolution of each crop. With the Abstractor as the vision-to-text module, reducing the cropping number causes an obvious performance decrease (r4 vs r3) on documents. However, with a smaller cropping number, the H-Reducer achieves better performance than the Abstractor (r5 vs r3), showing that 4482 × 9 ≈221 is an acceptable resolution for existing benchmarks and the H-Reducer is stronger on maintaining rich text information during vision-and-language feature alignment. Besides, we further compare different settings of the merging shape in the convolution layer. With the same number of merged tokens, the model with",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 11,
+          "mode": "hybrid",
+          "score": 0.027222222222222224,
+          "bm25_score": 12.577951464918332,
+          "cosine_similarity": 0.6298778057098389,
+          "bm25_rank": 15,
+          "dense_rank": 12,
+          "adjusted_rank_score": 0.027222222222222224
+        },
+        {
+          "chunk_id": "P018_V2_C00004",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "Introduction",
+          "page": 2,
+          "text": "By performing unified instruction tuning for Document Understanding upon the mPLUG-Owl [Ye et al., 2023], we further propose a modularized MLLM [Li et al., 2022, Xu et al., 2023b], namely mPLUG-DocOwl. Our approach utilizes a modularized framework similar to mPLUG-Owl [Ye et al., 2023], which incorporates a visual abstractor module to link a pre-trained LLM with a visual knowledge module, achieving the alignment of text and images. To enhance diverse document understanding capabilities, we reorganize various downstream document understanding tasks in the same form of instructions. To maintain general uni/multi-modal abilities, we also include language-only and general vision-and-language instruction datasets used by mPLUG-Owl to train the mPLUG-DocOwl. During training, both the visual knowledge module and LLM decoder are frozen, only the visual abstractor and the Low-Rank Adaption (LoRA) [Hu et al., 2022] in LLM are fine-tuned. mPLUG-DocOwl achieves ocr-free state-of-the-art performance on multiple commonly used document understanding datasets. Furthermore, our experiments on a carefully-built document instruction understanding evaluation set LLMDoc shows that mPLUG-DocOwl achieves significantly better visual text understanding performance on various domains than existing MLMMs. Our main contributions can be highlighted as follows: • We propose a modularized MLLM, mPLUG-DocOwl, which is the first one to balance language-only, general vision-and-language, and document understanding based on unified instruction tuning. • We carefully construct an instruction understanding test set with human",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 12,
+          "mode": "hybrid",
+          "score": 0.02668564312399929,
+          "bm25_score": 12.45136196253743,
+          "cosine_similarity": 0.6290007829666138,
+          "bm25_rank": 17,
+          "dense_rank": 13,
+          "adjusted_rank_score": 0.02668564312399929
+        },
+        {
+          "chunk_id": "P018_V2_C00005",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "Introduction",
+          "page": 2,
+          "text": "be highlighted as follows: • We propose a modularized MLLM, mPLUG-DocOwl, which is the first one to balance language-only, general vision-and-language, and document understanding based on unified instruction tuning. • We carefully construct an instruction understanding test set with human evaluation, dubbed LLMDoc, to assess diverse document understanding capabilities. • Empirical results demonstrate that our mPLUG-DocOwl surpasses existing methods on ocr-free document understanding, including multiple standard benchmarks and LLMDoc. 2",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 13,
+          "mode": "hybrid",
+          "score": 0.026397515527950312,
+          "bm25_score": 11.441092774336532,
+          "cosine_similarity": 0.6367738842964172,
+          "bm25_rank": 24,
+          "dense_rank": 9,
+          "adjusted_rank_score": 0.026397515527950312
+        },
+        {
+          "chunk_id": "P019_V2_C00015",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "3.1 Model Architecture",
+          "page": 5,
+          "text": "reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion. In this work, we design a more appropriate vision-to-text module for Visual Document Understanding, namely H-Reducer, which not only reduces visual sequence length but also keeps the spatial information. As shown in Fig. 3(b), the H-Reducer is comprised of a convolution layer to reduce sequence length and a fully-connected layer to project visual features to language embedding space. Since most textual information in document images is arranged from left to right, the horizontal text information is usually semantically coherent. Thus, the kernel size and stride size in the convolution layer are set as 1x4 to ensemble horizontal 4 visual features. The output channel is set equal to the input channel D. The convolution calculation is as follows: Vi = (v1 i , v2 i , ..., vL i ) (1) vj i = f(v4j−3 i , v4j−2 i , v4j−1 i , v4j i ), 1 ≤j ≤L/4, (2) V i = (v1 i , v2 i , ..., vL/4 i ), (3) where f represents the dot product with kernel weights on multiple channels. After the convolution layer, the visual features of image Ii are converted to the V i, the feature length of which is L/4. Then,",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 14,
+          "mode": "hybrid",
+          "score": 0.024827586206896554,
+          "bm25_score": 10.861343701411045,
+          "cosine_similarity": 0.6211773157119751,
+          "bm25_rank": 27,
+          "dense_rank": 15,
+          "adjusted_rank_score": 0.024827586206896554
+        },
+        {
+          "chunk_id": "P018_V2_C00025",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "Conclusion",
+          "page": 9,
+          "text": "In this work, we infuse diverse ocr-free document understanding capabilities into mPLUG-Owl by incorporating document understanding data into instruction finetuning. Experiment results demonstrate that our mPLUG-DocOwl achieves comparable or even better performance than existing OCRfree methods. Besides, benefiting from language-only and general vision-and-language instruction tuning, mPLUG-DocOwl can better comprehend user instructions and intentions, enabling more complex interactions. Moreover, human evaluation on LLMDoc reveals that mPLUG-DocOwl still struggles with document-related commonsense reasoning, mathematical calculations, and creative generation. This provides valuable insights about developing stronger document understanding abilities with the LLM in the future. 9",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 15,
+          "mode": "hybrid",
+          "score": 0.024652147610405323,
+          "bm25_score": 12.475838761050415,
+          "cosine_similarity": 0.590847909450531,
+          "bm25_rank": 16,
+          "dense_rank": 27,
+          "adjusted_rank_score": 0.024652147610405323
+        },
+        {
+          "chunk_id": "P019_V2_C00051",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "5.5 Qualitative Results",
+          "page": 13,
+          "text": "Human: What is the forecast for the increase in customs duty revenue in 2030? UReader: 90.5 (×) DocOwl 1.5: 100 (√) Human: Who did clinical research? UReader: Steve Haas / Art O‘Neal (×) DocOwl 1.5: Steve peoples (√) （a） （b） （c） Human: What is the Dept.No? UReader: 76/77-142 (×) DocOwl 1.5: 218-12 (√) （d） Human: which edition has unlimited remote desktop services and virtulization rights? UReader: Enterprise edition (×) DocOwl 1.5: Standard (×) Ground Truth: Datacenter Figure 6: Qualitative results of DocOwl 1.5 and UReader on different domains of images. Fig. 6(a) and (b), both models answer the question with texts in the image. DocOwl 1.5 can better understand the structure of two documents and give correct answers. In Fig. 6(c), due to the learning of parsing chart with Markdown codes, DocOwl 1.5 can better understand the chart and successfully correlate the x/y axis. Fig. 6(d) shows that although inconsistent with the ground truth, DocOwl 1.5 gives another correct answer with the help of stronger structure understanding on tables. Question Answering with Detailed Explanations. Fig. 7 and Fig. 8 present qualitative results of detailed explanations. Through a small amount of reasoning training, DocOwl 1.5-Chat can well inherit the reasoning ability of LLM and provide detailed explanations about the answer. However, as presented in Fig. 8(c), like most general Multimoal large",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 16,
+          "mode": "hybrid",
+          "score": 0.023735955056179776,
+          "bm25_score": 10.291363934033313,
+          "cosine_similarity": 0.6060173511505127,
+          "bm25_rank": 29,
+          "dense_rank": 20,
+          "adjusted_rank_score": 0.023735955056179776
+        },
+        {
+          "chunk_id": "P019_V2_C00003",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "Abstract",
+          "page": 2,
+          "text": "(b) which edition has unlimited remote desktop services and virtulization rights? Datacenter (c) What is the title of the paper in the website? Balance Control in Obese Subjects during Quiet Stance: A state-of-the Art. (a) What is the assigned response code? W24 (e) What is the forecast for the increase in customs duty revenue in 2030? 100 (d) What percentage of teenagers from the age group 12-17 didn't use the Internet? 5% (f) What is the percentage of Iraqi dependents citizen? 0.19. Figure 2: Illustrations of the importance of structure information in Visual Document Understanding on documents (a), tables (b), webpages (c), infographics (d), and charts (e-f). training set DocStruct4M to support structure learning. Finally, we construct a small but high-quality reasoning tuning dataset DocReason25K to trigger the detailed explanation ability in the document domain. Our model DocOwl 1.5 achieves state-of-the-art performance on 10 visual document understanding benchmarks, improving the SOTA performance of MLLMs with a 7B LLM by more than 10 points in 5/10 benchmarks. Our codes, models, and datasets are publicly available at https://github.com/X-PLUG/mPLUG-DocOwl/tree/main/DocOwl1.5. 1",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 17,
+          "mode": "hybrid",
+          "score": 0.023709315375982042,
+          "bm25_score": 10.786749660693577,
+          "cosine_similarity": 0.6028546094894409,
+          "bm25_rank": 28,
+          "dense_rank": 21,
+          "adjusted_rank_score": 0.023709315375982042
+        },
+        {
+          "chunk_id": "P018_V2_C00011",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "3.2 Instruction Tuning Data",
+          "page": 3,
+          "text": "This section introduces the composition of our instruction tuning data in detail. To ensure the versatility of mPLUG-DocOwl, we collect diverse document understanding datasets with different task formats, including Visual Question Answering (VQA) [Antol et al., 2015], Information Extraction (IE), Natural Language Inference (NLI) [Bowman et al., 2015], and Image Captioning (IC). mPLUG-Owl [Ye et al., 2023] performs instruction tuning with a unified format as \"<image>Human:{question} AI:{answer}\". In this work, we convert different document understanding tasks to the same format as mPLUG-Owl [Ye et al., 2023] by replacing the {question} and {answer} placeholders as follows. Visual Question Answering We simply use the raw question and answer as the {question} and {answer} placeholders. We collect VQA datasets on diverse domains, including ChartQA [Masry et al., 2022], DocVQA [Mathew et al., 2021], InfographicsVQA (InfoVQA) [Mathew et al., 2022], 3",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 18,
+          "mode": "hybrid",
+          "score": 0.015384615384615385,
+          "bm25_score": 9.236523966416723,
+          "cosine_similarity": 0.6439783573150635,
+          "bm25_rank": null,
+          "dense_rank": 5,
+          "adjusted_rank_score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "P019_V2_C00011",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "3 DocOwl 1.5",
+          "page": 4,
+          "text": "DocOwl 1.5 follows the typical architecture of Multimodal Large Language Models, which consists of a visual encoder, a vision-to-text module, and a large language model as the decoder. To better keep the textual and layout information in text-rich images of high resolution, we design an H-Reducer as the vision-to-text module to ensemble horizontal visual features. As shown in Fig. 3(a), to enhance the text recognition and structure understanding abilities, we first perform Unified Structure Learning with structure-aware parsing and multi-grained text localization tasks for all types of images. Then, the model is jointly tuned on multiple downstream tasks of Visual Document understanding. 3.1",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 19,
+          "mode": "hybrid",
+          "score": 0.015384615384615385,
+          "bm25_score": 15.172050542102454,
+          "cosine_similarity": 0.5729478597640991,
+          "bm25_rank": 5,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "P019_V2_C00005",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "Introduction",
+          "page": 3,
+          "text": "representations such as pie, line, and bar charts. These elements may appear in isolation or be intricately interwoven within the framework of documents and webpages, reflecting a rich diversity of informational architecture across posters, invoices, infographics, scientific reports, academic and news websites, etc. As shown in Fig. 2, besides the basic textual content, structure information also plays a big role in Visual Document Understanding [53, 18, 45, 23]. With basic abilities to understand general images and comprehend structured texts through the LLM decoder, MLLM has the potential to achieve unified structure learning on text-rich images. For better Visual Document Understanding with MLLMs, some works [55, 56, 3, 13] attempt to design text-reading tasks to strengthen the text recognition ability, but either ignore the structure comprehension or only cover limited domains of text-rich images, such as just webpages [23] or documents [13]. In this work, we first propose to perform unified structure learning on text-rich images for MLLMs across 5 domains: document, webpage, table, chart, and natural image. For better structural understanding, we first design a simple and effective vision-to-text module, namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 20,
+          "mode": "hybrid",
+          "score": 0.015151515151515152,
+          "bm25_score": 14.800119327396457,
+          "cosine_similarity": 0.5616283416748047,
+          "bm25_rank": 6,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "P018_V2_C00010",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "Architecture",
+          "page": 3,
+          "text": "The architecture of mPLUG-DocOwl is based on a popular multi-modal language model, mPLUG- Owl [Ye et al., 2023], which comprises a pre-trained visual foundation model, a visual abstractor, and a language foundation model. The visual foundation model is responsible for extracting visual features from the input images, and the visual abstractor distills these features using a set of learnable tokens. The resulting visual features are then concatenated with the word embeddings of the input sentence and fed into the language model to generate the response. This powerful architecture allows for accurate and efficient multi-modal language processing. The mPLUG-Owl [Ye et al., 2023] exhibits superficial OCR ability when presented with images containing salient text. Inspired by this, we propose to further fine-tune the model with document instruction tuning data for better document understanding performance, covering document, table, chart and natural image and webpage. During fine-tuning, we freeze the visual encoder and the language model and train the visual abstractor. We also adopt the low-rank adaptation approach (LoRA) [Hu et al., 2022] to enhance the language model’s ability. 3.2",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 21,
+          "mode": "hybrid",
+          "score": 0.014925373134328358,
+          "bm25_score": 8.785104111318656,
+          "cosine_similarity": 0.6383342742919922,
+          "bm25_rank": null,
+          "dense_rank": 7,
+          "adjusted_rank_score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "P018_V2_C00024",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "4.3 Qualitative Analysis",
+          "page": 9,
+          "text": "Human: How many different speakers appear in the picture? mPLUG-DocOwl: There are three different speakers in the picture. Human: What was the average ticket price between 2007 and 2011? mPLUG-DocOwl : 117.84 (a) (b) Figure 7: Failure cases on LLMDoc. Part one. The LLMDoc contains many challenging instruction understanding cases in the document domain. Figure 7 and Figure 8 show some wrong responses given by mPLUG-DocOwl. In Figure 7 (a), mPLUG-DocOwl only takes note of the three names in the picture, but ignores the fact that the user itself is also a speaker. In Figure 7 (b), mPLUG-DocOwl fails to perform multi-step calculations on multiple elements in the image. In Figure 8 (c), the model can understand the scene and the text in it, but fantasizes about non-existent characters. In Figure 8 (d), mPLUG-DocOwl fails to understand the instruction for writing news and only read the texts in the tablet. 5",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 22,
+          "mode": "hybrid",
+          "score": 0.014925373134328358,
+          "bm25_score": 14.71796119357942,
+          "cosine_similarity": 0.5830535888671875,
+          "bm25_rank": 7,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "P018_V2_C00019",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "4.2 Benchmark Evaluation",
+          "page": 6,
+          "text": "Human: How many commercial publishers have shown interest in using the license ? mPLUG-DocOwl: At least two commercial publishers have shown interest in using the license. (a) Human: Indicate a few pertinent items in this graphic. mPLUG-DocOwl: In 2019, 13% of the population in the United States reported that they never used the internet. (c) Human: Name the companies involved in ‘CRP agreement’? mPLUG-DocOwl: Cone-Mark & R.J. Reynolds Tobacco Co. Human: what is the second room on the list? mPLUG-DocOwl: right room (b) Human: on which date did they score the most points? mPLUG-DocOwl: October 11, 1981 (d) 1 −91% = 9% Human: What % of parents are not present at the time of game purchase or rental? mPLUG-DocOwl: 9% (e) (f) Figure 4: Qualitative results of mPLUG-DocOwl. The crucial regions and corresponding words are annotated with the same colors for clearer visualization. Wrong answers are colored red. 4.3",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 23,
+          "mode": "hybrid",
+          "score": 0.014705882352941176,
+          "bm25_score": 14.610535293563927,
+          "cosine_similarity": 0.581156849861145,
+          "bm25_rank": 8,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "P019_V2_C00054",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "Conclusion",
+          "page": 13,
+          "text": "To enhance the Visual Document Understanding performance of Multimodal Large Language Models, we first propose Unified Structure Learning across 5 domains of text-rich images, including both structure-aware parsing tasks and multi-grained text localization tasks. To better maintain structure and spatial information during vision-and-language feature alignment, we design a simple and effective vision-to-text module, named H-Reducer. It mainly utilizes a convolution layer to aggregate horizontally neighboring visual features. To support the Unified Structure Learning, we build a training dataset DocStruct4M by collecting publicly available images and carefully constructing structure-aware text sequences and multi-grained pairs of texts and bounding boxes. With Unified Structure Learning, our model DocOwl 1.5 achieves state-of-the-art OCR-free performance on 10 visual document understanding benchmarks. 13",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 24,
+          "mode": "hybrid",
+          "score": 0.014084507042253521,
+          "bm25_score": 13.825222297598257,
+          "cosine_similarity": 0.5298309922218323,
+          "bm25_rank": 11,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "P019_V2_C00033",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "3.4 Training Paradigm",
+          "page": 9,
+          "text": "As shown in Fig. 3(a), DocOwl 1.5 is trained in a two-stage framework. Considering the LLM has strong comprehension abilities for structured text [51, 61], we argue that the main limitation of MLLM in visual document understanding is the representation ability of the Visual Encoder and Vision-to-Text module for visually-situated text and structure information. Thus, during the Unified Structure Learning, we freeze the LLM parameters and tune the Visual Encoder and H-Reducer. The MAM is also optimized to help the LLM better distinguish visual features and texts parsed from the image. During the stage of Multi-task Fine-tuning, the model mainly learns how to follow the user’s instructions to give answers based on visually-situated text and structure understanding capabilities acquired in the first stage. Therefore, the Visual Encoder is frozen and other modules are tuned. 4",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 25,
+          "mode": "hybrid",
+          "score": 0.013888888888888888,
+          "bm25_score": 13.67310660996118,
+          "cosine_similarity": 0.5837438702583313,
+          "bm25_rank": 12,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.013888888888888888
+        },
+        {
+          "chunk_id": "P019_V2_C00046",
+          "paper_id": "P019",
+          "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+          "section": "5.3 Ablation Study",
+          "page": 11,
+          "text": "determining the vision-to-text module, we perform two-stage training with Unified Structure Learning. With only the structure-aware parsing tasks, there is significant improvement across different domains (r10 vs r5). This validates that finetuning the visual encoder and H-Reducer with structure-aware parsing tasks greatly helps MLLMs understand text-rich images. Further tuning the parameters of LLM brings slight improvement (r11 vs r10), suggesting that general language knowledge is not the main obstacle to visual document understanding. By replacing the learnable crop position embeddings with special textual tokens, the model achieves better performance (r12 vs r11), showing that the LLM can well understand the relative positions of multiple cropped images with just simple textual indicators. Finally, by introducing Multigrained Text Localization tasks, DocOwl 1.5 achieves the best performance, validating that correlating visually situated texts with concrete positions helps comprehend documents more accurately. 11",
+          "source_url": "https://arxiv.org/abs/2403.12895",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "345eb5ab8a3f8401ecdc928c69b0e6bda488217b0a8042cad06552fb62a7d352",
+          "rank": 26,
+          "mode": "hybrid",
+          "score": 0.013513513513513514,
+          "bm25_score": 12.767907870130099,
+          "cosine_similarity": 0.5607083439826965,
+          "bm25_rank": 14,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.013513513513513514
+        },
+        {
+          "chunk_id": "P004_V2_C00042",
+          "paper_id": "P004",
+          "title": "DocFormer: End-to-End Transformer for Document Understanding",
+          "section": "6.1. Implementation Details",
+          "page": 9,
+          "text": "We present all the hyper-parameters in Table 10 used for pre-training and ﬁne-tuning DocFormer . We ﬁne-tune on downstream tasks on the same number of epochs as prior art [56, 57, 26]: FUNSD [18], Kleister-NDA [17] datasets were ﬁne-tuned for 100 epochs. CORD [47] for 200 epochs. RVL-CDIP [20] for 30 epochs. For Key, Query 1-D relative local attention we choose a span of 8 i.e. for a particular multi-modal feature, DocFormer gives more attention 8 tokens to its left and right. Hyper-Parameter Pre-training Fine-tuning Epochs 5 varies Learning rate 5E-05 2.5E-05 Warm-up 10% iters 0 Gradient Clipping 1.0 1.0 Gradient agg. False False Optimizer AdamW[37] AdamW[37] Lower case True True Sequence length 512 512 Encoder layers 12 12 32-bit mixed precision True True Batch size 9 per GPU 4 per GPU GPU hardware A100 (40GB) V100 (16GB) Training Num. Samples 5M varies Training time 17 hours/epoch varies Table 10: Implementation Details: Hyper-parameters used for pre-training DocFormer and ﬁne-tuning for downstream tasks. Training epochs vary for down-stream tasks.",
+          "source_url": "https://arxiv.org/abs/2106.11539",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+          "rank": 27,
+          "mode": "hybrid",
+          "score": 0.012987012987012988,
+          "bm25_score": 2.25758135091749,
+          "cosine_similarity": 0.6113907098770142,
+          "bm25_rank": null,
+          "dense_rank": 17,
+          "adjusted_rank_score": 0.012987012987012988
+        },
+        {
+          "chunk_id": "P018_V2_C00009",
+          "paper_id": "P018",
+          "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+          "section": "2.2 Multimodal Large Language Model",
+          "page": 3,
+          "text": "Document Chart Human: what is the value mentioned in the CID#: AI: 736 00 00 Human: What was the busiest control point in Hong Kong in 2019? AI: Lo Wu Control Point Natural Image Human : Create a compact narrative representing the image presented. AI: Sign that says Calea Dorobantilor in blue and white Unified Instruction Tuning 🦉 Multimodal Pretraining Chart Document Table Natural Image WebPage General V&L Language-only mPLUG-DocOwl mPLUG-Owl WebPage Table Language-only Human: Could you offer me an elaborated response that demands complex reasoning and requires breaking down the problem into multiple steps AI: Yes, I can certainly fulfill your request. Please provide me with your specific question or problem that you would like me to elaborate on. Human: What will the presentation aim to encourage a discussion about AI: It will aim to encourage a discussion about open data ownership rights and the differing social Human: juan román riquelme have the same score on july 11 , 2007 november 17 2007, Yes or No? AI: Yes Figure 1: The summary of the instruction tuning paradigm of our mPLUG-DocOwl. 3 mPLUG-DocOwl 3.1",
+          "source_url": "https://arxiv.org/abs/2307.02499",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "3011336f568f2667a62496758b79e0fbf4d821cc6996f81693a3e0fb262df9f1",
+          "rank": 28,
+          "mode": "hybrid",
+          "score": 0.01282051282051282,
+          "bm25_score": 12.131838346151337,
+          "cosine_similarity": 0.5612545013427734,
+          "bm25_rank": 18,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.01282051282051282
+        },
+        {
+          "chunk_id": "P024_V2_C00007",
+          "paper_id": "P024",
+          "title": "Hierarchical multimodal transformers for Multi-Page DocVQA",
+          "section": "1. Introduction",
+          "page": 2,
+          "text": "We provide extensive experimentation to show the effectiveness of each component of our framework and explore the relation between the accuracy of the answer and the page identiﬁcation result. The dataset, baselines and Hi-VT5 model code and weights are publicly available through the DocVQA Web portal1 and GitHub project2. 1rrc.cvc.uab.es/?ch=17 2github.com/rubenpt91/MP-DocVQA-Framework",
+          "source_url": "https://arxiv.org/abs/2212.05935",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "105faf19b41a01f8215b8bbf03101590d8053c7114a021a76310d82501a49f5a",
+          "rank": 29,
+          "mode": "hybrid",
+          "score": 0.01282051282051282,
+          "bm25_score": 0.0,
+          "cosine_similarity": 0.6105419397354126,
+          "bm25_rank": null,
+          "dense_rank": 18,
+          "adjusted_rank_score": 0.01282051282051282
+        },
+        {
+          "chunk_id": "P004_V2_C00038",
+          "paper_id": "P004",
+          "title": "DocFormer: End-to-End Transformer for Document Understanding",
+          "section": "4.5. Ablation Study",
+          "page": 8,
+          "text": "(a) Ground Truth (b) Text + Spatial model [56] (c) DocFormer multi-modal Figure 5: DocFormer Qualitative Examples: From DocFormer on FUNSD test-set DocFormer 83.34 F1 vs LayoutLMv1 78.66 F1. Legend: Red: Header-label, Blue: Question, Green: Answer. Row 1: “TARGET” is a Header-label which is very visual in nature. DocFormer correctly classiﬁes it whereas a text + spatial model misses such visual cues. Row 2: This is a challenging scenario. Notice the word “Research” behind the signature. Text + spatial model gets confused and mis-classiﬁes “Research” as Header, whereas DocFormer ﬁgured out that “Research” is part of “Marketing Research Director” in spite of visual occlusions. Row 3: Notice “Approvals” is partially hidden behind DATE. In spite of that DocFormer correctly labelled “APPROVALS” as Question, where as text+spatial model incorrectly labels it as Header. Best viewed in color and digitally. Snippets are from FUNSD ﬁle 86079776 9777, 89856243, and 87125460. performance. The contribution also seem to vary depending on the nature of the downstream task. Pre-training task FUNSD (F1) CORD (F1) DocFormer + MLM 72.40 90.58 DocFormer + MM-MLM 73.91 (+1.51) 90.98 (+0.4) + Learn to Reconstruct (LTR) 74.68 (+0.77) 92.61 (+1.63) + Text describes Image (TDI) 76.90 (+2.23) 93.36 (+0.75) ﬁnal (DocFormer ) 76.90 93.36 Table 8: Ablation on pre-training tasks: We show the impact of various pre-training tasks on two",
+          "source_url": "https://arxiv.org/abs/2106.11539",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "a317f4ec45c34274831691326b84d8b3916563a9226e90178420815a71e3d02d",
+          "rank": 30,
+          "mode": "hybrid",
+          "score": 0.012658227848101266,
+          "bm25_score": 2.120099466140733,
+          "cosine_similarity": 0.609080970287323,
+          "bm25_rank": null,
+          "dense_rank": 19,
+          "adjusted_rank_score": 0.012658227848101266
+        }
+      ]
+    }
+  ],
+  "candidate_units": [
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00014",
+      "section": "3.1 Model Architecture",
+      "page": 5,
+      "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+      "start_char": 420,
+      "end_char": 872,
+      "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+      "evidence_id": "P019_E01"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00014",
+      "section": "3.1 Model Architecture",
+      "page": 5,
+      "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+      "start_char": 778,
+      "end_char": 1266,
+      "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+      "evidence_id": "P019_E02"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00037",
+      "section": "5.1 Implementation Details",
+      "page": 9,
+      "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+      "start_char": 0,
+      "end_char": 319,
+      "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+      "evidence_id": "P019_E03"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00037",
+      "section": "5.1 Implementation Details",
+      "page": 9,
+      "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+      "start_char": 192,
+      "end_char": 430,
+      "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+      "evidence_id": "P019_E04"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00037",
+      "section": "5.1 Implementation Details",
+      "page": 9,
+      "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+      "start_char": 320,
+      "end_char": 551,
+      "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+      "evidence_id": "P019_E05"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00006",
+      "section": "Introduction",
+      "page": 3,
+      "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+      "start_char": 0,
+      "end_char": 265,
+      "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+      "evidence_id": "P019_E06"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00006",
+      "section": "Introduction",
+      "page": 3,
+      "text": "Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images.",
+      "start_char": 18,
+      "end_char": 444,
+      "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+      "evidence_id": "P019_E07"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00006",
+      "section": "Introduction",
+      "page": 3,
+      "text": "To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+      "start_char": 1146,
+      "end_char": 1540,
+      "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+      "evidence_id": "P019_E08"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Human: Convert each row of the table into json format. mPLUG-DocOwl: {\"Game\":1,\"Date\":1,\"Location\":\"Redland Field\",\"Time\":1:42,\"Attendance\":30,511,\"Ga me\":2,\"Date\":2,\"Location\":\"Redland Field\",\"Time\":1:42,\"Attendance\":29,698,\"Ga me\":3,\"Date\":3,\"Location\":\"Comiskey Park (I)\",\"Time\":1:30,\"Attendance\":34,363,\"Game \":4,\"Date\":4,\"Location\":\"Comiskey Park (I)\",\"Time\":1:37,\"Attendance\":34,379,\"Game \":5,\"Date\":6,\"Location\":\"Redland Field\",\"Time\":1:45,\"Attendance\":32,006,\"Ga me\":6,\"Date\":7,\"Location\":\"Redland Field\",\"Time\":2:06,\"Attendance\":13,923,\"Ga me\":7,\"Date\":8,\"Location\":\"Redland Field\",\"Time\":1:47,\"Attendance\":32,930} Mini-GPT4: | Date | Time | Score: B Score: D (a) Human: What's the name of the shop? What does the shop sell? mPLUG-DocOwl: The shop is called the Scrub Shop, and it sells medical uniforms.",
+      "start_char": 0,
+      "end_char": 813,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E01"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "The shop sells various types of clothing such as dresses, tops, pants, and accessories. Score: A Score: B (b) Figure 5: Qualitative comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc.",
+      "start_char": 861,
+      "end_char": 1049,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E02"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Score: A Score: B (b) Figure 5: Qualitative comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc. Part one. documents and distinguishing company and person names.",
+      "start_char": 949,
+      "end_char": 1114,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E03"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Case (f) shows that mPLUG-DocOwl can not only recognize small and blurry text but also perform simple calculations following the user intent. LLMDoc Results Figure 5 and Figure 6 present the comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc.",
+      "start_char": 1115,
+      "end_char": 1362,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E04"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "LLMDoc Results Figure 5 and Figure 6 present the comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc. Figure 5 (a) requires models to convert a table into JSON format.",
+      "start_char": 1257,
+      "end_char": 1428,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E05"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Figure 5 (a) requires models to convert a table into JSON format. Our mPLUG-DocOwl correctly understands the instruction and return a string in JSON format, but misses the last row.",
+      "start_char": 1363,
+      "end_char": 1544,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E06"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Mini-GPT4 fails to comprehend the instruction and doesn’t understand the content within the table. In Figure 5 (b), both mPLUG-DocOwl and Mini-GPT4 correctly recognize the name of the shop.",
+      "start_char": 1545,
+      "end_char": 1734,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E07"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "In Figure 5 (b), both mPLUG-DocOwl and Mini-GPT4 correctly recognize the name of the shop. However, Mini-GPT4 overlooks a smaller sign indicating clothes in this shop are medical",
+      "start_char": 1644,
+      "end_char": 1822,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E08"
+    }
+  ],
+  "selected_units": [
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00014",
+      "section": "3.1 Model Architecture",
+      "page": 5,
+      "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+      "start_char": 420,
+      "end_char": 872,
+      "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+      "evidence_id": "P019_E01"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00014",
+      "section": "3.1 Model Architecture",
+      "page": 5,
+      "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+      "start_char": 778,
+      "end_char": 1266,
+      "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+      "evidence_id": "P019_E02"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00037",
+      "section": "5.1 Implementation Details",
+      "page": 9,
+      "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+      "start_char": 0,
+      "end_char": 319,
+      "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+      "evidence_id": "P019_E03"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00037",
+      "section": "5.1 Implementation Details",
+      "page": 9,
+      "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+      "start_char": 192,
+      "end_char": 430,
+      "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+      "evidence_id": "P019_E04"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00037",
+      "section": "5.1 Implementation Details",
+      "page": 9,
+      "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+      "start_char": 320,
+      "end_char": 551,
+      "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+      "evidence_id": "P019_E05"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00006",
+      "section": "Introduction",
+      "page": 3,
+      "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+      "start_char": 0,
+      "end_char": 265,
+      "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+      "evidence_id": "P019_E06"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00006",
+      "section": "Introduction",
+      "page": 3,
+      "text": "Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images.",
+      "start_char": 18,
+      "end_char": 444,
+      "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+      "evidence_id": "P019_E07"
+    },
+    {
+      "paper_id": "P019",
+      "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+      "chunk_id": "P019_V2_C00006",
+      "section": "Introduction",
+      "page": 3,
+      "text": "To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+      "start_char": 1146,
+      "end_char": 1540,
+      "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+      "evidence_id": "P019_E08"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Human: Convert each row of the table into json format. mPLUG-DocOwl: {\"Game\":1,\"Date\":1,\"Location\":\"Redland Field\",\"Time\":1:42,\"Attendance\":30,511,\"Ga me\":2,\"Date\":2,\"Location\":\"Redland Field\",\"Time\":1:42,\"Attendance\":29,698,\"Ga me\":3,\"Date\":3,\"Location\":\"Comiskey Park (I)\",\"Time\":1:30,\"Attendance\":34,363,\"Game \":4,\"Date\":4,\"Location\":\"Comiskey Park (I)\",\"Time\":1:37,\"Attendance\":34,379,\"Game \":5,\"Date\":6,\"Location\":\"Redland Field\",\"Time\":1:45,\"Attendance\":32,006,\"Ga me\":6,\"Date\":7,\"Location\":\"Redland Field\",\"Time\":2:06,\"Attendance\":13,923,\"Ga me\":7,\"Date\":8,\"Location\":\"Redland Field\",\"Time\":1:47,\"Attendance\":32,930} Mini-GPT4: | Date | Time | Score: B Score: D (a) Human: What's the name of the shop? What does the shop sell? mPLUG-DocOwl: The shop is called the Scrub Shop, and it sells medical uniforms.",
+      "start_char": 0,
+      "end_char": 813,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E01"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "The shop sells various types of clothing such as dresses, tops, pants, and accessories. Score: A Score: B (b) Figure 5: Qualitative comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc.",
+      "start_char": 861,
+      "end_char": 1049,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E02"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Score: A Score: B (b) Figure 5: Qualitative comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc. Part one. documents and distinguishing company and person names.",
+      "start_char": 949,
+      "end_char": 1114,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E03"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Case (f) shows that mPLUG-DocOwl can not only recognize small and blurry text but also perform simple calculations following the user intent. LLMDoc Results Figure 5 and Figure 6 present the comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc.",
+      "start_char": 1115,
+      "end_char": 1362,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E04"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "LLMDoc Results Figure 5 and Figure 6 present the comparison between mPLUG-DocOwl and Mini-GPT4 on LLMDoc. Figure 5 (a) requires models to convert a table into JSON format.",
+      "start_char": 1257,
+      "end_char": 1428,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E05"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Figure 5 (a) requires models to convert a table into JSON format. Our mPLUG-DocOwl correctly understands the instruction and return a string in JSON format, but misses the last row.",
+      "start_char": 1363,
+      "end_char": 1544,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E06"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "Mini-GPT4 fails to comprehend the instruction and doesn’t understand the content within the table. In Figure 5 (b), both mPLUG-DocOwl and Mini-GPT4 correctly recognize the name of the shop.",
+      "start_char": 1545,
+      "end_char": 1734,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E07"
+    },
+    {
+      "paper_id": "P018",
+      "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+      "chunk_id": "P018_V2_C00021",
+      "section": "4.3 Qualitative Analysis",
+      "page": 7,
+      "text": "In Figure 5 (b), both mPLUG-DocOwl and Mini-GPT4 correctly recognize the name of the shop. However, Mini-GPT4 overlooks a smaller sign indicating clothes in this shop are medical",
+      "start_char": 1644,
+      "end_char": 1822,
+      "source_chunk_sha256": "83c68eb1c63fe5b57adad14e3344aaade102fc326d5477e29f7f0a55ab1df48f",
+      "evidence_id": "P018_E08"
+    }
+  ],
+  "attempts": [
+    {
+      "raw_generation": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+      "input_tokens": 949,
+      "output_tokens": 34,
+      "hit_token_cap": false,
+      "generation_seconds": 1.752,
+      "prompt_sha256": "329ebe30b9024716dca85824ad2c759f0a1460c1c5adb1f75cbb3fee9e482f94",
+      "paper_id": "P019",
+      "attempt": 1,
+      "checks": [
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+              "start_char": 192,
+              "end_char": 430,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00022933597210794687,
+            "entailment": 0.0007905661477707326,
+            "neutral": 0.9989799857139587
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+              "start_char": 320,
+              "end_char": 551,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00019515982421580702,
+            "entailment": 0.00028816747362725437,
+            "neutral": 0.9995167255401611
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+              "start_char": 0,
+              "end_char": 265,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images.",
+              "start_char": 18,
+              "end_char": 444,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+              "start_char": 1146,
+              "end_char": 1540,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E02"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+              "start_char": 192,
+              "end_char": 430,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0005733338184654713,
+            "entailment": 0.0019285437883809209,
+            "neutral": 0.997498095035553
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+              "start_char": 320,
+              "end_char": 551,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00024170159304048866,
+            "entailment": 0.00034580117790028453,
+            "neutral": 0.9994125366210938
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+              "start_char": 0,
+              "end_char": 265,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images.",
+              "start_char": 18,
+              "end_char": 444,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E01",
+            "P019_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "MAM Large Language Model 𝑇\" 𝑇! 𝑇# 𝑇$ 𝑇% 𝑇& 𝑇' 𝑋 H-Reducer <row2-col3> <row2-col2> <row2-col1> <row1-col3> <row1-col2> <row1-col1> <global-img> Convolution #𝑉! #𝑉\" #𝑉# #𝑉$ #𝑉% #𝑉& #𝑉' H-Reducer (1x4) 𝑉! 𝑉\" 𝑉# 𝑉$ 𝑉% 𝑉& 𝑉' Visual Encoder FC flatten 𝐼! 𝐼\" 𝐼# 𝐼$ 𝐼% 𝐼& 𝐼' Shape-Adaptive Cropping Module $𝑉( 𝑉( #𝑉( Who has more active users, Pinterest or Twitter? (b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5.",
+              "start_char": 420,
+              "end_char": 872,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E01"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+              "start_char": 1146,
+              "end_char": 1540,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02",
+            "P019_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02",
+            "P019_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+              "start_char": 192,
+              "end_char": 430,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0017122618155553937,
+            "entailment": 0.01677934266626835,
+            "neutral": 0.9815084338188171
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02",
+            "P019_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+              "start_char": 320,
+              "end_char": 551,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0016092861769720912,
+            "entailment": 0.02524963580071926,
+            "neutral": 0.9731411337852478
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02",
+            "P019_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+              "start_char": 0,
+              "end_char": 265,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02",
+            "P019_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images.",
+              "start_char": 18,
+              "end_char": 444,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E02",
+            "P019_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00014",
+              "section": "3.1 Model Architecture",
+              "page": 5,
+              "text": "(b) Figure 3: The two-stage training framework (a) and overall architecture (b) of DocOwl 1.5. The global image and cropped images are processed independently by the Visual Encoder and H-Reducer. <rowx-coly> is the special textual token to indicate that the position of the cropped image in the original image is the xth row and yth column. could greatly reduce the length of the visual sequence to the number of learnable queries, but may lose spatial information during semantic fusion.",
+              "start_char": 778,
+              "end_char": 1266,
+              "source_chunk_sha256": "f4445d1defac28b2ba0d8fb0db0bb9c704f7c014246edb2475ea4f804532e2fe",
+              "evidence_id": "P019_E02"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+              "start_char": 1146,
+              "end_char": 1540,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E03",
+            "P019_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+              "start_char": 192,
+              "end_char": 430,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0001197821184177883,
+            "entailment": 0.0008671797695569694,
+            "neutral": 0.9990129470825195
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E03",
+            "P019_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+              "start_char": 320,
+              "end_char": 551,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0002858159423340112,
+            "entailment": 0.000547757197637111,
+            "neutral": 0.9991663694381714
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E03",
+            "P019_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+              "start_char": 0,
+              "end_char": 265,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E03",
+            "P019_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships. Compared with V2T modules with only linear layers [27, 26], it produces much fewer visual features, which is more efficient for LLM to understand high-resolution document images.",
+              "start_char": 18,
+              "end_char": 444,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E03",
+            "P019_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "DocOwl 1.5 is initialized from mPLUG-Owl2 [58], which utilizes the ViT/L-14 [12] as the Visual Encoder and a 7B Large Langauge Model with the Modality Adaptive Module as the language decoder. According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448.",
+              "start_char": 0,
+              "end_char": 319,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E03"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "To support unified structure learning, based on publicly available datasets, we carefully build a comprehensive training set DocStruct4M by constructing structure-aware sequences and multi-grained pairs of text and bounding boxes. The DocOwl 1.5 is trained in a two-stage framework, starting with the Unified Structure Learning and then followed by the Multi-task Tuning among downstream tasks.",
+              "start_char": 1146,
+              "end_char": 1540,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "claim_number_absent_from_evidence"
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E04",
+            "P019_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+              "start_char": 192,
+              "end_char": 430,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E04"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer. The model is trained with 12,000 iterations on DocStruct4M, with the learning rate and batch size set as 1e-4 and 1,024.",
+              "start_char": 320,
+              "end_char": 551,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00022114771127235144,
+            "entailment": 0.000937244447413832,
+            "neutral": 0.9988417029380798
+          }
+        },
+        {
+          "claim": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+          "evidence_ids": [
+            "P019_E04",
+            "P019_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00037",
+              "section": "5.1 Implementation Details",
+              "page": 9,
+              "text": "According to the aspect ratio and resolution, each image is cropped into up to 9 sub-images with a fixed resolution of 448x448. Each sub-image is encoded to 1,024 features by the ViT/L-14 and then reduced to 256 features by the H-Reducer.",
+              "start_char": 192,
+              "end_char": 430,
+              "source_chunk_sha256": "7b2affab26bf456d2707e695caa99afddfa333d930be4b8b13a3675b7008f2a1",
+              "evidence_id": "P019_E04"
+            },
+            {
+              "paper_id": "P019",
+              "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+              "chunk_id": "P019_V2_C00006",
+              "section": "Introduction",
+              "page": 3,
+              "text": "namely H-Reducer. Unlike the Resampler [1] or Q-former [24] which fuses visual features with learnable queries but affects spatial information, the H-Reducer accumulates neighborhood visual features through convolution to keep the relative positional relationships.",
+              "start_char": 0,
+              "end_char": 265,
+              "source_chunk_sha256": "5a700c92db6bb33221adb0ae4b9201c2aa8b9ccd05f34f0016e7b32a1ad8cf7a",
+              "evidence_id": "P019_E06"
+            }
+          ],
+          "accepted": true,
+          "reason": "nli_pass",
+          "scores": {
+            "contradiction": 9.21567771001719e-05,
+            "entailment": 0.9969486594200134,
+            "neutral": 0.002959177130833268
+          }
+        }
+      ],
+      "status": "accepted"
+    },
+    {
+      "raw_generation": "INSUFFICIENT_EVIDENCE",
+      "input_tokens": 812,
+      "output_tokens": 7,
+      "hit_token_cap": false,
+      "generation_seconds": 0.583,
+      "prompt_sha256": "61f443c30916ae34ddeb57712b3280d8eb6dbc7d775be56cb4be8456dd9e8c0a",
+      "paper_id": "P018",
+      "attempt": 1,
+      "checks": [],
+      "status": "model_abstained"
+    }
+  ],
+  "claims": [
+    {
+      "text": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact.",
+      "evidence_ids": [
+        "P019_E04",
+        "P019_E06"
+      ]
+    }
+  ],
+  "human_verified": false,
+  "section_labels_reviewed": false,
+  "automated_support_check_passed": true,
+  "status": "answered",
+  "reason": "automatic_support_checks_passed",
+  "answer": "The H-Reducer plays a role in reducing the number of visual features from 1,024 to 256 while keeping relative positional relationships intact. [P019, 5.1 Implementation Details, p. 9; P019_V2_C00037] [P019, Introduction, p. 3; P019_V2_C00006]",
+  "elapsed_seconds": 2.786,
+  "question_id": "Q19"
+}

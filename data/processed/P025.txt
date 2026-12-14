@@ -1,0 +1,700 @@
+
+=== PAGE 1 ===
+FUNSD: A Dataset for Form Understanding
+in Noisy Scanned Documents
+
+Jean-Philippe Thiran
+Swiss Federal Institute of Technology
+Signal Processing Laboratory 5
+Lausanne, Switzerland
+jean-philippe.thiran@epﬂ.ch
+
+Hazım Kemal Ekenel
+Istanbul Technical University
+Department of Computer Engineering
+Istanbul, Turkey
+ekenel@itu.edu.tr
+
+Guillaume Jaume
+Swiss Federal Institute of Technology
+Signal Processing Laboratory 5
+Lausanne, Switzerland
+guillaume.jaume@epﬂ.ch
+
+arXiv:1905.13538v2  [cs.IR]  29 Oct 2019
+
+Abstract—We present a new dataset for form understanding
+in noisy scanned documents (FUNSD) that aims at extracting
+and structuring the textual content of forms. The dataset
+comprises 199 real, fully annotated, scanned forms. The doc-
+uments are noisy and vary widely in appearance, making
+form understanding (FoUn) a challenging task. The proposed
+dataset can be used for various tasks, including text detection,
+optical character recognition, spatial layout analysis, and entity
+labeling/linking. To the best of our knowledge, this is the ﬁrst
+publicly available dataset with comprehensive annotations to
+address FoUn task. We also present a set of baselines and
+introduce metrics to evaluate performance on the FUNSD
+dataset, which can be downloaded at https://guillaumejaume.
+github.io/FUNSD/.
+
+Keywords-Text detection; Optical Character Recognition;
+Form Understanding; Spatial Layout Analysis
+
+I. INTRODUCTION
+
+Forms are a common way to collect data. They are used
+in various ﬁelds, from medical reports to administrative
+data collection. We deﬁne form understanding (FoUn) as
+the task of automatically extracting and structuring written
+information in a form. FoUn is based on text detection and
+recognition. Firstly, it analyzes the spatial layout and written
+information to identify the questions, answers, and headers
+present in the form. Secondly, it aims to understand how
+the extracted entities are interlinked. Here, we introduce the
+FUNSD dataset, a dataset for form understanding in noisy
+scanned documents. To the best of our knowledge, FUNSD
+is the ﬁrst publicly available dataset that addresses FoUn
+task. The FUNSD dataset contains 199 fully annotated forms
+that vary widely with regard to their structure and appear-
+ance. The forms come from different ﬁelds, e.g., marketing,
+advertising, and scientiﬁc reports. They are all one-page
+forms rendered in a rasterized format with low resolution
+and corrupted by real noise. The forms were annotated in
+a bottom-up approach, allowing the FUNSD dataset to be
+used for various document-understanding tasks including
+text detection, text recognition, spatial layout understanding,
+and question-answer pair extraction.
+Extracting information from scanned documents is not a
+new task. For instance, previous work focused on digitizing
+
+the contents of documents into a machine-readable format
+using optical character recognition (OCR). See [1], [2] for
+reviews of current OCR systems. Existing datasets include
+the ICDAR Robust Reading Competitions 2011, 2013, 2015,
+and 20171. Another task of information extraction from
+documents is layout analysis that attempts to extract the
+content of a document and restore its structure by analyzing
+its spatial arrangement. Applications of layout analysis range
+from text and non-text separation to full text segmentation
+of complex layouts [3]–[7].
+An application closely related to FoUn is table under-
+standing [8], [9]. In this case, the goal is to retrieve the
+key-value pairs that map headers from a table to the value
+represented by a cell. However, the tabular structure is rather
+rigid and is far from being as generic as the representation
+of forms.
+Commercial solutions such as ABBYY2, Nuance3 or
+Datacap4 allow information extraction from user-deﬁned
+areas in speciﬁc pages of documents, including forms. This
+requires manual annotation of zones where an answer is
+expected to appear. However, these solutions do not scale
+well as the number of templates increases. On the contrary,
+the FUNSD dataset was created to build template-agnostic
+representations of forms. Moreover, FoUn goes beyond the
+aforementioned approaches and aims to extract structured
+information in a semantically meaningful way so that, for
+instance, it can be stored in a database, which in turn can
+be used for data analysis.
+Our contributions can be summarized as follows:
+
+• We formalize form understanding as a series of deﬁned
+tasks. From an image of a form, we deﬁne a pipeline to
+structure the textual content as a list of labeled semantic
+entities that are interlinked.
+
+• We provide access to the FUNSD dataset, a document
+understanding dataset for text detection, OCR, spatial
+
+1http://rrc.cvc.uab.es/?ch=1&com=introduction#
+2https://www.abbyy.com/
+3https://www.nuance.com/print-capture-and-pdf-solutions.html
+4https://www.ibm.com/ch-fr/marketplace/document-capture-and-imaging
+
+=== PAGE 2 ===
+layout analysis, and entity linking in noisy scanned
+forms.
+
+• We build a set of baselines that deﬁne the current state-
+of-the-art results for the FUNSD dataset.
+
+• We propose a set of metrics to evaluate the form
+understanding pipeline.
+
+II. DATASET DESCRIPTION
+
+A. A subset of the RVL-CDIP dataset
+
+To ensure that real data are used, featuring highly varying
+form structures and realistic noise, we used a subset of the
+RVL-CDIP dataset5 [10]. The RVL-CDIP dataset is com-
+posed of 400, 000 grayscale images of various documents
+from the 1980s–1990s. Each image is labeled by its type,
+e.g., letter, email, magazine, form. The documents have a
+low resolution of around 100 dpi. The images are also of low
+quality with various types of noise added by successive scan-
+ning and printing procedures. To build the FUNSD dataset,
+we manually checked the 25, 000 images from the form cat-
+egory. We discarded unreadable and similar forms, resulting
+in 3, 200 eligible documents, out of which we randomly
+sampled 199 to annotate. Note that the RVL-CDIP dataset is
+a subset of the Truth Tobacco Industry Document6 (TTID),
+an archive collection of scientiﬁc research, marketing, and
+advertising documents of the largest US tobacco ﬁrms. The
+TTID archive aims to advance information retrieval research.
+
+B. Annotation procedure
+
+The annotations used for text detection were performed
+by Figure8 mechanical turks7. The remaining tasks were
+annotated using an annotation tool speciﬁcally designed
+for form understanding. The annotation tool is based on
+GuiZero8, a high-level library based on tkinter9.
+
+C. Dataset structure and format
+
+Each form is encoded in a JSON ﬁle. We represent a form
+as a list of semantic entities that are interlinked. A semantic
+entity represents a group of words that belong together from
+a semantic and spatial standpoint. Each semantic entity is de-
+scribed by a unique identiﬁer, a label (i.e., question, answer,
+header or other), a bounding box, a list of links with other
+entities, and a list of words. Each word is represented by its
+textual content and its bounding box. All the bounding boxes
+are represented by their coordinates following the schema
+box = [xleft, ytop, xright, ybottom]. The links are directed
+and formatted as [idfrom, idto], where id represents the
+semantic entity identiﬁer. The dataset statistics are shown in
+Table I. Even with a limited number of annotated documents,
+we obtain a large number of word-level annotations (> 30k)
+
+5https://www.cs.cmu.edu/ aharley/rvl-cdip/
+6https://www.industrydocuments.ucsf.edu/tobacco/
+7https://www.ﬁgure-eight.com/
+8https://lawsie.github.io/guizero/
+9http://tkinter.fdex.eu/
+
+Listing 1: Example of ground-truth format.
+
+{
+
+"form": [
+
+{
+
+"id": 0,
+"text": "Registration No.",
+"box": [94,169,191,186],
+"linking": [
+
+[0,1]
+],
+"label": "question",
+"words": [
+
+{
+
+"text": "Registration",
+"box": [94,169,168,186]
+},
+{
+
+"text": "No.",
+"box": [170,169,191,183]
+}
+]
+},
+{
+
+"id": 1,
+"text": "533",
+"box": [209,169,236,182],
+"label": "answer",
+"words": [
+
+{
+
+"box": [209,169,236,182],
+"text": "533"
+}
+],
+"linking": [
+
+[0,1]
+]
+}
+]
+}
+
+and entities (≈10k), making this dataset suitable for deep
+learning applications. The semantic entity class distribution
+is shown in Table II. Naturally, the most common classes
+are questions and answers.
+
+Table I: Dataset statistics.
+
+Split
+Forms
+Words
+Entities
+Relations
+Training
+149
+22, 512
+7, 411
+4, 236
+Testing
+50
+8, 973
+2, 332
+1, 076
+
+Table II: Class distribution of the semantic entities.
+
+Split
+Header
+Question
+Answer
+Other
+Total
+Training
+441
+3, 266
+2, 802
+902
+7, 411
+Testing
+122
+1, 077
+821
+312
+2, 332
+
+An example of a ground-truth ﬁle is shown in Listing 1.
+The corresponding sub-part of the original form is shown
+in Figure 1. In this example, we have two semantic entities,
+“Registration No.”, which is tagged as a question and “533”,
+which is tagged as an answer. There is a link from the ﬁrst
+semantic entity to the second one, resulting in a question–
+answer pair.
+
+=== PAGE 3 ===
+Figure 1: Screenshot of a form from the FUNSD dataset.
+
+D. Limitations of the FUNSD dataset
+
+The main difﬁculty when building a dataset for form
+understanding applications is to ensure that the annotated
+corpus contains enough variability. Indeed, the visual repre-
+sentation of a form can vary drastically from one industry to
+another (e.g., a medical report vs a tax form). The range of
+variability comes mostly from the fact that there is no exact
+deﬁnition of what a form is or how we should represent
+it. In the FUNSD dataset, we attenuate this problem by
+selecting forms from different ﬁelds (marketing, science,
+advertisement, etc.). Nevertheless, we cannot ensure that
+we have captured enough examples to create a generic
+and generalizable form understanding application. Another
+limitation is that most of the textual content is machine-
+written. In many real-life scenarios, we expect to encounter
+handwritten text as well. Note that we still observe handwrit-
+ten content in some of the forms, especially for signatures
+and dates.
+
+III. BASELINES AND METRICS
+
+We present baseline results for text detection, text recog-
+nition, and form understanding on the FUNSD dataset.
+
+A. Text detection
+
+We test text detection at the word level. State-of-the-art
+algorithms follow a data-driven approach. Usually, CNN-
+feature maps are extracted using a deep neural network. The
+network then predicts heat maps that represent the probabil-
+ity of whether a given pixel is part of a text and combines
+these heat maps with bounding box proposals [11]–[14].
+Text detection on the FUNSD dataset was tested with
+four baselines: Tesseract [15], EAST [11]10, Google Vision
+API11, and a Faster R-CNN architecture [16]. Tesseract,
+EAST, and Google Vision are tested without retraining
+on the FUNSD training set. As EAST and Google Vision
+output their predictions as quadrangles (i.e., four vertices that
+deﬁne a polygon), and the FUNSD dataset is annotated with
+rectangles, we transform each quadrangle into a rectangle
+by constructing the smallest rectangle that contains the four
+quadrangle vertices. The Faster R-CNN baseline is based on
+a PyTorch implementation12 that was retrained speciﬁcally
+for this task. We used a network pretrained on ImageNet
+with a ResNet-101 architecture [17]. We used anchors of
+sizes (16, 32, 64, 128, 256), strides of (4, 8, 16, 32, 64), and
+
+10https://github.com/argman/EAST
+11https://cloud.google.com/vision/docs/detecting-fulltext
+12https://github.com/facebookresearch/maskrcnn-benchmark
+
+aspect ratios of (0.5, 1.0, 2.0, 4.0, 8.0). During testing, we
+allow a maximum of 500 object detections and select all
+objects with conﬁdence detection 0.5. The learning rate was
+set to 10−3 with a weight decay of 0.0001. The batch size
+was set to 1 and the maximum number of epochs to 10
+with early stopping. For each approach, we compute the
+precision, recall, and F1 score of the FUNSD test set at
+IoU = 0.5. Results are shown in Table III.
+
+Table III: Results for word-level text detection. Precision and
+recall expressed in %.
+
+Method
+Precision
+Recall
+F1-score
+Tesseract
+45.4
+68.0
+0.54
+EAST
+51.6
+84.0
+0.64
+Google Vision
+79.8
+62.0
+0.69
+Faster R-CNN
+70.4
+84.8
+0.76
+
+Faster R-CNN baseline yields the best overall perfor-
+mance (i.e., highest F1-score). This observation is expected
+as we are speciﬁcally retraining the network for the task.
+Note that Google Vision also performs well, even without
+being retrained on the task, thus showing its generalization
+power.
+
+B. Text recognition with optical character recognition
+
+OCR engines are usually based on appearance features to
+obtain a character-level prediction that is coupled with a se-
+quence modeling network (e.g., LSTM, GRU) to extract the
+words [18]. Modern engines that also support handwritten
+text recognition usually use a connectionist temporal classiﬁ-
+cation (CTC) loss to cope with the alignment problem [18].
+Note that some novel architectures perform text detection
+and recognition in an end-to-end manner [19].
+We evaluate the relevance of the OCR output by comput-
+ing the Levenshtein similarity between the predicted word
+wp and the ground-truth word wgt:
+
+S(wp, wgt) = 1 −
+L(wp, wgt)
+max(|wp|, |wgt|)
+(1)
+
+where L(wp, wgt) is the Levenshtein distance between wp
+and wgt and |.| denotes the number of characters in a
+word. The similarity is case sensitive and takes into account
+the recognition of checkboxes (often encountered in docu-
+ments like forms). We evaluate two OCR engines for text
+recognition: Tesseract [15] and Google Vision. We evaluate
+OCR performance using two metrics, referred to as (1) text
+detection + OCR and (2) OCR. In both cases, we compute
+the Levenshtein similarity between the correctly detected
+words and the ground truth (i.e., IoU > 0.5). In the ﬁrst case,
+we normalize by the total number of ground-truth words,
+whereas in the second case, we normalize by the number
+of identiﬁed words. Note that no preprocessing is applied to
+the documents before feeding them to the OCR.
+Table IV shows that Google Vision is a strong OCR
+baseline that captures the textual content almost perfectly
+
+=== PAGE 4 ===
+Table IV: OCR results based on Levenshtein similarity.
+Results expressed in %.
+
+Method
+Text detection + OCR
+OCR
+Tesseract
+3.4
+7.3
+Google Vision
+76.4
+94.4
+
+when the words are correctly identiﬁed (≈95%). The
+Tesseract OCR engine performs poorly on the FUNSD
+dataset, which can be explained by the fact that the minimum
+quality of 300 dpi needed by Tesseract is not met in the
+FUNSD dataset.
+
+C. Form understanding
+
+We decompose the FoUn challenge into three tasks,
+namely word grouping, semantic-entity labeling, and entity
+linking.
+
+• Word grouping is the task of aggregating words that
+belong to the same semantic entity.
+
+• Semantic entity labeling is the task of assigning to
+each semantic entity a label from a set of four pre-
+deﬁned categories: question, answer, header or other.
+
+• Entity linking is the task of predicting the relations
+between semantic entities.
+Figure 2 illustrates this concept by showing the word
+grouping and labeling in a form of the FUNSD dataset.
+
+Figure 2: Example of word grouping and labeling. Questions
+are represented in blue, headers in orange, and answers in
+green.
+
+1) Word grouping: We tested the word grouping on two
+naive baselines based on textline extraction performed by
+Tesseract and Google Vision OCR engines. We propose that
+word grouping can be evaluated as a clustering problem,
+where words are the data points and clusters are the semantic
+entities. The optimal number of clusters is the number of
+semantic entities in the ground truth. All the words that
+were not recognized by the text detector (i.e., IoU < 0.5),
+
+are assigned to a new artiﬁcial cluster. We propose using
+the adjusted rand index [20] (ARI) as a metric. The ARI
+is based on the number of pairs correctly assigned to the
+same cluster adjusted to compensate for randomness. The
+results are presented in Table V. As expected, the baselines
+perform poorly as they do not take into consideration the
+spatial layout and the textual content. We foresee a need for
+learned algorithms for grouping the words in order to build
+more competitive algorithms.
+
+Table V: Baseline results for word grouping. A value of
+0 corresponds to a random assignment and 1 to a perfect
+clustering.
+
+Method
+Word grouping
+Tesseract
+0.20
+Google Vision
+0.41
+
+2) Semantic entity labeling: We propose using a simple
+learned neural baseline based on a multi-layer perceptron.
+We build input features for each semantic entity with
+
+• semantic features extracted from the pretrained lan-
+guage model BERT [21]13,
+
+• spatial features based on the bounding box coordinates
+of the semantic entity,
+
+• meta features that encode the length of the sequence.
+The resulting input feature dimension for each entity
+is 733. Each semantic entity is then independently passed
+through an MLP with two hidden layers and 500 units each
+with ReLU activation. The last layer is a softmax classiﬁer
+to derive the class label. Note that we test the algorithms by
+assuming that we know the optimal word grouping, word
+location, and textual content. In this way, we only assess the
+speciﬁc task. Results are shown in Table VI.
+
+Table VI: Baseline results for the entity labeling and linking.
+Precision and recall expressed in %.
+
+Task
+Precision
+Recall
+F1-score
+Entity labeling
+−
+−
+0.57
+Entity Linking
+2.1
+99.2
+0.04
+
+3) Entity linking: For this step, we reuse the semantic
+entity input features built for the entity labeling task. We
+approach the entity-linking task as a binary classiﬁcation
+task (i.e., to determine whether a link exists). We simply
+concatenate the feature representation of each semantic
+entity for all the possible pairs in the form. We then pass
+it through a MLP with two hidden layers and 500 hidden
+units with ReLU activation.
+The metric we used veriﬁes whether the predicted links
+exist among all the semantic entities correctly identiﬁed and
+labeled. We can then compute the precision, recall, and F1-
+score. Note that not all the semantic entities have relations
+
+13https://github.com/huggingface/pytorch-pretrained-BERT
+
+=== PAGE 5 ===
+with other semantic entities (e.g., a sentence describing
+the page number of the form or an unanswered question).
+Results are presented in Table VI. Stronger baselines should
+include the relational side of semantic entities that can
+naturally be represented as a graph.
+
+IV. CONCLUSION
+
+We introduced FUNSD, a new dataset for form under-
+standing in noisy scanned documents along with a set of
+simple baselines and metrics to evaluate form understanding.
+We believe that this work can serve as a starting point for
+progress in the ﬁeld of document understanding. Approaches
+to address form-understanding challenges include the devel-
+opment of an end-to-end deep learning pipeline that, given
+a set of words, jointly learns how to group them, assign a
+label, and build relations between them.
+
+REFERENCES
+
+[1] N. Islam, Z. Islam, and N. Noor, “A Survey on Optical
+Character Recognition System,” J. Inf. Commun. Technol.,
+2017.
+
+[2] A. P. Tafti, A. Baghaie, M. Asseﬁ, H. R. Arabnia, Z. Yu, and
+P. Peissig, “OCR as a service: an experimental evaluation
+of google docs OCR, tesseract, ABBYY ﬁnereader, and
+transym,” in Lecture Notes in Computer Science (including
+subseries Lecture Notes in Artiﬁcial Intelligence and Lecture
+Notes in Bioinformatics), vol. 10072 LNCS. Springer, Cham,
+2016, pp. 735–746.
+
+[3] C.
+Clausner,
+A.
+Antonacopoulos,
+and
+S.
+Pletschacher,
+“ICDAR2017 Competition on Recognition of Documents
+with
+Complex
+Layouts
+-
+RDCL2017,”
+in
+Proceedings
+of the International Conference on Document Analysis
+and Recognition, ICDAR, vol. 1.
+IEEE, nov 2018, pp.
+1404–1410. [Online]. Available: http://ieeexplore.ieee.org/
+document/8270160/
+
+[4] S. Eskenazi, P. Gomez-Kr¨amer, and J.-M. Ogier, “A com-
+prehensive survey of mostly textual document segmentation
+algorithms since 2008,” Pattern Recognition, vol. 64, pp. 1–
+14, apr 2017. [Online]. Available: https://www.sciencedirect.
+com/science/article/abs/pii/S0031320316303399
+
+[5] S. Mao, A. Rosenfeld, and T. Kanungo, “Document structure
+analysis
+algorithms:
+a
+literature
+survey,”
+T.
+Kanungo,
+E. H. Barney Smith, J. Hu, and P. B. Kantor, Eds., vol.
+5010.
+International Society for Optics and Photonics, jan
+2003, pp. 197–207. [Online]. Available: http://proceedings.
+spiedigitallibrary.org/proceeding.aspx?articleid=755961
+
+[6] S. Marinai, “Chapter 16 Learning Algorithms for Document
+Layout Analysis,” in Handbook of Statistics, 2013, vol. 31,
+pp. 400–419.
+
+[7] X. Yang, E. Yumer, P. Asente, M. Kraley, D. Kifer, and
+C. L. Giles, “Learning to Extract Semantic Structure from
+Documents Using Multimodal Fully Convolutional Neural
+Networks,” in 2017 IEEE Conference on Computer Vision
+and Pattern Recognition (CVPR). IEEE, jul 2017, pp. 4342–
+4351.
+
+[8] M. Y. Akpinar, E. Emekligil, and S. Arslan, “Extracting
+table data from images using optical character recognition
+text,” in 2018 26th Signal Processing and Communications
+Applications Conference (SIU).
+IEEE, may 2018, pp. 1–
+4. [Online]. Available: https://ieeexplore.ieee.org/document/
+8404746/
+
+[9] W. Farrukh, A. Foncubierta-Rodr´ıguez, A.-N. Ciubotaru,
+G. Jaume, C. Bekas, O. Goksel, and M. Gabrani, “Interpreting
+Data from Scanned Tables,” in 2017 14th IAPR International
+Conference on Document Analysis and Recognition (ICDAR),
+vol. 2.
+IEEE, nov 2017, pp. 5–6. [Online]. Available:
+http://ieeexplore.ieee.org/document/8270192/
+
+[10] A. W. Harley, A. Ufkes, and K. G. Derpanis, “Evaluation
+of deep convolutional nets for document image classiﬁcation
+and retrieval,” in Proceedings of the International Conference
+on Document Analysis and Recognition, ICDAR, vol. 2015-
+Novem, 2015, pp. 991–995.
+
+[11] X. Zhou, C. Yao, H. Wen, Y. Wang, S. Zhou, W. He, and
+J. Liang, “EAST: An Efﬁcient and Accurate Scene Text
+Detector,” in Computer Vision and Pattern Recognition, IEEE
+Conference on (CVPR), 2017, pp. 5551–5560.
+
+[12] Z. Tian and W. Huang, “Detecting Text in Natural Image with
+Connectionist Text Proposal Network,” European Conference
+on Computer Vision (ECCV), pp. 1–16.
+
+[13] Z. Huang, Z. Zhong, L. Sun, and Q. Huo, “Mask R-CNN
+with Pyramid Attention Network for Scene Text Detection,”
+2018. [Online]. Available: http://arxiv.org/abs/1811.09058
+
+[14] Y. Dai, Z. Huang, Y. Gao, Y. Xu, K. Chen, J. Guo, and
+W. Qiu, “Fused Text Segmentation Networks for Multi-
+oriented Scene Text Detection,” 2017. [Online]. Available:
+http://arxiv.org/abs/1709.03272
+
+[15] R. Smith, “An overview of the tesseract OCR engine,” in
+Proceedings of the International Conference on Document
+Analysis and Recognition, ICDAR, vol. 2, 2007, pp. 629–633.
+
+[16] S. Ren, K. He, R. Girshick, and J. Sun, “Faster R-CNN:
+Towards Real-Time Object Detection with Region Proposal
+Networks,” IEEE Transactions on Pattern Analysis and Ma-
+chine Intelligence, vol. 39, no. 6, pp. 1137–1149, 2017.
+
+[17] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning
+for image recognition,” in Proceedings of the IEEE Computer
+Society Conference on Computer Vision and Pattern Recogni-
+tion, vol. 2016-Decem.
+IEEE Computer Society, dec 2016,
+pp. 770–778.
+
+[18] F.
+Borisyuk,
+A.
+Gordo,
+and
+V.
+Sivakumar,
+“Rosetta:
+Large Scale System for Text Detection and Recognition
+in Images,” in Proceedings of the 24th ACM SIGKDD
+International Conference on Knowledge Discovery & Data
+Mining - KDD ’18, 2018, pp. 71–79. [Online]. Available:
+https://doi.org/10.1145/3219819.3219861
+
+[19] W. Sui, “A Novel Integrated Framework for Learning both
+Text Detection and Recognition,” ICPR, pp. 2233–2238,
+2018.
+
+[20] L. Hubert, “Classiﬁcation ˜1985,” vol. 218, no. 1980, pp. 193–
+218, 1985.
+
+=== PAGE 6 ===
+[21] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “Bert:
+Pre-training of deep bidirectional transformers for language
+understanding,” arXiv preprint arXiv:1810.04805, 2018.

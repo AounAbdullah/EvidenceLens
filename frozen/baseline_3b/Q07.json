@@ -1,0 +1,1775 @@
+{
+  "question": "What is the role of cells in StructuralLM?",
+  "paper_ids": null,
+  "config": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "min_cosine": 0.55,
+    "threshold_calibrated": false,
+    "max_input_tokens": 4096,
+    "max_new_tokens": 180,
+    "decoding": "greedy; do_sample=False",
+    "prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+    "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+    "gpu": "Tesla T4",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.6.0",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "1.32.0",
+      "faiss-cpu": "1.10.0",
+      "numpy": "2.4.6"
+    },
+    "index_build_versions": {
+      "numpy": "2.4.6",
+      "faiss-cpu": "1.10.0",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.48.3",
+      "torch": "2.14.1+cpu"
+    },
+    "pipeline": "baseline_v4",
+    "verifier_model": "cross-encoder/nli-deberta-v3-base",
+    "verifier_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "nli_threshold": 0.8,
+    "nli_threshold_calibrated": false,
+    "max_attempts": 2,
+    "retrieval_section_boost": 1.15,
+    "comparison_retrieval": "per-paper aspect query",
+    "max_claims": 3,
+    "max_words_per_claim": 60,
+    "max_candidate_units": 32,
+    "support_premise": "Exact source spans with document titles; no LLM-produced quotations",
+    "dependency_versions": {
+      "transformers": "5.6.0",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "1.32.0",
+      "datasets": "5.0.0",
+      "pyarrow": "23.0.1",
+      "torch": "2.14.1+cu130"
+    },
+    "evidence_selection": "deterministic query overlap within hybrid-retrieved chunks; up to 8 spans per paper",
+    "citation_assignment": "NLI over original spans, then span pairs; threshold unchanged"
+  },
+  "retrieval": [
+    {
+      "paper_id": null,
+      "retrieval_query": "What is the role of cells in StructuralLM?",
+      "candidates": [
+        {
+          "chunk_id": "P007_V2_C00027",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.5 Ablation Study",
+          "page": 6,
+          "text": "We conduct ablation studies to assess the individual contribution of every component in StructuralLM. Table 4 reports the results of full StructuralLM and its ablations on the test set of FUNSD form understanding task. First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125. Finally,",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 1,
+          "mode": "hybrid",
+          "score": 0.03278688524590164,
+          "bm25_score": 12.833394260550914,
+          "cosine_similarity": 0.7513138055801392,
+          "bm25_rank": 1,
+          "dense_rank": 1,
+          "adjusted_rank_score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "P007_V2_C00029",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.6 Case Study",
+          "page": 7,
+          "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 2,
+          "mode": "hybrid",
+          "score": 0.03125763125763126,
+          "bm25_score": 12.154695071032016,
+          "cosine_similarity": 0.7420119047164917,
+          "bm25_rank": 5,
+          "dense_rank": 3,
+          "adjusted_rank_score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "P007_V2_C00013",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "2.3 Pre-training StructuralLM",
+          "page": 4,
+          "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation. Therefore, compared with the MVLM in LayoutLM, StructuralLM makes use of the cell-level layout information and predicts the mask tokens more accurately. We will compare the performance of the MVLM with the cell-level layout embeddings and wordlevel layout embeddings respectively in Section 3.5.",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 3,
+          "mode": "hybrid",
+          "score": 0.031054405392392875,
+          "bm25_score": 10.849628780766782,
+          "cosine_similarity": 0.748313307762146,
+          "bm25_rank": 7,
+          "dense_rank": 2,
+          "adjusted_rank_score": 0.031054405392392875
+        },
+        {
+          "chunk_id": "P007_V2_C00006",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Introduction",
+          "page": 2,
+          "text": "(a) (b) (c) (d) Figure 1: Scanned images of forms and tables with different layouts and formats. from the same cell, and thus enables the model to derive representation for the cells. In addition, we keep classic 1D-position embeddings to preserve the positional relationship of the tokens within every cell. We propose a new pre-training objective called cell position classiﬁcation, in addition to the masked visual-language model. Speciﬁcally, we ﬁrst divide an image into N areas of the same size, and then mask the 2D-positions of some cells. StructuralLM is asked to predict which area the masked cells are located in. In this way, StructuralLM is capable of learning the interactions between cells and layout. We conduct experiments on three benchmark datasets publicly available, all of which contain table or form images. Empirical results show that our StructuralLM outperforms strong baselines and achieves new state-of-the-art results in the downstream tasks. In addition, StructuralLM does not rely on image features, and thus is readily applicable to real-world document understanding tasks. We summarize the major contributions in this paper as follows: • We propose a structural pre-trained model for table and form understanding. It jointly leverages cells and layout information in two ways: cell-level positional embeddings and a new pre-training objective called cell position classiﬁcation. • StructuralLM signiﬁcantly outperforms all state-of-the-art models",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 4,
+          "mode": "hybrid",
+          "score": 0.030798389007344232,
+          "bm25_score": 12.429027383067904,
+          "cosine_similarity": 0.7178419232368469,
+          "bm25_rank": 3,
+          "dense_rank": 7,
+          "adjusted_rank_score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "P007_V2_C00005",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Introduction",
+          "page": 1,
+          "text": "but also the spatial relationship between cells. In this paper, we propose StructuralLM to jointly exploit cell and layout information from scanned documents. Different from previous text-based pre-trained models (Devlin et al., 2019; Wang et al., 2019) and LayoutLM(Xu et al., 2019), StructuralLM uses cell-level 2D-position embeddings with tokens in a cell sharing the same 2D-position. This makes StructuralLM aware of which words are",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 5,
+          "mode": "hybrid",
+          "score": 0.030776515151515152,
+          "bm25_score": 11.404598756022345,
+          "cosine_similarity": 0.7331724166870117,
+          "bm25_rank": 6,
+          "dense_rank": 4,
+          "adjusted_rank_score": 0.030776515151515152
+        },
+        {
+          "chunk_id": "P007_V2_C00007",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Introduction",
+          "page": 2,
+          "text": "We propose a structural pre-trained model for table and form understanding. It jointly leverages cells and layout information in two ways: cell-level positional embeddings and a new pre-training objective called cell position classiﬁcation. • StructuralLM signiﬁcantly outperforms all state-of-the-art models in several downstream tasks including form understanding (from 78.95 to 85.14), document visual question answering (from 72.59 to 83.94) and document image classiﬁcation (from 94.43 to 96.08). 2 StructuralLM We present StructuralLM, a self-supervised pretraining method designed to better model the interactions of cells and layout information in scanned document images. The overall framework of StructuralLM is shown in Figure 2. Our approach is inspired by LayoutLM(Xu et al., 2019), but different from it in three ways. First, we use cell-level 2D-position embeddings to model the layout information of cells rather than word-level 2D-position embeddings. We also introduce a novel training objective, the cell position classiﬁcation, which tries to predict the position of the cells only depends on the position of surrounding cells and the semantic relationship between them. Finally, StructuralLM retains the 1D-position embeddings to model the positional relationship between tokens from the same cell, and removes the image embeddings in layoutlm that is only used in the downstream tasks. 2.1",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 6,
+          "mode": "hybrid",
+          "score": 0.03021353930031804,
+          "bm25_score": 12.46129023785479,
+          "cosine_similarity": 0.6811922788619995,
+          "bm25_rank": 2,
+          "dense_rank": 11,
+          "adjusted_rank_score": 0.03021353930031804
+        },
+        {
+          "chunk_id": "P007_V2_C00009",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "2.1 Model Architecture",
+          "page": 3,
+          "text": "Figure 2: The overall framework of StructuralLM. The input words with the same color background are from the same cell, and the corresponding 2D-positions are also the same. cells and the layout information of cells, the celllevel input embeddings are computed by summing the corresponding word embeddings, cell-level 2Dposition embeddings, and original 1D-position embeddings. Then, these input embeddings are passed through a bidirectional Transformer encoder that can generate contextualized representations with an attention mechanism. 2.2",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 7,
+          "mode": "hybrid",
+          "score": 0.029877369007803793,
+          "bm25_score": 10.491604182802522,
+          "cosine_similarity": 0.7265603542327881,
+          "bm25_rank": 9,
+          "dense_rank": 5,
+          "adjusted_rank_score": 0.029877369007803793
+        },
+        {
+          "chunk_id": "P007_V2_C00014",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.5. Cell Position Classiﬁcation. In addition to the",
+          "page": 4,
+          "text": "MVLM, we propose a new Cell Position Classi- ﬁcation (CPC) task to model the relative spatial position of cells in a document. Given a set of scanned documents, this task aims to predict where the cells are in the documents. First, we split them into N areas of the same size. Then we calculate the area to which the cell belongs to through the center 2D-position of the cell. Meanwhile, some cells are randomly selected, and the 2D-positions of tokens in the selected cells are replaced with (0; 0; 0; 0). During the pre-training, a classiﬁcation layer is built above the encoder outputs. This layer predicts a label [1, N] of the area where the selected cell is located, and computes the cross-entropy loss. Considering the MVLM and CPC are performed simultaneously, the cells with masked tokens will not be selected for the CPC task. This prevents the model from not utilizing cell-level layout information when doing the MVLM task. We will compare the performance of different N in Section 3.1. 2.4 Fine-tuning The pre-trained StructuralLM model is ﬁne-tuned on three document image understanding tasks, each of which contains form images. These three tasks are form understanding task, document visual question answering task, and document image classiﬁ- cation task. For the form understanding task, StructuralLM predicts B, I, E, S,",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 8,
+          "mode": "hybrid",
+          "score": 0.029411764705882353,
+          "bm25_score": 10.572742029817375,
+          "cosine_similarity": 0.6987518668174744,
+          "bm25_rank": 8,
+          "dense_rank": 8,
+          "adjusted_rank_score": 0.029411764705882353
+        },
+        {
+          "chunk_id": "P007_V2_C00035",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Conclusion",
+          "page": 8,
+          "text": "In this paper, we propose StructuralLM, a novel structural pre-training approach on large unlabeled documents. It is built upon an extension of the Transformer encoder, and jointly exploit cell and layout information from scanned documents. Different from previous pre-trained models, StructuralLM uses cell-level 2D-position embeddings with tokens in the cell sharing the same 2Dposition. This makes StructuralLM aware of which words are from the same cell, and thus enables the model to derive representation for the cells. We propose a new pre-training objective called cell position classiﬁcation. In this way, StructuralLM is capable of learning the interactions between cells and layout. We conduct experiments on three benchmark datasets publicly available, and StructuralLM outperforms strong baselines and achieves new state-of-the-art results in the downstream tasks.",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 9,
+          "mode": "hybrid",
+          "score": 0.0293236301369863,
+          "bm25_score": 12.379919607260122,
+          "cosine_similarity": 0.6777498126029968,
+          "bm25_rank": 4,
+          "dense_rank": 13,
+          "adjusted_rank_score": 0.0293236301369863
+        },
+        {
+          "chunk_id": "P007_V2_C00011",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "2.2 Cell-level Input Embedding",
+          "page": 3,
+          "text": "cell ci share the same 2D-position embeddings, which is different from the word-level 2D-position embedding in LayoutLM. As shown in Figure 2, the input to- kens with the same color background are from the same cell, and the corresponding 2D-positions are also the same. In this way, StructuralLM can not only learn the layout information of cells but also know which words are from the same cell, which is better to obtain the contextual representation of cells. In addition, we keep the classic 1D-position embeddings to preserve the positional relationship of the tokens within the same cell. Finally, the celllevel layout embeddings are computed by summing the four 2D-position embeddings and the classic 1D-position embeddings. Input Embedding. Given a sequence of cells {c1, ..., cn}, we use WordPiece (Wu et al., 2016) to tokenize the words in the cells. The length of the text sequence is limited to ensure that the length of the ﬁnal sequence is not greater than the maximum sequence length L. The ﬁnal cell-level input embedding is the sum of the three embeddings. Word embedding represents the word itself, 1Dposition embedding represents the token index, and cell-level 2D-position embedding is used to model the relative spatial position of cells in a document image. 2.3",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 10,
+          "mode": "hybrid",
+          "score": 0.02857142857142857,
+          "bm25_score": 9.38339100005426,
+          "cosine_similarity": 0.6883886456489563,
+          "bm25_rank": 10,
+          "dense_rank": 10,
+          "adjusted_rank_score": 0.02857142857142857
+        },
+        {
+          "chunk_id": "P007_V2_C00028",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.5 Ablation Study",
+          "page": 7,
+          "text": "Figure 4: Examples of the output of LayoutLM and StructuralLM on the FUNSD dataset. The division of | means that the two phrases are independent labels. Ablation F1 StructuralLM 0.8514 w/o cell-level layout embedding 0.8024 w/o cell position classiﬁcation 0.8125 w/o pre-training 0.7072 LayoutLM w/ word-level layout embedding 0.7895 Table 4: Ablation tests of StructuralLM on the FUNSD form understanding task. we study the signiﬁcance of full StructuralLM pretraining. Over 15% of performance degradation resulted from ablating pre-training clearly demonstrates the power of StructuralLM in leveraging an unlabeled corpus for downstream form understanding tasks. Actually, after ablating the cell position classiﬁcation, the biggest difference between StructuralLM and LayoutLM is cell-level 2D-position embeddings or word-level 2D-position embeddings. The results show that StructuralLM with cell-level 2D-position embeddings performs better than LayoutLM with word-level position embeddings with an improvement of over 2% F1-score point (from 0.7895 to 0.8125). Furthermore, we compare the performance of the MVLM with cell-level layout embeddings and word-level layout embeddings respectively. As shown in Figure 5, the results Figure 5: Loss of word prediction over the number of pre-training steps based on different layout embeddings. show that under the same pre-training settings, the MVLM training loss with cell-level 2D-position embeddings can converge lower. 3.6",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 11,
+          "mode": "hybrid",
+          "score": 0.02782608695652174,
+          "bm25_score": 7.196904202033176,
+          "cosine_similarity": 0.6923872828483582,
+          "bm25_rank": 15,
+          "dense_rank": 9,
+          "adjusted_rank_score": 0.02782608695652174
+        },
+        {
+          "chunk_id": "P007_V2_C00030",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.6 Case Study",
+          "page": 8,
+          "text": "in Figure 4. Take the image on the top-left of Figure 4 as an example. In this example, the model needs to label ”Call Connie Drath or Carol Musgrave at 800/424-9876” with the Answer entity. The result of LayoutLM missed ”at 800/424-9876”. Actually, all the tokens of this Answer entity are from the same cell. Therefore, StructuralLM predicts the correct result with the understanding of celllevel layout information. These examples show that StructuralLM predicts the entities more accurately with the cell-level layout information. The same results can be observed in the Figure 4. 4",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 12,
+          "mode": "hybrid",
+          "score": 0.027809742999616416,
+          "bm25_score": 6.306643410864449,
+          "cosine_similarity": 0.7212575078010559,
+          "bm25_rank": 19,
+          "dense_rank": 6,
+          "adjusted_rank_score": 0.027809742999616416
+        },
+        {
+          "chunk_id": "P007_V2_C00024",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.3 Fine-tuning on Document Visual QA",
+          "page": 6,
+          "text": "the text-only models and the text-layout model. Compared with LayoutLM, StructuralLM achieved an improvement of over 11% ANLS point under the same model size. In addition, we also compare the Form&Table subset from the test set. StructuralLM achieved an improvement of over 14% ANLS point, which shows that StructuralLM can learn better on form and table understanding. 3.4",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 13,
+          "mode": "hybrid",
+          "score": 0.027402402402402402,
+          "bm25_score": 7.354143966538566,
+          "cosine_similarity": 0.6781816482543945,
+          "bm25_rank": 14,
+          "dense_rank": 12,
+          "adjusted_rank_score": 0.027402402402402402
+        },
+        {
+          "chunk_id": "P007_V2_C00004",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Introduction",
+          "page": 1,
+          "text": "the word-level layout information, and the model should consider the cell as a semantic unit. It is important to know which words are from the same cell and to model the cell-level layout information. For example, as shown in Figure 1 (a), which is from form understanding task(Jaume et al., 2019), determining that the ”LORILLARD” and the ”ENTITIES” are from the same cell is critical for semantic entity labeling. The ”LORILLARD ENTITIES” should be predicted as Answer entity, but LayoutLM predicts ”LORILLARD” and ”EN- TITIES” as two separate entities. The input to traditional natural language tasks is usually presented as plain text, and text-only models need to obtain the semantic representation of the input sentences and the semantic relationship between sentences. In contrast, document images like forms and tables are composed of cells that are recognized as bounding boxes by OCR. As shown in Figure 1, the words from the same cell generally express a meaning together and should be modeled as a semantic unit. This requires a text-layout model to capture not only the semantic representation of individual cells but also the spatial relationship between cells. In this paper, we propose StructuralLM to jointly exploit cell and layout information from scanned documents. Different from previous text-based pre-trained models (Devlin et al., 2019; Wang et al., 2019) and LayoutLM(Xu et",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 14,
+          "mode": "hybrid",
+          "score": 0.027046783625730993,
+          "bm25_score": 8.406983119948542,
+          "cosine_similarity": 0.6543220281600952,
+          "bm25_rank": 12,
+          "dense_rank": 16,
+          "adjusted_rank_score": 0.027046783625730993
+        },
+        {
+          "chunk_id": "P007_V2_C00017",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.1 Pre-training Conﬁguration",
+          "page": 4,
+          "text": "Pre-training Dataset. Following LayoutLM, we pre-train StructuralLM on the IIT-CDIP Test Collection 1.0 (Lewis et al., 2006). It is a large-scale scanned document image dataset, which contains more than 6 million documents, with more than 11 million scanned document images. The pretraining dataset (IIT-CDIP Test Collection) only contains pure texts while missing their corresponding bounding boxes. Therefore, we need to reprocess the scanned document images to obtain the layout information of cells. Like the pre-processing method of LayoutLM, we similarly process the dataset by using Tesseract 1, which is an opensource OCR engine. We normalize the actual coordinates to integers in the range from 0 to 1,000, and an empty bounding box (0; 0; 0; 0) is attached to special tokens [CLS], [SEP] and [PAD]. Implementation Details. StructuralLM is based on the Transformer which consists of a 24- layer encoder with 1024 embedding/hidden size, 4096 feed-forward ﬁlter size, and 16 attention heads. To take advantage of existing pre-trained models and adapt to document image understanding tasks, we initialize the weight of StructuralLM model with the pre-trained RoBERTa(Liu et al., 2019b) large model except for the 2D-position embedding layers. Following Devlin et al. (2019), for the masked visual-language model task, we select 15% of the input tokens for prediction. We replace these masked tokens with the mask token 80% of the",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 15,
+          "mode": "hybrid",
+          "score": 0.027031963470319637,
+          "bm25_score": 8.275293476528411,
+          "cosine_similarity": 0.6557189226150513,
+          "bm25_rank": 13,
+          "dense_rank": 15,
+          "adjusted_rank_score": 0.027031963470319637
+        },
+        {
+          "chunk_id": "P007_V2_C00018",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.1 Pre-training Conﬁguration",
+          "page": 4,
+          "text": "large model except for the 2D-position embedding layers. Following Devlin et al. (2019), for the masked visual-language model task, we select 15% of the input tokens for prediction. We replace these masked tokens with the mask token 80% of the time, a random token 10% of the time, and an unchanged token 10% of the time. Then, the model predicts the corresponding token with the crossentropy loss. For the Bounding-box position classi- ﬁcation task, we split the document image into N areas of the same size, and then select 15% of the cells for prediction. We replace the 2D-positions of words in the masked cells with the (0; 0; 0; 0) 90% of the time, and an unchanged position 10% of the time. StructuralLM is pre-trained on 16 NVIDIA Tesla V100 32GB GPUs for 480K steps, with each 1https://github.com/tesseract-ocr/tesseract",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 16,
+          "mode": "hybrid",
+          "score": 0.026279628993473032,
+          "bm25_score": 8.837676791876415,
+          "cosine_similarity": 0.6317262053489685,
+          "bm25_rank": 11,
+          "dense_rank": 22,
+          "adjusted_rank_score": 0.026279628993473032
+        },
+        {
+          "chunk_id": "P007_V2_C00002",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "Abstract",
+          "page": 1,
+          "text": "Large pre-trained language models achieve state-of-the-art results when ﬁne-tuned on downstream NLP tasks. However, they almost exclusively focus on text-only representation, while neglecting cell-level layout information that is important for form image understanding. In this paper, we propose a new pre-training approach, StructuralLM, to jointly leverage cell and layout information from scanned documents. Speciﬁcally, we pre-train StructuralLM with two new designs to make the most of the interactions of cell and layout information: 1) each cell as a semantic unit; 2) classiﬁcation of cell positions. The pre-trained StructuralLM achieves new state-of-the-art results in different types of downstream tasks, including form understanding (from 78.95 to 85.14), document visual question answering (from 72.59 to 83.94) and document image classiﬁcation (from 94.43 to 96.08). arXiv:2105.11210v1 [cs.CL] 24 May 2021 1",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 17,
+          "mode": "hybrid",
+          "score": 0.026013513513513515,
+          "bm25_score": 6.2891586800332675,
+          "cosine_similarity": 0.6721200942993164,
+          "bm25_rank": 20,
+          "dense_rank": 14,
+          "adjusted_rank_score": 0.026013513513513515
+        },
+        {
+          "chunk_id": "P007_V2_C00021",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.2 Fine-tuning on Form Understanding",
+          "page": 5,
+          "text": "BERT and RoBERTa(Liu et al., 2019b). RoBERTa outperforms the BERT model by a large margin in terms of the BASE and LARGE settings. Compared with the text-only models, the text+layout model LayoutLM brings signiﬁcant performance improvement. The best performance is achieved by StructuralLM, where an improvement of 6% F1 point compared with LayoutLM under the same model size. By consistently outperforming the pretraining methods, StructuralLM conﬁrms its effectiveness in leveraging cell-level layout information for form understanding. 3.3",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 18,
+          "mode": "hybrid",
+          "score": 0.024725274725274724,
+          "bm25_score": 6.345035346407725,
+          "cosine_similarity": 0.6268825531005859,
+          "bm25_rank": 18,
+          "dense_rank": 24,
+          "adjusted_rank_score": 0.024725274725274724
+        },
+        {
+          "chunk_id": "P026_V2_C00010",
+          "paper_id": "P026",
+          "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+          "section": "2. Related Work",
+          "page": 3,
+          "text": "and an enhanced version of PubTabNet, have added location information for cells, similar to ICDAR-2013. Adding location information enables the TSR task to be framed as outputting cell location instead of cell content, with cell content extraction being a trivial subsequent step. This increases the range of possible supervised modeling approaches. However, the bounding boxes for cells deﬁned by these datasets cover only the text portion of each and exclude any additional whitespace a cell might contain. This has a few implications, such as making bounding boxes for blank cells undeﬁned and excluding attributes contributed by whitespace, such as text indentation and alignment. Therefore, one question left open by prior work is how to deﬁne bounding boxes for all cells, including blank cells. There are additional challenges related to annotation completeness and quality that have not been addressed by prior datasets. In terms of completeness, prior large-scale datasets have also not included bounding boxes for rows and columns. Additionally, most datasets do not annotate the column header, and no prior large-scale dataset exists that speci- ﬁes the row header of a table. This not only limits the range of modeling approaches that can be applied to TSR but limits how completely the overall TE task can be solved. Another open challenge is automated verﬁcation and measurement of annotation quality, which",
+          "source_url": "https://arxiv.org/abs/2110.00061",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+          "rank": 19,
+          "mode": "hybrid",
+          "score": 0.024448419797257006,
+          "bm25_score": 5.7271103728526755,
+          "cosine_similarity": 0.6426441669464111,
+          "bm25_rank": 26,
+          "dense_rank": 18,
+          "adjusted_rank_score": 0.024448419797257006
+        },
+        {
+          "chunk_id": "P007_V2_C00020",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.2 Fine-tuning on Form Understanding",
+          "page": 5,
+          "text": "We experiment with ﬁne-tuning StructuralLM on several downstream document image understanding tasks, especially form understanding tasks. The FUNSD(Jaume et al., 2019) is a dataset for form understanding. It includes 199 real, fully annotated, scanned forms with 9,707 semantic entities and 31,485 words. The 199 scanned forms are split into 149 for training and 50 for testing. The FUNSD dataset is suitable for a variety of tasks, where we just ﬁne-tuning StructuralLM on semantic entity labeling. Speciﬁcally, each word in the dataset is assigned to a semantic entity label from a set of four predeﬁned categories: question, answer, header, or other. Following the previous works, we also use the word-level F1 score as the evaluation metric. We ﬁne-tune the pre-trained StructuralLM on the FUNSD training set for 25 epochs. We set the batch size to 4, the learning rate to 1e-5. The other hyperparameters are kept the same as pre-training. Table 1 presents the experimental results on the FUNSD test set. StructuralLM achieves better performance than all pre-training models. First, we compare the StructuralLM model with two SOTA text-only pre-trained models: BERT and RoBERTa(Liu et al., 2019b). RoBERTa outperforms the BERT model by a large margin in terms of the BASE and LARGE settings. Compared with the text-only models, the text+layout model LayoutLM brings signiﬁcant performance improvement. The best performance is",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 20,
+          "mode": "hybrid",
+          "score": 0.02439384979302188,
+          "bm25_score": 6.668705136037727,
+          "cosine_similarity": 0.6139733791351318,
+          "bm25_rank": 16,
+          "dense_rank": 29,
+          "adjusted_rank_score": 0.02439384979302188
+        },
+        {
+          "chunk_id": "P026_V2_C00020",
+          "paper_id": "P026",
+          "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+          "section": "3. PubTables-1M",
+          "page": 5,
+          "text": "header 12: for each cell in the column header do recursively merge the cell with any adjacent blank cells above it if every adjacent cell above it is blank 13: for each projected row header do merge all of the cells in the row into a single cell 14: for each cell in the row header do recursively merge the cell with any adjacent blank cells below it We ﬁrst assume that each table has an intended structure consistent with the Wang model [21], which in a study Wang found was true for 97 percent of observed tables. Under this model, the headers of the table each have a hierarchical structure that corresponds logically to a tree. We assert that for a structure annotation to be consistent with a table’s logical structure, there should be exactly one cell for every tree node. We also assume that each value in the table is indexed by a unique set of keys. We interpret this to mean that each column in the body of the table corresponds to a unique leaf node in the column header tree, and similarly that each row in the body corresponds to a unique leaf node in the row header tree (the index of a row or column can serve as a key if necessary). These assumptions enable",
+          "source_url": "https://arxiv.org/abs/2110.00061",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+          "rank": 21,
+          "mode": "hybrid",
+          "score": 0.024098124098124098,
+          "bm25_score": 5.082798685475518,
+          "cosine_similarity": 0.6463433504104614,
+          "bm25_rank": 30,
+          "dense_rank": 17,
+          "adjusted_rank_score": 0.024098124098124098
+        },
+        {
+          "chunk_id": "P007_V2_C00015",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.5. Cell Position Classiﬁcation. In addition to the",
+          "page": 4,
+          "text": "three document image understanding tasks, each of which contains form images. These three tasks are form understanding task, document visual question answering task, and document image classiﬁ- cation task. For the form understanding task, StructuralLM predicts B, I, E, S, O tags for each token, and then uses sequential labeling to ﬁnd the four types of entities including the question, answer, header, or other. For the document visual question answering task, we treat it as an extractive QA task and build a token-level classiﬁer on the top of token representations, which is usually used in Machine Reading Comprehension (MRC) (Rajpurkar et al., 2016; Wang et al., 2018). For the document image classiﬁcation task, StructuralLM predicts the class labels using the representation of the [CLS] token. 3",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 22,
+          "mode": "hybrid",
+          "score": 0.02381289865343728,
+          "bm25_score": 5.734163827292907,
+          "cosine_similarity": 0.6280904412269592,
+          "bm25_rank": 25,
+          "dense_rank": 23,
+          "adjusted_rank_score": 0.02381289865343728
+        },
+        {
+          "chunk_id": "P026_V2_C00023",
+          "paper_id": "P026",
+          "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+          "section": "3. PubTables-1M",
+          "page": 5,
+          "text": "cell and all of its children cells in the column header. In this case, we can choose either to merge all of the blank cells with the parent cell above it or each with the child cell below it, and we choose the convention to merge all of the blank cells with the child, which occurs in Line 10. The ﬁnal case is when a table has an blank stub head (according to the Wang model) in its top-left corner. In this case, the blank cells are not part of the table, so the assumptions about table structure do not suggest how they should be grouped. We choose by convention to merge all blank cells in the same column in a blank stub head, which is consistent with the scheme in Line 10. 5",
+          "source_url": "https://arxiv.org/abs/2110.00061",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+          "rank": 23,
+          "mode": "hybrid",
+          "score": 0.012987012987012988,
+          "bm25_score": 6.403851292656541,
+          "cosine_similarity": 0.6034345626831055,
+          "bm25_rank": 17,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012987012987012988
+        },
+        {
+          "chunk_id": "P026_V2_C00013",
+          "paper_id": "P026",
+          "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+          "section": "2. Related Work",
+          "page": 4,
+          "text": "Table 1. Comparison of crowd-sourced datasets for table structure recognition. Dataset Input Modality # Tables Cell Topology Cell Content Cell Location Row & Column Location Canonical Structure TableBank [9] Image 145K ✓ SciTSR [3] PDF∗ 15K ✓ ✓ PubTabNet [22,23] Image 510K‡ ✓ ✓ ✓† FinTabNet [22] PDF∗ 113K ✓ ✓ ✓† PubTables-1M (ours) PDF∗ 948K ✓ ✓ ✓ ✓ ✓ ∗Multiple input modalities, such as image or text, can be derived from annotated PDF data. ‡The authors release annotations for 510K of the 568K total tables in their dataset. †For these datasets, cell bounding boxes are given for non-blank cells only and exclude any non-text portion of a cell. components or custom training procedures, and incorporate rules or other unlearned processing stages tailored to the TSR task, which brings in prior knowledge to lessen the burden placed on learning the task from data. Currently, no solution exists that uses a simple supervised learning approach with an off-the-shelf architecture, solves the TSR task completely, and achieves state-of-the-art performance.",
+          "source_url": "https://arxiv.org/abs/2110.00061",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+          "rank": 24,
+          "mode": "hybrid",
+          "score": 0.012658227848101266,
+          "bm25_score": 3.1593226031099335,
+          "cosine_similarity": 0.6425659656524658,
+          "bm25_rank": null,
+          "dense_rank": 19,
+          "adjusted_rank_score": 0.012658227848101266
+        },
+        {
+          "chunk_id": "P007_V2_C00026",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.4 Fine-tuning on Document Classiﬁcation",
+          "page": 6,
+          "text": "size to 8, the learning rate to 1e-5. Different from other natural images, the document images are texts in a variety of layouts. As shown in Table 3, image-based classiﬁcation models(Afzal et al., 2017; Das et al., 2018; Szegedy et al., 2017) with pre-training perform much better than the text-based models, which illustrates that text information is not sufﬁcient for this task and it still needs layout information. The experiment results show that the text-layout model LayoutLM outperforms the image-based approaches and textbased models. Incorporating the cell-level layout information, StructuralLM achieves a new state-ofthe-art result with an improvement of over 1.5% accuracy point. 3.5",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 25,
+          "mode": "hybrid",
+          "score": 0.0125,
+          "bm25_score": 4.291210780453438,
+          "cosine_similarity": 0.6423733234405518,
+          "bm25_rank": null,
+          "dense_rank": 20,
+          "adjusted_rank_score": 0.0125
+        },
+        {
+          "chunk_id": "P007_V2_C00008",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "2.1 Model Architecture",
+          "page": 2,
+          "text": "The architecture overview of StructuralLM is shown in Figure 2. To take advantage of existing pre-trained models and adapt to document image understanding tasks, we use the BERT(Devlin et al., 2019) architecture as the backbone. The BERT model is an attention-based bidirectional language modeling approach. It has been veriﬁed that the BERT model shows effective knowledge transfer from the self-supervised nlp tasks with a large-scale pre-training corpus. Based on the architecture, we propose to utilize the cell-level layout information from document images and incorporate them into the transformer encoder. First, given a set of tokens from different",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 26,
+          "mode": "hybrid",
+          "score": 0.012345679012345678,
+          "bm25_score": 4.573661587316055,
+          "cosine_similarity": 0.6327387690544128,
+          "bm25_rank": null,
+          "dense_rank": 21,
+          "adjusted_rank_score": 0.012345679012345678
+        },
+        {
+          "chunk_id": "P026_V2_C00022",
+          "paper_id": "P026",
+          "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+          "section": "3. PubTables-1M",
+          "page": 5,
+          "text": "a single child node. The ﬁnal assumptions we make are in regards to the root cause of oversegmentation in markup annotations. We assume that cells will only be oversegmented if an oversegmentation is consistent with the table’s appearance. In practice, this means that cells with centered text will not be oversegmented in the direction of the alignment because this is likely to alter the table’s appearance. For non-centered text, we expect that when cells in either header are oversegmented, this will happen vertically, as in Fig. 3b, and not horizontally due to the fact that text ﬁlls horizontal space before it ﬁlls vertical space, leaving more vertical space unused. Further, we expect that oversegmented cells in the row header will have text that is top aligned. Finally, we expect that when projected row headers are oversegmented, this will happen horizontally, not vertically, as a projected row header already occupies only one row. Finally, there are two additional cases that we must handle by convention. One case is when one or more rows of blank grid cells are between a parent cell and all of its children cells in the column header. In this case, we can choose either to merge all of the blank cells with the parent cell above it or each with the child cell below it, and",
+          "source_url": "https://arxiv.org/abs/2110.00061",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+          "rank": 27,
+          "mode": "hybrid",
+          "score": 0.012345679012345678,
+          "bm25_score": 6.278868338033657,
+          "cosine_similarity": 0.5653010606765747,
+          "bm25_rank": 21,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012345679012345678
+        },
+        {
+          "chunk_id": "P007_V2_C00023",
+          "paper_id": "P007",
+          "title": "StructuralLM: Structural Pre-training for Form Understanding",
+          "section": "3.3 Fine-tuning on Document Visual QA",
+          "page": 6,
+          "text": "Model ANLS ANLS Test set Form&Table BERTBASE 0.6372 - RoBERTaBASE 0.6642 - BERTLARGE 0.6745 - RoBERTaLARGE 0.6952 - LayoutLMBASE 0.6979 0.7012 LayoutLMLARGE 0.7259 0.7203 StructuralLMLARGE 0.8394 0.8610 Table 2: Average Normalized Levenshtein Similarity (ANLS) score on the DocVQA test set and the Form&Table subset from the test set. tion set and test set with a ratio of about 8:1:1. The dataset is organized as a set of triples (page image, questions, answers). The ofﬁcial provides the OCR results of the page images, and there is no objection to using other OCR recognition tools. Our experiment is based on the ofﬁcial OCR results. The task is evaluated using an edit distance based metric ANLS (aka average normalized Levenshtein similarity). Results on the test set are provided by the ofﬁcial evaluation site. We ﬁne-tune the pre-trained StructuralLM on the DocVQA train set and validation set for 5 epochs. We set the batch size to 8, the learning rate to 1e-5. Table 2 shows the Average Normalized Levenshtein Similarity (ANLS) scores on the DocVQA test set. We still compare the StructuralLM model with the text-only models and the text-layout model. Compared with LayoutLM, StructuralLM achieved an improvement of over 11% ANLS point under the same model size. In addition, we also compare the Form&Table subset from the test set. StructuralLM achieved an improvement",
+          "source_url": "https://arxiv.org/abs/2105.11210",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "aec20d714b2875a7e739d3d9c0b3863fb599d31bd3818bb7e86d60087e180415",
+          "rank": 28,
+          "mode": "hybrid",
+          "score": 0.012195121951219513,
+          "bm25_score": 6.224196063129302,
+          "cosine_similarity": 0.595740556716919,
+          "bm25_rank": 22,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012195121951219513
+        },
+        {
+          "chunk_id": "P026_V2_C00018",
+          "paper_id": "P026",
+          "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+          "section": "3. PubTables-1M",
+          "page": 5,
+          "text": "Canonicalization The primary goal of the canonicalization step is to correct oversegmentation in a table’s structure annotations. To do this, we need to make assumptions about a table’s intended structure. As the canonicalization algorithm itself is relatively simple, we ﬁrst describe it, then detail the assumptions that motivate it. Put simply, canonicalization amounts to merging adjacent cells under certain conditions. This algorithm is given in Algorithm 1. But because it only operates on cells in the headers, HTML does not have a tag for specifying a table’s row header, and we observed that the column headers for tables in the PMCOA corpus are not always correct, we also include steps for inferring additional header cells that we believe can be reliably inferred in PMCOA markup annotations. These additional steps signiﬁcantly increase the number of cells whose oversegmentation we are able to correct. Algorithm 1 PubTables-1M Canonicalization 1: ADD CELLS TO THE COLUMN AND ROW HEADERS 2: Split every blank spanning cell into blank grid cells 3: if the ﬁrst row starts with a blank cell then add the ﬁrst row to the column header 4: if there is at least one row labeled as part of the column header then 5: while every column in the column header does not have at least one complete cell that only spans that",
+          "source_url": "https://arxiv.org/abs/2110.00061",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "9ee1e2449417c1c346fc29dfe1fb8b6a10ddeac72d06a880c048cad9dfd44d87",
+          "rank": 29,
+          "mode": "hybrid",
+          "score": 0.012048192771084338,
+          "bm25_score": 6.012432727569635,
+          "cosine_similarity": 0.592543363571167,
+          "bm25_rank": 23,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.012048192771084338
+        },
+        {
+          "chunk_id": "P013_V2_C00031",
+          "paper_id": "P013",
+          "title": "Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding",
+          "section": "4.4. Documents",
+          "page": 6,
+          "text": "et al., 2021) achieves ANLS of 81 on DocVQA and 46.1 on InfographicVQA. This is in part due to the text-heavy nature of the data (especially DocVQA) where visual context plays a lesser role, and the more mature pretrained text-based encoders can do the heavy lifting. Common trends Overall, Pix2Struct outperforms Donut in all tasks, underscoring the effectiveness of our 7from the UCSF Industry Documents Library https:// www.industrydocuments.ucsf.edu 6",
+          "source_url": "https://arxiv.org/abs/2210.03347",
+          "section_reviewed": false,
+          "quality_flags": [],
+          "retrieval_eligible": true,
+          "source_text_sha256": "31dcc8ffaa81aeeec5b41104c9e57ea4ca5cbaac3189143753ae4f7164ae2d58",
+          "rank": 30,
+          "mode": "hybrid",
+          "score": 0.011904761904761904,
+          "bm25_score": 5.974101279756263,
+          "cosine_similarity": 0.5165027379989624,
+          "bm25_rank": 24,
+          "dense_rank": null,
+          "adjusted_rank_score": 0.011904761904761904
+        }
+      ]
+    }
+  ],
+  "candidate_units": [
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00027",
+      "section": "3.5 Ablation Study",
+      "page": 6,
+      "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+      "start_char": 219,
+      "end_char": 495,
+      "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+      "evidence_id": "P007_E01"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00027",
+      "section": "3.5 Ablation Study",
+      "page": 6,
+      "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+      "start_char": 360,
+      "end_char": 644,
+      "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+      "evidence_id": "P007_E02"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00029",
+      "section": "3.6 Case Study",
+      "page": 7,
+      "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+      "start_char": 0,
+      "end_char": 230,
+      "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+      "evidence_id": "P007_E03"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00029",
+      "section": "3.6 Case Study",
+      "page": 7,
+      "text": "As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+      "start_char": 117,
+      "end_char": 343,
+      "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+      "evidence_id": "P007_E04"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00013",
+      "section": "2.3 Pre-training StructuralLM",
+      "page": 4,
+      "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells.",
+      "start_char": 0,
+      "end_char": 218,
+      "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+      "evidence_id": "P007_E05"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00013",
+      "section": "2.3 Pre-training StructuralLM",
+      "page": 4,
+      "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+      "start_char": 64,
+      "end_char": 374,
+      "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+      "evidence_id": "P007_E06"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00006",
+      "section": "Introduction",
+      "page": 2,
+      "text": "Speciﬁcally, we ﬁrst divide an image into N areas of the same size, and then mask the 2D-positions of some cells. StructuralLM is asked to predict which area the masked cells are located in.",
+      "start_char": 434,
+      "end_char": 624,
+      "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+      "evidence_id": "P007_E07"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00006",
+      "section": "Introduction",
+      "page": 2,
+      "text": "StructuralLM is asked to predict which area the masked cells are located in. In this way, StructuralLM is capable of learning the interactions between cells and layout.",
+      "start_char": 548,
+      "end_char": 716,
+      "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+      "evidence_id": "P007_E08"
+    }
+  ],
+  "selected_units": [
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00027",
+      "section": "3.5 Ablation Study",
+      "page": 6,
+      "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+      "start_char": 219,
+      "end_char": 495,
+      "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+      "evidence_id": "P007_E01"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00027",
+      "section": "3.5 Ablation Study",
+      "page": 6,
+      "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+      "start_char": 360,
+      "end_char": 644,
+      "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+      "evidence_id": "P007_E02"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00029",
+      "section": "3.6 Case Study",
+      "page": 7,
+      "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+      "start_char": 0,
+      "end_char": 230,
+      "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+      "evidence_id": "P007_E03"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00029",
+      "section": "3.6 Case Study",
+      "page": 7,
+      "text": "As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+      "start_char": 117,
+      "end_char": 343,
+      "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+      "evidence_id": "P007_E04"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00013",
+      "section": "2.3 Pre-training StructuralLM",
+      "page": 4,
+      "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells.",
+      "start_char": 0,
+      "end_char": 218,
+      "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+      "evidence_id": "P007_E05"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00013",
+      "section": "2.3 Pre-training StructuralLM",
+      "page": 4,
+      "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+      "start_char": 64,
+      "end_char": 374,
+      "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+      "evidence_id": "P007_E06"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00006",
+      "section": "Introduction",
+      "page": 2,
+      "text": "Speciﬁcally, we ﬁrst divide an image into N areas of the same size, and then mask the 2D-positions of some cells. StructuralLM is asked to predict which area the masked cells are located in.",
+      "start_char": 434,
+      "end_char": 624,
+      "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+      "evidence_id": "P007_E07"
+    },
+    {
+      "paper_id": "P007",
+      "title": "StructuralLM: Structural Pre-training for Form Understanding",
+      "chunk_id": "P007_V2_C00006",
+      "section": "Introduction",
+      "page": 2,
+      "text": "StructuralLM is asked to predict which area the masked cells are located in. In this way, StructuralLM is capable of learning the interactions between cells and layout.",
+      "start_char": 548,
+      "end_char": 716,
+      "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+      "evidence_id": "P007_E08"
+    }
+  ],
+  "attempts": [
+    {
+      "raw_generation": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+      "input_tokens": 556,
+      "output_tokens": 49,
+      "hit_token_cap": false,
+      "generation_seconds": 2.015,
+      "prompt_sha256": "2bd814b2cff42f9884fdcfea07e276833612a793c1c22c6384e03450d434a644",
+      "paper_id": "P007",
+      "attempt": 1,
+      "checks": [
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0001479137281421572,
+            "entailment": 0.00021573803678620607,
+            "neutral": 0.9996364116668701
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.001943577895872295,
+            "entailment": 0.009953428991138935,
+            "neutral": 0.9881029725074768
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+              "start_char": 0,
+              "end_char": 230,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 6.718541408190504e-05,
+            "entailment": 0.0012835462111979723,
+            "neutral": 0.9986492991447449
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+              "start_char": 117,
+              "end_char": 343,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 5.1697988965315744e-05,
+            "entailment": 0.000254660117207095,
+            "neutral": 0.9996936321258545
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells.",
+              "start_char": 0,
+              "end_char": 218,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0006126349908299744,
+            "entailment": 0.010148433968424797,
+            "neutral": 0.989238977432251
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+              "start_char": 64,
+              "end_char": 374,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0005830507725477219,
+            "entailment": 0.7339187264442444,
+            "neutral": 0.26549822092056274
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00006",
+              "section": "Introduction",
+              "page": 2,
+              "text": "Speciﬁcally, we ﬁrst divide an image into N areas of the same size, and then mask the 2D-positions of some cells. StructuralLM is asked to predict which area the masked cells are located in.",
+              "start_char": 434,
+              "end_char": 624,
+              "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+              "evidence_id": "P007_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0008272835402749479,
+            "entailment": 0.0013767436612397432,
+            "neutral": 0.9977960586547852
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00006",
+              "section": "Introduction",
+              "page": 2,
+              "text": "StructuralLM is asked to predict which area the masked cells are located in. In this way, StructuralLM is capable of learning the interactions between cells and layout.",
+              "start_char": 548,
+              "end_char": 716,
+              "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+              "evidence_id": "P007_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00014012254541739821,
+            "entailment": 0.0019593772012740374,
+            "neutral": 0.9979004859924316
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E02"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0021308015566319227,
+            "entailment": 0.0021947533823549747,
+            "neutral": 0.9956744313240051
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+              "start_char": 0,
+              "end_char": 230,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00036864509456790984,
+            "entailment": 0.0011278081219643354,
+            "neutral": 0.998503565788269
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+              "start_char": 117,
+              "end_char": 343,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0002332015719730407,
+            "entailment": 0.0002205437485827133,
+            "neutral": 0.999546229839325
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells.",
+              "start_char": 0,
+              "end_char": 218,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00046174079761840403,
+            "entailment": 0.0014315518783405423,
+            "neutral": 0.9981065988540649
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+              "start_char": 64,
+              "end_char": 374,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0005845460691489279,
+            "entailment": 0.012186327017843723,
+            "neutral": 0.9872291088104248
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00006",
+              "section": "Introduction",
+              "page": 2,
+              "text": "Speciﬁcally, we ﬁrst divide an image into N areas of the same size, and then mask the 2D-positions of some cells. StructuralLM is asked to predict which area the masked cells are located in.",
+              "start_char": 434,
+              "end_char": 624,
+              "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+              "evidence_id": "P007_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0004966684500686824,
+            "entailment": 0.0006538783782161772,
+            "neutral": 0.9988495111465454
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E01",
+            "P007_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "First, we evaluate how much the cell-level layout embedding contributes to form understanding by removing it from StructuralLM pre-training. This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding.",
+              "start_char": 219,
+              "end_char": 495,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E01"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00006",
+              "section": "Introduction",
+              "page": 2,
+              "text": "StructuralLM is asked to predict which area the masked cells are located in. In this way, StructuralLM is capable of learning the interactions between cells and layout.",
+              "start_char": 548,
+              "end_char": 716,
+              "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+              "evidence_id": "P007_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0003647053672466427,
+            "entailment": 0.0006712168687954545,
+            "neutral": 0.9989640712738037
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02",
+            "P007_E03"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+              "start_char": 0,
+              "end_char": 230,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E03"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0008993252413347363,
+            "entailment": 0.005490163806825876,
+            "neutral": 0.9936104416847229
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02",
+            "P007_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+              "start_char": 117,
+              "end_char": 343,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0002704494399949908,
+            "entailment": 0.0006598439649678767,
+            "neutral": 0.9990697503089905
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02",
+            "P007_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells.",
+              "start_char": 0,
+              "end_char": 218,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0006007158663123846,
+            "entailment": 0.015966495499014854,
+            "neutral": 0.9834327697753906
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02",
+            "P007_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+              "start_char": 64,
+              "end_char": 374,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E06"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.000816520769149065,
+            "entailment": 0.7685696482658386,
+            "neutral": 0.2306138575077057
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02",
+            "P007_E07"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00006",
+              "section": "Introduction",
+              "page": 2,
+              "text": "Speciﬁcally, we ﬁrst divide an image into N areas of the same size, and then mask the 2D-positions of some cells. StructuralLM is asked to predict which area the masked cells are located in.",
+              "start_char": 434,
+              "end_char": 624,
+              "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+              "evidence_id": "P007_E07"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.004833410494029522,
+            "entailment": 0.013713096268475056,
+            "neutral": 0.9814534187316895
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E02",
+            "P007_E08"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00027",
+              "section": "3.5 Ablation Study",
+              "page": 6,
+              "text": "This ablation results in a drop from 0.8514 to 0.8024 on F1 score, demonstrating the important role of the cell-level layout embedding. To study the effect of the cell position classiﬁcation task in StructuralLM, we ablate it and the F1 score signiﬁcantly drops from 0.8514 to 0.8125.",
+              "start_char": 360,
+              "end_char": 644,
+              "source_chunk_sha256": "345976cf2a3c6b85a133f55c2fc123dfa1d8480a0a4bffd634121ec80aea84a2",
+              "evidence_id": "P007_E02"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00006",
+              "section": "Introduction",
+              "page": 2,
+              "text": "StructuralLM is asked to predict which area the masked cells are located in. In this way, StructuralLM is capable of learning the interactions between cells and layout.",
+              "start_char": 548,
+              "end_char": 716,
+              "source_chunk_sha256": "216d4395c6d8696f7f2ab3915e9e6248ced81e3f8089a8da2c8de6080d8ccd0e",
+              "evidence_id": "P007_E08"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.0008978461846709251,
+            "entailment": 0.013999232091009617,
+            "neutral": 0.9851028919219971
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E03",
+            "P007_E04"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+              "start_char": 0,
+              "end_char": 230,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E03"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information. To verify this, we show some examples of the output of LayoutLM and StructuralLM on the FUNSD test set, as shown",
+              "start_char": 117,
+              "end_char": 343,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E04"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 8.400324441026896e-05,
+            "entailment": 0.00015452344086952507,
+            "neutral": 0.9997614026069641
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E03",
+            "P007_E05"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+              "start_char": 0,
+              "end_char": 230,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E03"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "and then the model is pre-trained to predict the masked tokens. With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells.",
+              "start_char": 0,
+              "end_char": 218,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E05"
+            }
+          ],
+          "accepted": false,
+          "reason": "nli_not_supported",
+          "scores": {
+            "contradiction": 0.00026480265660211444,
+            "entailment": 0.013776013627648354,
+            "neutral": 0.9859592318534851
+          }
+        },
+        {
+          "claim": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+          "evidence_ids": [
+            "P007_E03",
+            "P007_E06"
+          ],
+          "sources": [
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00029",
+              "section": "3.6 Case Study",
+              "page": 7,
+              "text": "The motivation behind StructuralLM is to jointly exploit cell and layout information across scanned document images. As stated above, compared with LayoutLM, StructuralLM improves interactions between cells and layout information.",
+              "start_char": 0,
+              "end_char": 230,
+              "source_chunk_sha256": "cd94cfe8164d0b56d397cf3f0ea10621d7bf1da3c002b213d9e945ed85eca731",
+              "evidence_id": "P007_E03"
+            },
+            {
+              "paper_id": "P007",
+              "title": "StructuralLM: Structural Pre-training for Form Understanding",
+              "chunk_id": "P007_V2_C00013",
+              "section": "2.3 Pre-training StructuralLM",
+              "page": 4,
+              "text": "With the cell-level layout information, StructuralLM can know which words surrounding the mask token are in the same cell and which are in adjacent cells. In this way, StructuralLM not only utilizes the corresponding celllevel position information but also understands the cell-level contextual representation.",
+              "start_char": 64,
+              "end_char": 374,
+              "source_chunk_sha256": "cefa5f29092f8fca2b2ca9ad9420992130298c05e3d880ab6d2dad4efd2b9641",
+              "evidence_id": "P007_E06"
+            }
+          ],
+          "accepted": true,
+          "reason": "nli_pass",
+          "scores": {
+            "contradiction": 0.00023058959050104022,
+            "entailment": 0.9565858244895935,
+            "neutral": 0.04318360984325409
+          }
+        }
+      ],
+      "status": "accepted"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout.",
+      "evidence_ids": [
+        "P007_E03",
+        "P007_E06"
+      ]
+    }
+  ],
+  "human_verified": false,
+  "section_labels_reviewed": false,
+  "automated_support_check_passed": true,
+  "status": "answered",
+  "reason": "automatic_support_checks_passed",
+  "answer": "Cells in StructuralLM contribute to form understanding by helping the model know which words surrounding a masked token are in the same cell and which are in adjacent cells, improving its ability to understand the cell-level contextual representation and interactions between cells and layout. [P007, 3.6 Case Study, p. 7; P007_V2_C00029] [P007, 2.3 Pre-training StructuralLM, p. 4; P007_V2_C00013]",
+  "elapsed_seconds": 2.683,
+  "question_id": "Q07"
+}

@@ -1,0 +1,19 @@
+# Large or regenerable artifacts: keep out of Git history
+data/pdfs/
+*.pdf
+runs/
+**/checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+# Environments and caches
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+_scratch/
+# Local secrets
+.env
+*.token

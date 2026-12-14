@@ -1,0 +1,9 @@
+{
+  "transformers": "5.6.0",
+  "sentence-transformers": "6.3.0",
+  "huggingface-hub": "1.32.0",
+  "datasets": "5.0.0",
+  "pyarrow": "23.0.1",
+  "faiss-cpu": "1.10.0"
+}
+gcsfs 2026.7.0 has requirement fsspec>=2026.6.0, but you have fsspec 2026.4.0.

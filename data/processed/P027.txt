@@ -1,0 +1,1699 @@
+
+=== PAGE 1 ===
+PubLayNet: largest dataset ever for document
+layout analysis
+
+Jianbin Tang
+IBM Research Australia
+60 City Road, Southbank
+VIC 3006, Australia
+jbtang@au1.ibm.com
+
+Xu Zhong
+IBM Research Australia
+60 City Road, Southbank
+VIC 3006, Australia
+peter.zhong@au1.ibm.com
+
+arXiv:1908.07836v1  [cs.CL]  16 Aug 2019
+
+Abstract—Recognizing
+the
+layout
+of
+unstructured
+digital
+documents is an important step when parsing the documents
+into
+structured
+machine-readable
+format
+for
+downstream
+applications. Deep neural networks that are developed for
+computer vision have been proven to be an effective method
+to analyze layout of document images. However, document
+layout datasets that are currently publicly available are several
+magnitudes smaller than established computing vision datasets.
+Models have to be trained by transfer learning from a base
+model that is pre-trained on a traditional computer vision
+dataset. In this paper, we develop the PubLayNet dataset
+for document layout analysis by automatically matching the
+XML representations and the content of over 1 million PDF
+articles that are publicly available on PubMed Central™. The
+size of the dataset is comparable to established computer
+vision datasets, containing over 360 thousand document images,
+where typical document layout elements are annotated. The
+experiments demonstrate that deep neural networks trained on
+PubLayNet accurately recognize the layout of scientiﬁc articles.
+The pre-trained models are also a more effective base mode
+for transfer learning on a different document domain. We
+release the dataset (https://github.com/ibm-aur-nlp/PubLayNet)
+to support development and evaluation of more advanced models
+for document layout analysis.
+Index Terms—automatic annotation, document layout, deep
+learning, transfer learning
+
+I. INTRODUCTION
+
+Documents in Portable Document Format (PDF) are
+ubiquitous with around 2.5 trillion documents available in
+this format [1]. While these documents are convenient for
+human consumption, automatic processing of these documents
+is difﬁcult since understanding the document layout and
+extracting information using this format is complicated.
+Geometric layout analysis techniques based on an image
+representation
+of
+the
+document
+combined
+with
+optical
+character recognition (OCR) methods [2]–[4] were ﬁrstly used
+to understand these documents. More recently, image analytics
+methods based on deep learning are becoming available [5]
+and
+are
+used
+to
+train
+document
+layout
+understanding
+pipelines [1], [6].
+Machine learning methods require training data to become
+successful. In addition, there is a large variety of document
+templates, which makes this task even more challenging since
+this increases the number of documents that need to be
+manually annotated. On the other hand, manual annotation is
+
+Antonio Jimeno Yepes
+IBM Research Australia
+60 City Road, Southbank
+VIC 3006, Australia
+antonio.jimeno@au1.ibm.com
+
+a slow and expensive process, which is a stepping curve when
+willing to use these techniques in new domains.
+In this work, we propose a method to automatically annotate
+the document layout of over 1 million PubMed Central™
+
+PDF articles and generate a high-quality document layout
+dataset called PubLayNet. The dataset contains over 360k page
+samples and covers typical document layout elements such
+as text, title, list, ﬁgure, and table. Then, we evaluate deep
+object detection neural networks on the PubLayNet dataset and
+the performance of ﬁne tuning the networks on existing small
+manually annotated corpora. We show that the automatically
+annotated dataset is suitable to train a model to recognize the
+layout of scientiﬁc articles, and the model pre-trained on the
+dataset can be a more effective base in transfer learning.
+
+II. RELATED WORK
+
+Existing datasets for document layout analysis rely on
+manual annotation. Some of these datasets are used in
+document processing challenges. Examples of these efforts
+are available in several ICDAR challenges [7], which cover
+as well complex layouts [8], [9]. The US NIH National
+Library of Medicine has provided the Medical Article Records
+Groundtruth (MARG)1, which are obtained from scanned
+article pages.
+In addition to document layout, further understanding of
+the document content has been studied in the evaluation of
+table detection methods, e.g. [10], [11]. Examples include
+table detection from document images using heuristics [12],
+vertical arrangement of text blocks [13] and deep learning
+methods [14]–[17].
+Overall, the datasets are of limited size, just several hundred
+pages, which is mostly due to the need for manual annotation.
+In the next section, we describe how multiple versions of
+the same document from PubMed Central™are used to
+automatically generate document layout annotations for over
+1 million documents.
+
+III. AUTOMATIC ANNOTATION OF DOCUMENT LAYOUT
+
+To overcome the lack of training data, we used a large
+document collection from PubMed Central™Open Access
+
+1https://ceb.nlm.nih.gov/inactive-communications-engineering-branch-projects/
+medical-article-records-groundtruth-marg/
+
+=== PAGE 2 ===
+Cases Journal 2009, 2:7170
+http://casesjournal.com/casesjournal/article/view/7170
+
+Table 2. Laboratory tests including hypercoagulability workup are
+summarized in Table 2
+
+Glucose
+90
+HgA1c
+5.8
+White blood cell count
+9.8
+Neutrophils
+80%
+Lymphocytes
+14%
+Monocytes
+4.6%
+Hemoglobin
+15.0
+Hematocrit
+45.1
+Platelets
+282
+MCV
+84.3
+RDW
+14.6
+Prothrombin time
+12.5
+INR
+0.99
+PTT LA
+33 normal (Reference normal < 40)
+ANA
+Negative
+Rheumatoid factor
+Negative
+ESR
+10 (normal)
+CRP
+20 (normal)
+Serum protein electrophoresis
+Normal
+Lipid profile
+Normal
+Hemoglobin electrophoresis
+Normal
+VDRL
+Negative
+FTA-ABS
+Negative
+
+Figure 3. Flourescein Angiogram of the right eye showed
+blocked venous fluorescence from the retinal hemorrhages,
+extensive areas of capillary non-perfusion, and vessel wall
+staining.
+
+Discussion
+CRVO has two types:
+
+are hypertension, diabetes, and atherosclerosis. Other
+risk factors are glaucoma, syphilis, sarcoidosis, vasculitis,
+increased intraorbital or intraocular pressure, hyphema,
+hyperviscosity syndromes (multiple myeloma, Walden-
+strom’s macroglobulinemia, and leukemia), high homo-
+cysteine levels, sickle cell, and HIV [8].
+
+! Nonischemic (70%): which is characterized by vision
+
+that is better than 20/200, 16% progress to nonperfused;
+50% resolve completely without treatment; defined as
+<10 disk diameter (DD) of capillary nonperfusion.
+
+! Ischemic (30%): which is defined as more than 10 DD
+
+of nonperfusion; patients are usually older and have
+worse vision; 60% develop iris NV; up to 33% develop
+neovascular glaucoma; 10% are combined with branch
+retinal arterial occlusion (usually cilioretinal artery due
+to low perfusion pressure of choroidal system) [7].
+
+Paul O’Mahoney et al. studied the relationship between
+traditional atherosclerosis risk factors and retinal vein
+occlusion (RVO). They systematically retrieved all studies
+between 1985 and 2007 that compared cases with any
+RVO with controls. They concluded that hypertension and
+hyperlipidemia are common risk factors for RVO in adults,
+and diabetes mellitus is less so. It remains to be
+determined whether lowering blood pressure and/or
+serum lipids levels can improve visual acuity or the
+complications of RVO [9].
+
+Central retinal vein occlusion is a disease of the old
+population (age >50 years old). Major risk factors
+
+Open-angle glaucoma is the most common local factor
+predisposing to RVO as increased intraocular pressure
+compromises retinal vein outflow and produces stasis
+[10,11].
+
+Table 3. Further hypercoagulability workup is summarized in Table 3
+
+HIV
+Negative
+Functional protein S assay
+Normal
+Functional protein C assay
+Normal
+Functional antithrombin III assay
+Normal
+Antiphospholipid antibody titer
+262 (reference range = 151-264)
+Lupus anticoagulant
+Negative
+Anticardiolipin antibody
+Negative
+Homocysteine
+11.5 (0-10) High
+Folate level
+Normal
+B12 level
+Normal
+Creatinine
+0.9 mg per deciliter
+Factor V Leiden PCR assay
+Negative
+
+Figure 4. An example of acute hypertensive retinopathy,
+which is one of the differentials for CRVO. Figures here are
+showing arteriovenous nicking, copper wire arterial changes,
+hemorrhages, cotton wool spots, disc edema bilaterally (Left
+more than the right), and exudates that dominate in the
+peripapillary area.
+
+Page 3 of 4
+
+(page number not for citation purposes)
+
+(a) PDF representation.
+(b) XML representation.
+
+Cases Journal 2009, 2:7170
+http://casesjournal.com/casesjournal/article/view/7170
+
+Cases Journal 2009, 2:7170
+http://casesjournal.com/casesjournal/article/view/7170
+
+Table 2. Laboratory tests including hypercoagulability workup are
+summarized in Table 2
+
+Table 2. Laboratory tests including hypercoagulability workup are
+summarized in Table 2
+
+Glucose
+90
+HgA1c
+5.8
+White blood cell count
+9.8
+Neutrophils
+80%
+Lymphocytes
+14%
+Monocytes
+4.6%
+Hemoglobin
+15.0
+Hematocrit
+45.1
+Platelets
+282
+MCV
+84.3
+RDW
+14.6
+Prothrombin time
+12.5
+INR
+0.99
+PTT LA
+33 normal (Reference normal < 40)
+ANA
+Negative
+Rheumatoid factor
+Negative
+ESR
+10 (normal)
+CRP
+20 (normal)
+Serum protein electrophoresis
+Normal
+Lipid profile
+Normal
+Hemoglobin electrophoresis
+Normal
+VDRL
+Negative
+FTA-ABS
+Negative
+
+Glucose
+90
+HgA1c
+5.8
+White blood cell count
+9.8
+Neutrophils
+80%
+Lymphocytes
+14%
+Monocytes
+4.6%
+Hemoglobin
+15.0
+Hematocrit
+45.1
+Platelets
+282
+MCV
+84.3
+RDW
+14.6
+Prothrombin time
+12.5
+INR
+0.99
+PTT LA
+33 normal (Reference normal < 40)
+ANA
+Negative
+Rheumatoid factor
+Negative
+ESR
+10 (normal)
+CRP
+20 (normal)
+Serum protein electrophoresis
+Normal
+Lipid profile
+Normal
+Hemoglobin electrophoresis
+Normal
+VDRL
+Negative
+FTA-ABS
+Negative
+
+Figure 3. Flourescein Angiogram of the right eye showed
+blocked venous fluorescence from the retinal hemorrhages,
+extensive areas of capillary non-perfusion, and vessel wall
+staining.
+
+Figure 3. Flourescein Angiogram of the right eye showed
+blocked venous fluorescence from the retinal hemorrhages,
+extensive areas of capillary non-perfusion, and vessel wall
+staining.
+
+Discussion
+CRVO has two types:
+
+Discussion
+CRVO has two types:
+
+are hypertension, diabetes, and atherosclerosis. Other
+risk factors are glaucoma, syphilis, sarcoidosis, vasculitis,
+increased intraorbital or intraocular pressure, hyphema,
+hyperviscosity syndromes (multiple myeloma, Walden-
+strom’s macroglobulinemia, and leukemia), high homo-
+cysteine levels, sickle cell, and HIV [8].
+
+are hypertension, diabetes, and atherosclerosis. Other
+risk factors are glaucoma, syphilis, sarcoidosis, vasculitis,
+increased intraorbital or intraocular pressure, hyphema,
+hyperviscosity syndromes (multiple myeloma, Walden-
+strom’s macroglobulinemia, and leukemia), high homo-
+cysteine levels, sickle cell, and HIV [8].
+
+! Nonischemic (70%): which is characterized by vision
+
+! Nonischemic (70%): which is characterized by vision
+
+that is better than 20/200, 16% progress to nonperfused;
+50% resolve completely without treatment; defined as
+<10 disk diameter (DD) of capillary nonperfusion.
+
+that is better than 20/200, 16% progress to nonperfused;
+50% resolve completely without treatment; defined as
+<10 disk diameter (DD) of capillary nonperfusion.
+
+! Ischemic (30%): which is defined as more than 10 DD
+
+! Ischemic (30%): which is defined as more than 10 DD
+
+of nonperfusion; patients are usually older and have
+worse vision; 60% develop iris NV; up to 33% develop
+neovascular glaucoma; 10% are combined with branch
+retinal arterial occlusion (usually cilioretinal artery due
+to low perfusion pressure of choroidal system) [7].
+
+of nonperfusion; patients are usually older and have
+worse vision; 60% develop iris NV; up to 33% develop
+neovascular glaucoma; 10% are combined with branch
+retinal arterial occlusion (usually cilioretinal artery due
+to low perfusion pressure of choroidal system) [7].
+
+Paul O’Mahoney et al. studied the relationship between
+traditional atherosclerosis risk factors and retinal vein
+occlusion (RVO). They systematically retrieved all studies
+between 1985 and 2007 that compared cases with any
+RVO with controls. They concluded that hypertension and
+hyperlipidemia are common risk factors for RVO in adults,
+and diabetes mellitus is less so. It remains to be
+determined whether lowering blood pressure and/or
+serum lipids levels can improve visual acuity or the
+complications of RVO [9].
+
+Paul O’Mahoney et al. studied the relationship between
+traditional atherosclerosis risk factors and retinal vein
+occlusion (RVO). They systematically retrieved all studies
+between 1985 and 2007 that compared cases with any
+RVO with controls. They concluded that hypertension and
+hyperlipidemia are common risk factors for RVO in adults,
+and diabetes mellitus is less so. It remains to be
+determined whether lowering blood pressure and/or
+serum lipids levels can improve visual acuity or the
+complications of RVO [9].
+
+Central retinal vein occlusion is a disease of the old
+population (age >50 years old). Major risk factors
+
+Central retinal vein occlusion is a disease of the old
+population (age >50 years old). Major risk factors
+
+Open-angle glaucoma is the most common local factor
+predisposing to RVO as increased intraocular pressure
+compromises retinal vein outflow and produces stasis
+[10,11].
+
+Open-angle glaucoma is the most common local factor
+predisposing to RVO as increased intraocular pressure
+compromises retinal vein outflow and produces stasis
+[10,11].
+
+Table 3. Further hypercoagulability workup is summarized in Table 3
+
+Table 3. Further hypercoagulability workup is summarized in Table 3
+
+HIV
+Negative
+Functional protein S assay
+Normal
+Functional protein C assay
+Normal
+Functional antithrombin III assay
+Normal
+Antiphospholipid antibody titer
+262 (reference range = 151-264)
+Lupus anticoagulant
+Negative
+Anticardiolipin antibody
+Negative
+Homocysteine
+11.5 (0-10) High
+Folate level
+Normal
+B12 level
+Normal
+Creatinine
+0.9 mg per deciliter
+Factor V Leiden PCR assay
+Negative
+
+HIV
+Negative
+Functional protein S assay
+Normal
+Functional protein C assay
+Normal
+Functional antithrombin III assay
+Normal
+Antiphospholipid antibody titer
+262 (reference range = 151-264)
+Lupus anticoagulant
+Negative
+Anticardiolipin antibody
+Negative
+Homocysteine
+11.5 (0-10) High
+Folate level
+Normal
+B12 level
+Normal
+Creatinine
+0.9 mg per deciliter
+Factor V Leiden PCR assay
+Negative
+
+Figure 4. An example of acute hypertensive retinopathy,
+which is one of the differentials for CRVO. Figures here are
+showing arteriovenous nicking, copper wire arterial changes,
+hemorrhages, cotton wool spots, disc edema bilaterally (Left
+more than the right), and exudates that dominate in the
+peripapillary area.
+
+Figure 4. An example of acute hypertensive retinopathy,
+which is one of the differentials for CRVO. Figures here are
+showing arteriovenous nicking, copper wire arterial changes,
+hemorrhages, cotton wool spots, disc edema bilaterally (Left
+more than the right), and exudates that dominate in the
+peripapillary area.
+
+Page 3 of 4
+
+Page 3 of 4
+
+(page number not for citation purposes)
+
+(page number not for citation purposes)
+
+(c) PDFMiner output on (a).
+
+(d)
+Annotations
+generated
+by
+matching (b) and (c).
+
+Fig. 1: Parsing PDF page (a) using PDFMiner (c) and matching the layout with the XML representation (b) to generate
+annotation of page layout (d). The color scheme in (c) is red: textbox; green: textline; blue: image; yellow: geometric shape.
+The color scheme in (d) is red: title; green: text; blue: ﬁgure; yellow: table; cyan: list.
+
+(PMCOA), provided under the Creative Commons license.
+The articles in PMCOA are provided in both PDF format
+(Fig. 1a) and in an XML format (Fig. 1b). The XML version
+of the PMCOA documents is a structured representation of its
+content and all XML documents follow the schema provided
+by the NLM for journals2. Since the content in the PDF
+version of the articles and their XML representation contain
+similar format, we have identiﬁed a method to use these
+two representations of the same article to identify document
+layout components. In this work, a total of 1,162,856 articles
+that have a complete XML representation were downloaded
+from ftp.ncbi.nlm.nih.gov/pub/pmc on 3 October 2018, and
+automatically annotated with the method described in the
+following sections.
+
+A. Layout categories
+
+The structured XML representation of the articles in the
+PMCOA dataset contains many different categories of nodes,
+which are difﬁcult, even for humans, to distinguish based only
+on document images. We aggregated the categories of the
+nodes in the XML into the document layout categories shown
+in Table I, based on the following considerations:
+
+• The differences between the categories are distinctive and
+intuitive for a visual model to capture learnable patterns.
+
+• The categories are commonly found in documents in
+various domains.
+
+• The categories cover most elements that are important
+for downstream studies, such as text classiﬁcation, entity
+recognition, ﬁgure/table understanding, etc.
+
+B. Annotation algorithms
+
+Our annotation algorithm matches PDF elements (see
+Section III-B2) to the XML nodes. Then, the bounding box
+
+2https://dtd.nlm.nih.gov
+
+TABLE
+I:
+Categories
+of
+document
+layout
+included
+in
+PubLayNet.
+
+Document layout
+category
+XML category
+
+Text
+author, author afﬁliation; paper information;
+copyright information; abstract; paragraph in
+main text, footnote, and appendix; ﬁgure & table
+caption; table footnote
+Title
+article
+title,
+standalone
+(sub)section
+titlea,
+standalone ﬁgure & table labelb
+List
+listc
+Table
+main body of table
+Figure
+main body of ﬁgured
+
+a When a section title is inline with the leading text of the section, it
+is labeled as part of the text, but not as a title.
+b When a ﬁgure/table label is inline with the caption of the ﬁgure/table,
+it is labeled as part of the text, but not as a title.
+c Nested lists (i.e., child list under an item of parent list) are annotated
+as a single object. Child lists in nested lists are not annotated.
+d When sub-ﬁgures exist, the whole ﬁgure panel is annotated as a single
+object. Sub-ﬁgures are not annotated individually.
+
+and segmentation of the PDF elements are calculated. The
+XML nodes are used to decide the category label for each
+bounding box and segmentation. Finally, a quality control
+metric is deﬁned to control the noise of the annotations at
+an extremely low level.
+1) PMCOA XML pre-processing and parsing: Some of the
+nodes in the XML tree are not considered for matching, such
+as tex-math, edition, institution-id, and disp-formula. These
+nodes are removed, as the content of these nodes may interfere
+with the matching of other nodes. The placement of list, table
+and ﬁgure nodes in the XML schema is not consistent across
+the articles. We standardized the XML tree by moving list,
+table, and ﬁgure nodes into the ﬂoats-group branch. Then, the
+nodes in the XML tree are split into ﬁve groups:
+
+• Sorted: including paper title, abstract, keywords, section
+
+=== PAGE 3 ===
+titles, and text in main text. The order of sorted XML
+nodes matches the reading order in the PDF document.
+
+• Unsorted: including copyright statement, license, authors,
+afﬁliations, acknowledgments, and abbreviations. The
+order of unsorted XML nodes may not match the reading
+order in the PDF document.
+
+• Figures: including caption label (e.g., ‘Fig. 1’), caption
+text, and ﬁgure body
+
+• Tables: including caption label (e.g. Table I), caption text,
+footnotes, and table body
+
+• Lists: including lists.
+2) PMCOA PDF parsing: Fig. 1c illustrates an example
+of the layout of a PDF page parsed using the PDFMiner3
+
+package, where three layout types are extracted:
+
+• textbox (red): block of text, consisting of textlines (blue).
+Each textbox has three attributes: the text in the textbox,
+the bounding box of the textbox, and textlines in the
+textbox. Each textline has two attributes: the text in the
+textline and the bounding box of the textline.
+
+• image (green): consisting of images. Each image is
+associated with a bounding box.
+
+• geometric shape (yellow): consisting of lines, curves, and
+rectangles. Each geometric shape is associated with a
+bounding box.
+3) String pre-processing:
+The strings from XML and
+PDF are Unicode strings. The Unicode standard deﬁnes
+various normalization forms of a Unicode string, based on
+the deﬁnition of canonical equivalence and compatibility
+equivalence. In Unicode, several characters can be expressed
+in various ways. To make the matching between XML and
+PDF more robust, the strings are normalized to the KD normal
+form4 (i.e., replacing all compatibility characters with their
+equivalents).
+4) PDF-XML matching algorithms: There are frequent
+minor discrepancies between the content of PDF parsed by
+PDFMiner and the text of XML nodes. Thus fuzzy string
+matching is adopted to tolerate minor discrepancies. We use
+the fuzzysearch5 package to search for the closest match to
+a target string in a source string, where string distance is
+measured by the Levenshtein distance [18]. The maximum
+distance allowed for a match (dmax) is adaptive to the length
+of the target string (ltarget) as,
+
+
+
+
+0.2 ∗ltarget
+if ltarget ≤20
+0.15 ∗ltarget
+if 20 < ltarget ≤40
+0.1 ∗ltarget
+if ltarget > 40
+
+dmax =
+
+
+
+As one textbox may cover multiple XML nodes, we
+sequentially search the textlines of a textbox in the text of a
+XML node. If the textline of the textbox cannot be found in the
+text of the XML node, we skip to and search the next textbox.
+If the end of the XML node is reached, but the textline is not
+the end of the textbox, the textbox is divided into two textboxes
+
+3https://github.com/euske/pdfminer
+4http://unicode.org/reports/tr15/
+5https://github.com/taleinat/fuzzysearch
+
+at the current textline. Then the former textbox is appended to
+the list of matched textboxes of the XML node. When all the
+content of the XML node is covered by matching textlines,
+we start searching in the next XML node. This matching
+procedure is applied to all the text XML nodes, including
+the ‘Sorted’, ‘Unsorted’, and ‘Lists’ groups; the captions in
+the ‘Tables’ and ‘Figures’ groups; and the footnotes in the
+‘Table’ group.
+Depending
+on
+the
+template
+of
+speciﬁc
+journals,
+section/subsection titles may be inline with the ﬁrst paragraph
+in the section. A title is treated as inline titles if the last line
+of the title does not cover a whole textline. Inline section
+titles are annotated as part of the text, rather than individual
+instances of titles. The same principle is also applied to the
+caption labels of ﬁgures and tables.
+After all the text XML nodes are processed, the margin
+between annotated text elements in the PDF page is utilized
+to annotate the body of ﬁgures and tables. Fig. 2 illustrates
+an example of the annotation process for a ﬁgure body. First,
+the bounding box of the main text of the article (green box)
+is obtained as the smallest bounding box that encloses all the
+annotated text elements in the article. Then the potential box
+(blue box) for the ﬁgure is calculated as the the largest box
+that can be ﬁt in the margin between the top of the caption
+box (brown box) and the annotated text elements above the
+caption. The last step is to annotate the ﬁgure body with the
+smallest box (red box) that encloses all the textboxes, images,
+and geometric shapes within the potential box. Table bodies
+are annotated using the same principle, where it is assumed
+that table bodies are always below the caption of the tables.
+
+ARTICLE
+NATURE COMMUNICATIONS | DOI: 10.1038/s41467-017-00439-1
+
+Main text box
+
+was shown to install a methyl group on the indole C4 of the MIA
+moiety32, 33. Neither MIA (3) nor 2 is the NosN substrate, while
+this enzyme was shown to methylate 9, an N-acetylcysteamine
+(SNAC) thioester derivative of MIA, to produce 10 (Fig. 4a)32.
+As SNAC serves as a structural mimic of the NosJ Ppant arm,
+it is likely that the NosN-catalyzed methylation occurs on the
+NosJ-bound MIA thioester 8. To validate this hypothesis,
+we synthesized MIA-Pan (5), a good structural mimic of the
+NosJ-bound MIA thioester 8, and ran the NosN reaction with 5.
+LC-HR-MS analysis clearly showed the production of a com-
+pound with a protonated molecular ion at m/z = 450.2051,
+which is absent in the control assays (Fig. 4b). This compound
+is consistent with 6 (Fig. 4a), a pantetheine-bound thioester of
+3,4-dimethyl-2-indolic acid (DMIA, 11) (DMIA-Pan, molecule
+formula C22H31N3O5S, [M+H]+ calcd 450.2063, 2.7 p.p.m. error)
+and the identity of 6 was further corroborated by HR-MS/MS
+analysis (Supplementary Fig. 5). We next performed the detailed
+time-course analysis of NosN reactions with 5 and 9, respectively.
+This analysis showed that NosN is more efﬁcient with 9 than with
+5 (Fig. 4c), supporting that the NosJ-bound MIA thioester 8 is the
+natural substrate of NosN.
+
+cryptic carrier protein that works together with NosI for the
+incorporation of MIA into nosiheptide biosynthesis.
+
+NosJ-bound MIA is the natural substrate of NosN. The
+methyltransferase activity of the class C radical SAM enzyme
+NosN has been recently reconstituted in vitro in our lab, which
+
+Potential box
+
+a
+b
+
+Annotation
+
+ii
+
+R1
+
+i
+
+O
+
+N
+S
+
+O
+H
+N
+H
+
+6
+8
+10
+R2
+
+Time (min)
+
+c
+
+DMIA-SNAC, 9
+R1 = H, R2 = Pan, MIA-Pan, 5
+
+µM
+
+R1 = CH3, R2 = Pan, DMIA-Pan, 6
+
+DMIA-Pan, 6
+
+20
+
+R1 = H, R2 = CH3, MIA-SNAC, 9
+
+R1 = CH3, R2 = CH3, DMIA-SNAC, 10
+
+10
+
+Pan =
+
+To further validate that NosJ-bound MIA 8 is the NosN
+substrate, we performed a tandem reaction by incubation of NosI,
+NosJ, NosN and other required components overnight, and the
+workup was subsequently treated with NaOH to hydrolyze any
+thioesters. LC-HR-MS analysis of the resulting mixture showed
+the production of a compound exhibiting a deprotonated
+molecular ion of 188.0710, which is absent in the negative
+control reactions (Fig. 5a). The suggested formula C11H11NO2 is
+consistent with DMIA (11) ([M-H]−calcd 188.0711, 0.5 p.p.m.
+error) and this is further supported by co-elution with the
+synthetic standard (Fig. 5a, trace iii). These analyses demonstrate
+that the NosN-catalyzed methylation occurs on the NosJ-bound
+MIA. It should be noted that NosN does not methylate 12
+(Fig. 4), a structural mimic of the Cys-tethered MIA, excluding
+the possibility that NosN acts on an MIA moiety that is bound to
+a Cys (or Ser) residue of a polypeptide chain.
+
+0
+
+0
+1
+2
+3
+4
+5
+Time (h)
+
+HN
+
+HN
+
+O
+O
+
+S
+
+O
+
+OH
+
+HO
+
+O
+
+N
+H
+DMIA, 11
+12
+
+O
+
+O
+
+HN
+
+OH
+
+Fig. 4 Probing NosN reaction by using substrate analogues. a NosN
+methylates two MIA-based thioester (5 and 9) to produce the
+corresponding indole C4 methylated products (6 and 10). b Extracted ion
+chromatograms (EICs) of [M+H]+ = 450.2 (corresponding to DMIA-Pan,
+6) for (i) control reaction with the supernatant of boiled NosN, and (ii)
+overnight reaction with NosN and 5. c Time-course analysis of the NosN
+reactions with MIA-SNAC 9 and MIA-Pan 5, showing that 5 is a better
+substrate of NosN than 9. The reactions were carried out with 100 μM
+substrates (5 or 9), 1 mM SAM, 1 mM NADPH, 50 µM FldA, 20 µM Fpr and
+100 μM NosN. The chemical structures of DMIA (11) and 12 are shown; the
+latter is a structural mimic of the MIA-based thioester associated with a
+polypeptide Cys residue, which is not a NosN substrate
+
+NosK participates in DMIA transfer. nosK is co-transcribed
+with nosJ and nosI, which encodes a putative hydrolase-like
+enzyme. Bioinformatical analysis based on sequence similarity
+network (SSN)37 and phylogenetic analysis shows that NosK is
+
+Caption box
+
+b
+a
+
+DMIA, 12
+
+NosK with MIA-NosJ
+NosK with DMIA-NosJ
+
+µM
+
+!nosK
+
+vi
+
+!nosl
+
+90
+
+v
+
+Wild type
+
+iv
+
+60
+
+DMIA std
+
+iii
+
+Control assays
+With Nosl
+
+NosN assay
+
+30
+
+ii
+
+No NosN
+
+i
+
+0
+
+9
+10
+11
+12
+
+15
+45
+30
+60
+90
+75
+
+Time (min)
+Time (min)
+
+Fig. 5 Functional dissection of NosN and NosK. a Extracted ion chromatograms (EICs) of [M-H]−= 188.1 (corresponding to DMIA, 11) for (i) control
+reaction with the supernatant of boiled NosN, (ii) overnight reaction with 100 μM MIA, 500 μM ATP, 10 μM NosI, 100 μM NosJ and 100 μM NosN that
+was subsequently treated with 0.2 M NaOH for 30 min, (iii) DMIA synthetic standard and the culture extracts from (iv) S. actuosus wild-type strain, (v) the
+nosI-knockout mutant and (vi) the nosK-knockout mutant. b A time course analysis of NosK-catalyzed MIA and DMIA release from the NosJ-bound
+thioesters. The reaction was performed by addition of 10 μM NosK or NosI to the solutions containing 100 μM MIA-NosJ or DMIA-NosJ (which were
+produced by treating apo-NosJ with Sfp and the corresponding CoA thioesters) and the reaction was quenched by addition of an equal volume of methanol
+at different time points. MIA and DMIA was quantiﬁed by HPLC with UV detection at 300 nm. The reaction was performed in triplicates and the SD are
+shown by the error bars. It should be noted that NosK also hydrolyzes the CoA-bound MIA and DMIA thioesters with comparative efﬁciencies with that of
+the NosJ-bound thioesters
+
+4
+NATURE COMMUNICATIONS| 8:  437 
+| DOI: 10.1038/s41467-017-00439-1| www.nature.com/naturecommunications
+
+Fig. 2: Annotation process for an example ﬁgure. The main
+text box and the potential box are determined from the
+annotations of the caption of the ﬁgure and surrounding text
+elements. The ﬁnal annotation is made as the smallest box
+that encloses all the textboxes, images, and geometric shapes
+within the potential box.
+
+=== PAGE 4 ===
+5) Generation of instance segmentation: For text, title, and
+list instances, we automatically generate segmentations from
+the texelines of the PDF elements, which allows us to train
+the Mask-RCNN model [5]. As shown in Fig. 3, the top edge
+of the top textline and the bottom edge of the bottom textline
+in the PDF elements forms the top and bottom edge of the
+segmentation, respectively. The right edge of the textlines are
+scanned from top to bottom to form the right side of the
+segmentation.
+-shape edges are inserted if the right edge of
+a textline is on the left of the right edge of the textline above
+it. Otherwise,
+-shape edges are inserted. The left side of the
+segmentation is generated by scanning the left edge of the
+textlines from bottom to top using the same principle. For
+ﬁgure and table instances, the bounding box is reused as the
+segmentation, since almost all these instances are rectangular.
+Fig. 1d illustrates the annotations for the PDF page in Fig. 1a.
+
+Textline
+
+Textline
+
+Textline
+
+Segmentation
+
+Textline
+
+Fig. 3: Example of generating layout segmentation based on
+textlines. The segmentation is a regular polygon, consisting
+of only horizontal and vertical edges. The shape of the
+segmentation is decided by the position of adjacent textlines.
+
+6) Quality control: There are several sources that can
+lead to discrepancies between the PDF parsing results and
+the corresponding XML. When discrepancies are over the
+threshold dmax, the annotation algorithm may not be able
+to identify all elements in a document page. For example,
+PDFminer parses some complex inline formulas completely
+differently from the XML, which leads to a large Levenshtein
+distance and failure to match PDF elements with XML
+nodes. Hence we need a way to evaluate how well a PDF
+page is annotated and eliminate poorly annotated pages from
+PubLayNet. The annotation quality of a PDF page is deﬁned
+as the ratio of the area of textboxes, images, and geometric
+shapes that are annotated to the area of textboxes, images,
+and geometric shapes within the main text box of the page.
+Non-title pages of which the annotation quality is less than
+99% are excluded from PubLayNet, which is an extremely
+high standard to control the noise in PubLayNet at a low
+level. The format of title pages of different journals varies
+substantially. Miscellaneous information, such as manuscript
+history (dates of submission, revision, acceptance), copyright
+statement, editorial details, etc, is often included in title pages,
+but formatted differently from the XML representation and
+therefore missed in the annotations. To include adequate title
+pages, we set the threshold of annotation quality to 90% for
+
+title pages.
+
+C. Data partition
+
+The annotated PDF pages are partitioned into training,
+development, and testing sets at journal level to maximize the
+differences between the sets. This allows better evaluation of
+how well a model generalizes to unseen paper templates.
+The journals that contain ≤2000 pages, ≥320 ﬁgures,
+≥140 tables, and ≥20 lists are extracted to generate the
+development and testing sets. This avoids the development
+and testing sets from being dominated by a particular journal
+with a large number of pages, and ensures the development
+and testing sets have an adequate number instances of ﬁgures,
+tables, and lists.
+Half of these journals are randomly drawn to generate the
+development set. The development set consists of all pages
+with a list in these journals, as well as 2000 title pages,
+3000 pages with a table, 3000 pages with a ﬁgure, and 2000
+plain pages, which are randomly drawn from these journals.
+The testing set is generated using the same procedure on the
+rest half of the journals. To further reduce the noise in the
+development and testing sets and make more valid evaluation
+of models, the development and testing sets are curated by
+human, where profound erroneous pages are removed and
+moderate erroneous pages are corrected.
+The journals that do not satisfy the criteria above are used
+to generate the training set. To ensure diversity of the training
+data, from each of the journals, we randomly drawn at most
+200 pages with a list, 50 pages with a table, 50 pages with a
+ﬁgure, 50 title pages, and 25 plain pages. The statistics of the
+training, development, and testing sets are depicted in detail
+in Table II.
+
+TABLE II: Statistics of training, development, and testing sets
+in PubLayNet. PubLayNet is one to two orders of magnitude
+larger than any existing document layout dataset.
+
+Training
+Development
+Testing
+
+Pages
+Plain pages
+87,608
+1,138
+1,121
+Title pages
+46,480
+2,059+
+2,021+
+Pages with lists
+53,793
+2,984
+3,207
+Pages with tables
+86,950
+3,772+
+3,950+
+Pages with ﬁgures
+96,656
+3,734+
+3,807+
+Total
+340,391
+11,858
+11,983
+
+Instances
+Text
+2,376,702
+93,528
+95,780
+Title
+633,359
+19,908
+20,340
+Lists
+81,850
+4,561
+5,156
+Tables
+103,057
+4,905
+5,166
+Figures
+116,692
+4,913
+5,333
+Total
+3,311,660
+127,815
+131,775
+
++ These numbers are slightly greater than the number of pages drawn,
+as pages with lists may be title pages or contain tables or ﬁgures.
+
+IV. RESULTS
+
+Three experiments are designed to investigate 1) how
+well the established object detection models Faster-RCNN
+(F-RCNN)
+[19]
+and
+Mask-RCNN
+(M-RCNN)
+[5]
+can
+
+=== PAGE 5 ===
+recognize document layout of PubLayNet; 2) if the F-RCNN
+and M-RCNN models pre-trained on PubLayNet can be
+ﬁne-tuned to tackle the ICDAR 2013 Table Recognition
+Competition6; 3) if the F-RCNN and M-RCNN models
+pre-trained on PubLayNet are better initializations than those
+pre-trained on the ImageNet and COCO datasets for analyzing
+documents in a different domain.
+
+A. Document layout recognition using deep learning
+
+We trained a F-RCNN model and a M-RCNN model
+on PubLayNet using the Detectron implementation [20].
+PDF pages are converted to images using the pdf2image
+package7. Each model was trained for 180k iterations with a
+base learning rate of 0.01. The learning rate was reduced by a
+factor of 10 at the 120k iteration and the 160k iteration. The
+models were trained on 8 GPUs with one image per GPU,
+which yields an effective mini-batch size of 8. Both models
+use the ResNeXt-101-64x4d model as the backbone, which
+was initialized with the model pre-trained on ImageNet.
+The performance of the F-RCNN and the M-RCNN models
+on our development and testing sets are depicted in Table III.
+The evaluation metric is the mean average precision (MAP)
+@ intersection over union (IOU) [0.50:0.95] of bounding
+boxes, which is used in the COCO competition8. Both models
+can generate accurate (MAP > 0.9) document layout, where
+M-RCNN shows a small advantage over F-RCNN. The models
+are more accurate at detecting tables and ﬁgures than texts,
+titles, and lists. We think this is attributed to more regular
+shapes, more distinctive differences from other categories, and
+lower rate of erroneous annotations in the training set. The
+models perform worst on titles, as titles are usually much
+smaller than other categories and more difﬁcult to detect.
+
+TABLE III: MAP @ IOU [0.50:0.95] of the F-RCNN and
+the M-RCNN models on our development and testing sets.
+M-RCNN shows a small advantage over F-RCNN.
+
+Category
+Dev
+Test
+F-RCNN
+M-RCNN
+F-RCNN
+M-RCNN
+
+Text
+0.910
+0.916
+0.913
+0.917
+Title
+0.826
+0.840
+0.812
+0.828
+List
+0.883
+0.886
+0.885
+0.887
+Table
+0.954
+0.960
+0.943
+0.947
+Figure
+0.937
+0.949
+0.945
+0.955
+
+Macro average
+0.902
+0.910
+0.900
+0.907
+
+Fig. 4 shows some representative examples of the document
+layout analysis results of testing pages using the M-RCNN
+model. As implied by the high MAP, the model is able to
+generate accurate layout. Fig. 5 illustrates some of the rare
+errors made by the M-RCNN model. We think some of the
+errors are attributed to the noise in PubLayNet. We will
+continue improving the quality of PubLayNet.
+
+6Other ICDAR competitions require annotations of document layout
+categories not available in PubLayNet and the size of the development sets
+is too small for effective training.
+7https://github.com/Belval/pdf2image
+8http://cocodataset.org/#detection-eval
+
+B. Table detection
+The ICDAR 2013 Table Competition [21] is one of the most
+prestigious competitions on table detection in PDF documents
+from European government sources. We created a table
+detection dataset by extracting from our training set the PDF
+pages that contain one or more tables, and remove non-table
+instances from the annotations. We trained a F-RCNN model
+and a M-RCNN model on this table detection dataset under
+the same conﬁguration described in Section IV-A. Then the
+models are ﬁne-tuned with the 170 example PDF pages
+provided by the competition. For ﬁne-tuning, we used a base
+learning rate 0.001, which was decreased by 10 at the 100th
+iteration out of 200 total iterations. The minimum conﬁdence
+score for a detection is decided by a 5-fold cross-validation on
+the 170 training pages. The ﬁne-tuned model was evaluated on
+the formal competition dataset (238 pages) using the ofﬁcial
+evaluation toolkit 9. Table IV compares the performance of the
+ﬁne-tuned models and published approaches. The ﬁne tuned
+F-RCNN model achieves the state-of-the-art performance
+reported in [6], where the F-RCNN model was ﬁne tuned with
+1600 samples from a pre-trained object detection model. By
+ﬁne tuning from a model pre-trained on document samples, we
+can obtain the same level of performance with much smaller
+training data (170 samples).
+
+TABLE IV: Fine tuning pre-trained F-RCNN and M-RCNN
+models for the ICDAR 2013 Table Recognition Competition.
+Based on models pre-trained on table pages in PubLayNet,
+we obtained the state-of-the-art performance with only 170
+training pages.
+
+Input
+Method
+Precision
+Recall
+F1-score
+
+F-RCNN
+0.972
+0.964
+0.968
+M-RCNN
+0.940
+0.955
+0.947
+Schreiber et al. 2017 [6]
+0.974
+0.962
+0.968
+Tran et al. 2015 [13]
+0.952
+0.964
+0.958
+
+Image
+
+Hao et al. 2016 [15]
+0.972
+0.922
+0.946
+Silva 2010 [22]
+0.929
+0.983
+0.955
+Nurminen 2013 [21]
+0.921
+0.908
+0.914
+Yildiz 2005 [12]
+0.640
+0.853
+0.731
+
+PDF
+
+C. Fine tuning for a different domain
+In USA, there is a large number of private health insurance
+providers. Employees are provided with Summary Plan
+Description (SPD) documents typically in PDF, which describe
+the beneﬁts provided by the private health insurers. There is
+a large variety in the layout of SPD documents provided by
+different companies. The layout of these documents is also
+distinctively different from scientiﬁc publications.
+We manually annotated the texts, tables, and lists in 20
+representative SPD documents that cover a large number of
+possible layouts. This domain speciﬁc dataset contains 2,131
+pages, 9,379, 2,500, and 820 instances of text, tables, and
+lists, respectively. A 5-fold cross-document-validation10 was
+
+9https://github.com/tamirhassan/dataset-tools
+10For each fold, the model is trained on 16 documents and tested on 4
+documents
+
+=== PAGE 6 ===
+Text
+Title
+Table
+Figure
+List
+
+Fig. 4: Representative examples of the document layout analysis results using the M-RCNN model. As implied by the high
+MAP, the model is able to generate accurate layout.
+
+Text
+Title
+Table
+Figure
+List
+
+Fig. 5: Erroneous document layout predictions made by the M-RCNN model.
+
+taken to compare different pre-trained F-RCNN and M-RCNN
+models for ﬁne tuning.
+
+We evaluated three ﬁne tuning approaches: 1) initializing the
+backbone with pre-trained ImageNet model, 2) initializing the
+whole model with pre-trained COCO model, and 3) initializing
+the whole model with pre-trained PubLayNet model. We also
+tested the zero-shot performance of the pre-trained PubLayNet
+model. The comparison of the performance of the approaches
+is illustrated in Table V. The performance of the zero-shot
+PubLayNet model is considerably worse than the ﬁne-tuned
+models, which demonstrates the distinct difference between
+the layout of SPD documents and PubMed Central™articles.
+Fine tuning the pre-trained PubLayNet model can substantially
+outperform other ﬁne-tuned models. This demonstrates the
+advantage of using PubLayNet for document layout analysis.
+The only exception is that ﬁne tuning pre-trained COCO
+F-RCNN model detects tables more accurately than ﬁne
+tuning pre-trained PubLayNet F-RCNN model. In addition,
+the improvement on table detection by ﬁne tuning pre-trained
+PubLayNet MRCNN model is relatively low to that on text and
+list detection. We think this is because the difference of table
+styles between SPD and the PubMed Central™articles and
+more substantial than that of text and list styles, and therefore
+
+less knowledge can be transferred to the ﬁne tuned model.
+
+V. DISCUSSION
+
+PMCOA provides a large set of documents available at
+the same time in PDF and XML format. The methodology
+proposed in this work to generate a large dataset of
+article pages automatically annotated with the location of
+document layout components using the PMCOA documents.
+The quality assurance has shown that the automatically
+generated annotations are of high quality. In addition,
+existing state-of-the-art object detection algorithms reproduce
+successfully the annotations from the automatically annotated
+set. The title category seems to be the weakest one. The
+identiﬁcation of titles is challenging due to the different ways
+in which titles are present in the documents. On the other
+hand, titles are identiﬁed as text in ICDAR competitions and
+titles could be merged with the text category in this set up.
+The documents in PubLayNet are all scientiﬁc literature,
+which is domain speciﬁc and limits the heterogeneity of
+layout. We took several methods in developing and partition
+PubLayNet to utilize as much variation in PMCOA as possible
+and prevent PubLayNet from being dominated by a certain
+journal. With over 6,500 journals included in PMCOA, our
+experiment shows that the training set is heterogeneous enough
+
+=== PAGE 7 ===
+TABLE V: Comparison of the performance of ﬁne tuning
+different pre-trained F-RCNN and M-RCNN models on the
+SPD documents. The performance scores are MAP @ IOU
+[0.50:0.95] evaluated via a 5-fold cross-document-validation
+on 20 SPD documents. The results demonstrate the advantage
+of
+PubLayNet
+over
+general
+image
+datasets
+in
+domain
+adaptation for document layout analysis.
+
+Category
+Method
+Initialization
+F-RCNN
+M-RCNN
+
+zero-shot
+PubLayNet
+0.482
+0.468
+ﬁne tuning
+PubLayNet
+0.701
+0.708
+ﬁne tuning
+COCO
+0.651
+0.661
+ﬁne tuning
+ImageNet
+0.622
+0.629
+
+Text
+
+zero-shot
+PubLayNet
+0.508
+0.510
+ﬁne tuning
+PubLayNet
+0.681
+0.684
+ﬁne tuning
+COCO
+0.622
+0.611
+ﬁne tuning
+ImageNet
+0.603
+0.603
+
+List
+
+zero-shot
+PubLayNet
+0.422
+0.419
+ﬁne tuning
+PubLayNet
+0.541
+0.596
+ﬁne tuning
+COCO
+0.560
+0.588
+ﬁne tuning
+ImageNet
+0.528
+0.573
+
+Table
+
+zero-shot
+PubLayNet
+0.470
+0.465
+ﬁne tuning
+PubLayNet
+0.641
+0.663
+ﬁne tuning
+COCO
+0.611
+0.620
+ﬁne tuning
+ImageNet
+0.584
+0.602
+
+Macro
+average
+
+to train deep learning models that can accurately recognize
+the layout of unseen journals. For documents in a distant
+domain, e.g., government documents and SPD documents,
+we demonstrated the value of using PubLayNet in a transfer
+learning setting.
+
+VI. CONCLUSION
+
+We automatically generated the PubLayNet dataset, which
+is the largest ever available document layout annotation
+dataset exploiting redundancy in PCMOA. This dataset allows
+state-of-the-art object detection algorithms to be trained
+delivering high performance layout recognition on biomedical
+articles. Furthermore, this dataset is shown to be helpful
+to pre-train object detection algorithms to identify tables
+and different document layout objects in health insurance
+documents. These results are encouraging since the developed
+dataset is potentially helpful for document layout annotation
+of other domains. PubLayNet is available from https://github.
+com/ibm-aur-nlp/PubLayNet.
+As future work, we plan to exploit PMCOA for the
+automatic generation of large datasets to solve other document
+analysis problems with deep learning models. For example,
+PubLayNet
+does
+not
+contain
+relationships
+between
+the
+layout elements, e.g., a paragraph and a section title. Such
+information is available in the XML representation and can be
+exploit to automatically create a dataset of the logical structure
+of documents.
+
+ACKNOWLEDGMENT
+
+We thank Manoj Gambhir for relevant feedback on this
+work and for his work in the development of the SPD data
+
+set and Shaila Pervin for her work in the development of the
+SPD data set.
+
+REFERENCES
+
+[1] P. W. J. Staar, M. Dolﬁ, C. Auer, and C. Bekas, “Corpus conversion
+service: A machine learning platform to ingest documents at scale,”
+in Proceedings of the 24th ACM SIGKDD International Conference
+on Knowledge Discovery &#38; Data Mining, ser. KDD ’18.
+New
+York, NY, USA: ACM, 2018, pp. 774–782. [Online]. Available:
+http://doi.acm.org/10.1145/3219819.3219834
+[2] R. Cattoni, T. Coianiz, S. Messelodi, and C. M. Modena, “Geometric
+layout analysis techniques for document image understanding: a review,”
+ITC-irst Technical Report, vol. 9703, no. 09, 1998.
+[3] T. M. Breuel, “Two geometric algorithms for layout analysis,” in
+International workshop on document analysis systems.
+Springer, 2002,
+pp. 188–199.
+[4] ——, “High performance document layout analysis,” in Proceedings of
+the Symposium on Document Image Understanding Technology, 2003,
+pp. 209–218.
+[5] K. He, G. Gkioxari, P. Doll´ar, and R. Girshick, “Mask r-cnn,” in
+Computer Vision (ICCV), 2017 IEEE International Conference on.
+IEEE, 2017, pp. 2980–2988.
+[6] S. Schreiber, S. Agne, I. Wolf, A. Dengel, and S. Ahmed, “Deepdesrt:
+Deep learning for detection and structure recognition of tables in
+document images,” in Document Analysis and Recognition (ICDAR),
+2017 14th IAPR International Conference on, vol. 1.
+IEEE, 2017, pp.
+1162–1167.
+[7] A. Antonacopoulos, D. Bridson, C. Papadopoulos, and S. Pletschacher,
+“A realistic dataset for performance evaluation of document layout
+analysis,” in Document Analysis and Recognition, 2009. ICDAR’09. 10th
+International Conference on.
+IEEE, 2009, pp. 296–300.
+[8] C. Clausner, C. Papadopoulos, S. Pletschacher, and A. Antonacopoulos,
+“The enp image and ground truth dataset of historical newspapers,” in
+Document Analysis and Recognition (ICDAR), 2015 13th International
+Conference on.
+IEEE, 2015, pp. 931–935.
+[9] C. Clausner, A. Antonacopoulos, and S. Pletschacher, “Icdar2017
+competition
+on
+recognition
+of
+documents
+with
+complex
+layouts-rdcl2017,” in Document Analysis and Recognition (ICDAR),
+2017 14th IAPR International Conference on, vol. 1.
+IEEE, 2017, pp.
+1404–1410.
+[10] A. Shahab, F. Shafait, T. Kieninger, and A. Dengel, “An open approach
+towards the benchmarking of table structure recognition systems,” in
+Proceedings of the 9th IAPR International Workshop on Document
+Analysis Systems.
+ACM, 2010, pp. 113–120.
+[11] J. Fang, X. Tao, Z. Tang, R. Qiu, and Y. Liu, “Dataset, ground-truth
+and performance metrics for table detection evaluation,” in Document
+Analysis Systems (DAS), 2012 10th IAPR International Workshop on.
+IEEE, 2012, pp. 445–449.
+[12] B. Yildiz, K. Kaiser, and S. Miksch, “pdf2table: A method to extract
+table information from pdf ﬁles,” in IICAI, 2005, pp. 1773–1785.
+[13] D. N. Tran, T. A. Tran, A. Oh, S. H. Kim, and I. S. Na, “Table
+detection from document image using vertical arrangement of text
+blocks,” International Journal of Contents, vol. 11, no. 4, pp. 77–85,
+2015.
+[14] D. He, S. Cohen, B. Price, D. Kifer, and C. L. Giles, “Multi-scale
+multi-task fcn for semantic page segmentation and table detection,”
+in Document Analysis and Recognition (ICDAR), 2017 14th IAPR
+International Conference on, vol. 1.
+IEEE, 2017, pp. 254–261.
+[15] L. Hao, L. Gao, X. Yi, and Z. Tang, “A table detection method for
+pdf documents based on convolutional neural networks,” in Document
+Analysis Systems (DAS), 2016 12th IAPR Workshop on.
+IEEE, 2016,
+pp. 287–292.
+[16] A. Gilani, S. R. Qasim, I. Malik, and F. Shafait, “Table detection
+using deep learning,” in 2017 14th IAPR International Conference on
+Document Analysis and Recognition (ICDAR), vol. 01, Nov 2017, pp.
+771–776.
+[17] I. Kavasidis, S. Palazzo, C. Spampinato, C. Pino, D. Giordano,
+D. Giuffrida, and P. Messina, “A saliency-based convolutional neural
+network for table and chart detection in digitized documents,” arXiv
+preprint arXiv:1804.06236, 2018.
+[18] V. I. Levenshtein, “Binary codes capable of correcting deletions,
+insertions, and reversals,” in Soviet physics doklady, vol. 10, no. 8, 1966,
+pp. 707–710.
+
+=== PAGE 8 ===
+[19] S. Ren, K. He, R. Girshick, and J. Sun, “Faster r-cnn: Towards real-time
+object detection with region proposal networks,” in Advances in neural
+information processing systems, 2015, pp. 91–99.
+[20] R. Girshick, I. Radosavovic, G. Gkioxari, P. Doll´ar, and K. He,
+“Detectron,” https://github.com/facebookresearch/detectron, 2018.
+[21] M. G¨obel, T. Hassan, E. Oro, and G. Orsi, “Icdar 2013 table
+competition,” in Document Analysis and Recognition (ICDAR), 2013
+12th International Conference on.
+IEEE, 2013, pp. 1449–1453.
+[22] A. Silva, “Parts that add up to a whole: a framework for the analysis of
+tables,” Edinburgh University, UK, 2010.

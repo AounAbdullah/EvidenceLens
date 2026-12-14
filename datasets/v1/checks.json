@@ -1,0 +1,31 @@
+{
+  "rows": 500,
+  "distinct_questions": 250,
+  "by_split": {
+    "train": {
+      "direct": 225,
+      "missing_evidence": 112,
+      "with_distractor": 113
+    },
+    "validation": {
+      "missing_evidence": 13,
+      "direct": 25,
+      "with_distractor": 12
+    }
+  },
+  "reviewed_evaluation_questions_checked": 40,
+  "gold_chunk_overlap": 0,
+  "normalized_exact_question_overlap": 0,
+  "normalized_exact_factual_answer_overlap": 0,
+  "duplicate_conversations": 0,
+  "train_validation_shared_papers": 0,
+  "all_passage_offsets_verified": true,
+  "human_verified_validation_rows": 0,
+  "corpus_sha256": "900621c2533ae5e940f99a941a3b2e0f5eb7cf441a8e79e88cd69e8a60c7d6de",
+  "system_prompt_sha256": "29145892ebd73b8d64f14a7357576aa8f29e35a5da8b16db52a10cc1f4f7b303",
+  "files_sha256": {
+    "validation.jsonl": "305fcb7b8d3758c8876bdda489aded2a62256c3b7102b5e175c160e2a5917638",
+    "provenance.jsonl": "6119670cdcd3d5d9623ff5488db84ad78550871df35f864464ccfeb6d9137364",
+    "train.jsonl": "1a71ba6c06166b526d78ba1dd2996d6880e06361c0996114605a5c6267dd2055"
+  }
+}

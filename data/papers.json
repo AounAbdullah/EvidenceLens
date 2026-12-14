@@ -1,0 +1,612 @@
+[
+  {
+    "paper_id": "P001",
+    "arxiv_id": "1912.13318",
+    "title": "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+    "authors": [
+      "Xu, Yiheng",
+      "Li, Minghao",
+      "Cui, Lei",
+      "Huang, Shaohan",
+      "Wei, Furu",
+      "Zhou, Ming"
+    ],
+    "date": "2019/12/31",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/1912.13318",
+    "pdf_url": "https://arxiv.org/pdf/1912.13318",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P002",
+    "arxiv_id": "2012.14740",
+    "title": "LayoutLMv2: Multi-modal Pre-training for Visually-Rich Document Understanding",
+    "authors": [
+      "Xu, Yang",
+      "Xu, Yiheng",
+      "Lv, Tengchao",
+      "Cui, Lei",
+      "Wei, Furu",
+      "Wang, Guoxin",
+      "Lu, Yijuan",
+      "Florencio, Dinei",
+      "Zhang, Cha",
+      "Che, Wanxiang",
+      "Zhang, Min",
+      "Zhou, Lidong"
+    ],
+    "date": "2020/12/29",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2012.14740",
+    "pdf_url": "https://arxiv.org/pdf/2012.14740",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P003",
+    "arxiv_id": "2204.08387",
+    "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+    "authors": [
+      "Huang, Yupan",
+      "Lv, Tengchao",
+      "Cui, Lei",
+      "Lu, Yutong",
+      "Wei, Furu"
+    ],
+    "date": "2022/04/18",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2204.08387",
+    "pdf_url": "https://arxiv.org/pdf/2204.08387",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P004",
+    "arxiv_id": "2106.11539",
+    "title": "DocFormer: End-to-End Transformer for Document Understanding",
+    "authors": [
+      "Appalaraju, Srikar",
+      "Jasani, Bhavan",
+      "Kota, Bhargava Urala",
+      "Xie, Yusheng",
+      "Manmatha, R."
+    ],
+    "date": "2021/06/22",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2106.11539",
+    "pdf_url": "https://arxiv.org/pdf/2106.11539",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P010",
+    "arxiv_id": "2111.15664",
+    "title": "OCR-free Document Understanding Transformer",
+    "authors": [
+      "Kim, Geewook",
+      "Hong, Teakgyu",
+      "Yim, Moonbin",
+      "Nam, Jeongyeon",
+      "Park, Jinyoung",
+      "Yim, Jinyeong",
+      "Hwang, Wonseok",
+      "Yun, Sangdoo",
+      "Han, Dongyoon",
+      "Park, Seunghyun"
+    ],
+    "date": "2021/11/30",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2111.15664",
+    "pdf_url": "https://arxiv.org/pdf/2111.15664",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P005",
+    "arxiv_id": "2202.13669",
+    "title": "LiLT: A Simple yet Effective Language-Independent Layout Transformer for Structured Document Understanding",
+    "authors": [
+      "Wang, Jiapeng",
+      "Jin, Lianwen",
+      "Ding, Kai"
+    ],
+    "date": "2022/02/28",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2202.13669",
+    "pdf_url": "https://arxiv.org/pdf/2202.13669",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P006",
+    "arxiv_id": "2108.04539",
+    "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+    "authors": [
+      "Hong, Teakgyu",
+      "Kim, Donghyun",
+      "Ji, Mingi",
+      "Hwang, Wonseok",
+      "Nam, Daehyun",
+      "Park, Sungrae"
+    ],
+    "date": "2021/08/10",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2108.04539",
+    "pdf_url": "https://arxiv.org/pdf/2108.04539",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P007",
+    "arxiv_id": "2105.11210",
+    "title": "StructuralLM: Structural Pre-training for Form Understanding",
+    "authors": [
+      "Li, Chenliang",
+      "Bi, Bin",
+      "Yan, Ming",
+      "Wang, Wei",
+      "Huang, Songfang",
+      "Huang, Fei",
+      "Si, Luo"
+    ],
+    "date": "2021/05/24",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2105.11210",
+    "pdf_url": "https://arxiv.org/pdf/2105.11210",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P008",
+    "arxiv_id": "2104.08836",
+    "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+    "authors": [
+      "Xu, Yiheng",
+      "Lv, Tengchao",
+      "Cui, Lei",
+      "Wang, Guoxin",
+      "Lu, Yijuan",
+      "Florencio, Dinei",
+      "Zhang, Cha",
+      "Wei, Furu"
+    ],
+    "date": "2021/04/18",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2104.08836",
+    "pdf_url": "https://arxiv.org/pdf/2104.08836",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P009",
+    "arxiv_id": "2212.02623",
+    "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+    "authors": [
+      "Tang, Zineng",
+      "Yang, Ziyi",
+      "Wang, Guoxin",
+      "Fang, Yuwei",
+      "Liu, Yang",
+      "Zhu, Chenguang",
+      "Zeng, Michael",
+      "Zhang, Cha",
+      "Bansal, Mohit"
+    ],
+    "date": "2022/12/05",
+    "group": "layout_models",
+    "abstract_url": "https://arxiv.org/abs/2212.02623",
+    "pdf_url": "https://arxiv.org/pdf/2212.02623",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P011",
+    "arxiv_id": "2109.10282",
+    "title": "TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models",
+    "authors": [
+      "Li, Minghao",
+      "Lv, Tengchao",
+      "Chen, Jingye",
+      "Cui, Lei",
+      "Lu, Yijuan",
+      "Florencio, Dinei",
+      "Zhang, Cha",
+      "Li, Zhoujun",
+      "Wei, Furu"
+    ],
+    "date": "2021/09/21",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2109.10282",
+    "pdf_url": "https://arxiv.org/pdf/2109.10282",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P012",
+    "arxiv_id": "2308.13418",
+    "title": "Nougat: Neural Optical Understanding for Academic Documents",
+    "authors": [
+      "Blecher, Lukas",
+      "Cucurull, Guillem",
+      "Scialom, Thomas",
+      "Stojnic, Robert"
+    ],
+    "date": "2023/08/25",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2308.13418",
+    "pdf_url": "https://arxiv.org/pdf/2308.13418",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P013",
+    "arxiv_id": "2210.03347",
+    "title": "Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding",
+    "authors": [
+      "Lee, Kenton",
+      "Joshi, Mandar",
+      "Turc, Iulia",
+      "Hu, Hexiang",
+      "Liu, Fangyu",
+      "Eisenschlos, Julian",
+      "Khandelwal, Urvashi",
+      "Shaw, Peter",
+      "Chang, Ming-Wei",
+      "Toutanova, Kristina"
+    ],
+    "date": "2022/10/07",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2210.03347",
+    "pdf_url": "https://arxiv.org/pdf/2210.03347",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P014",
+    "arxiv_id": "2212.09662",
+    "title": "MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering",
+    "authors": [
+      "Liu, Fangyu",
+      "Piccinno, Francesco",
+      "Krichene, Syrine",
+      "Pang, Chenxi",
+      "Lee, Kenton",
+      "Joshi, Mandar",
+      "Altun, Yasemin",
+      "Collier, Nigel",
+      "Eisenschlos, Julian Martin"
+    ],
+    "date": "2022/12/19",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2212.09662",
+    "pdf_url": "https://arxiv.org/pdf/2212.09662",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P015",
+    "arxiv_id": "2212.10505",
+    "title": "DePlot: One-shot visual language reasoning by plot-to-table translation",
+    "authors": [
+      "Liu, Fangyu",
+      "Eisenschlos, Julian Martin",
+      "Piccinno, Francesco",
+      "Krichene, Syrine",
+      "Pang, Chenxi",
+      "Lee, Kenton",
+      "Joshi, Mandar",
+      "Chen, Wenhu",
+      "Collier, Nigel",
+      "Altun, Yasemin"
+    ],
+    "date": "2022/12/20",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2212.10505",
+    "pdf_url": "https://arxiv.org/pdf/2212.10505",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P016",
+    "arxiv_id": "2203.16618",
+    "title": "End-to-end Document Recognition and Understanding with Dessurt",
+    "authors": [
+      "Davis, Brian",
+      "Morse, Bryan",
+      "Price, Bryan",
+      "Tensmeyer, Chris",
+      "Wigington, Curtis",
+      "Morariu, Vlad"
+    ],
+    "date": "2022/03/30",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2203.16618",
+    "pdf_url": "https://arxiv.org/pdf/2203.16618",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P017",
+    "arxiv_id": "2401.00908",
+    "title": "DocLLM: A layout-aware generative language model for multimodal document understanding",
+    "authors": [
+      "Wang, Dongsheng",
+      "Raman, Natraj",
+      "Sibue, Mathieu",
+      "Ma, Zhiqiang",
+      "Babkin, Petr",
+      "Kaur, Simerjot",
+      "Pei, Yulong",
+      "Nourbakhsh, Armineh",
+      "Liu, Xiaomo"
+    ],
+    "date": "2023/12/31",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2401.00908",
+    "pdf_url": "https://arxiv.org/pdf/2401.00908",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P018",
+    "arxiv_id": "2307.02499",
+    "title": "mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding",
+    "authors": [
+      "Ye, Jiabo",
+      "Hu, Anwen",
+      "Xu, Haiyang",
+      "Ye, Qinghao",
+      "Yan, Ming",
+      "Dan, Yuhao",
+      "Zhao, Chenlin",
+      "Xu, Guohai",
+      "Li, Chenliang",
+      "Tian, Junfeng",
+      "Qi, Qian",
+      "Zhang, Ji",
+      "Huang, Fei"
+    ],
+    "date": "2023/07/04",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2307.02499",
+    "pdf_url": "https://arxiv.org/pdf/2307.02499",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P019",
+    "arxiv_id": "2403.12895",
+    "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+    "authors": [
+      "Hu, Anwen",
+      "Xu, Haiyang",
+      "Ye, Jiabo",
+      "Yan, Ming",
+      "Zhang, Liang",
+      "Zhang, Bo",
+      "Li, Chen",
+      "Zhang, Ji",
+      "Jin, Qin",
+      "Huang, Fei",
+      "Zhou, Jingren"
+    ],
+    "date": "2024/03/19",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2403.12895",
+    "pdf_url": "https://arxiv.org/pdf/2403.12895",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P020",
+    "arxiv_id": "2308.12966",
+    "title": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",
+    "authors": [
+      "Bai, Jinze",
+      "Bai, Shuai",
+      "Yang, Shusheng",
+      "Wang, Shijie",
+      "Tan, Sinan",
+      "Wang, Peng",
+      "Lin, Junyang",
+      "Zhou, Chang",
+      "Zhou, Jingren"
+    ],
+    "date": "2023/08/24",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2308.12966",
+    "pdf_url": "https://arxiv.org/pdf/2308.12966",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P021",
+    "arxiv_id": "2409.12191",
+    "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+    "authors": [
+      "Wang, Peng",
+      "Bai, Shuai",
+      "Tan, Sinan",
+      "Wang, Shijie",
+      "Fan, Zhihao",
+      "Bai, Jinze",
+      "Chen, Keqin",
+      "Liu, Xuejing",
+      "Wang, Jialin",
+      "Ge, Wenbin",
+      "Fan, Yang",
+      "Dang, Kai",
+      "Du, Mengfei",
+      "Ren, Xuancheng",
+      "Men, Rui",
+      "Liu, Dayiheng",
+      "Zhou, Chang",
+      "Zhou, Jingren",
+      "Lin, Junyang"
+    ],
+    "date": "2024/09/18",
+    "group": "ocr_free_and_visual_models",
+    "abstract_url": "https://arxiv.org/abs/2409.12191",
+    "pdf_url": "https://arxiv.org/pdf/2409.12191",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P022",
+    "arxiv_id": "2007.00398",
+    "title": "DocVQA: A Dataset for VQA on Document Images",
+    "authors": [
+      "Mathew, Minesh",
+      "Karatzas, Dimosthenis",
+      "Jawahar, C. V."
+    ],
+    "date": "2020/07/01",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2007.00398",
+    "pdf_url": "https://arxiv.org/pdf/2007.00398",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P023",
+    "arxiv_id": "2104.12756",
+    "title": "InfographicVQA",
+    "authors": [
+      "Mathew, Minesh",
+      "Bagal, Viraj",
+      "Tito, Rub\u00e8n P\u00e9rez",
+      "Karatzas, Dimosthenis",
+      "Valveny, Ernest",
+      "Jawahar, C. V"
+    ],
+    "date": "2021/04/26",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2104.12756",
+    "pdf_url": "https://arxiv.org/pdf/2104.12756",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P024",
+    "arxiv_id": "2212.05935",
+    "title": "Hierarchical multimodal transformers for Multi-Page DocVQA",
+    "authors": [
+      "Tito, Rub\u00e8n",
+      "Karatzas, Dimosthenis",
+      "Valveny, Ernest"
+    ],
+    "date": "2022/12/07",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2212.05935",
+    "pdf_url": "https://arxiv.org/pdf/2212.05935",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P025",
+    "arxiv_id": "1905.13538",
+    "title": "FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents",
+    "authors": [
+      "Jaume, Guillaume",
+      "Ekenel, Hazim Kemal",
+      "Thiran, Jean-Philippe"
+    ],
+    "date": "2019/05/27",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/1905.13538",
+    "pdf_url": "https://arxiv.org/pdf/1905.13538",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P026",
+    "arxiv_id": "2110.00061",
+    "title": "PubTables-1M: Towards comprehensive table extraction from unstructured documents",
+    "authors": [
+      "Smock, Brandon",
+      "Pesala, Rohith",
+      "Abraham, Robin"
+    ],
+    "date": "2021/09/30",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2110.00061",
+    "pdf_url": "https://arxiv.org/pdf/2110.00061",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P027",
+    "arxiv_id": "1908.07836",
+    "title": "PubLayNet: largest dataset ever for document layout analysis",
+    "authors": [
+      "Zhong, Xu",
+      "Tang, Jianbin",
+      "Yepes, Antonio Jimeno"
+    ],
+    "date": "2019/08/16",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/1908.07836",
+    "pdf_url": "https://arxiv.org/pdf/1908.07836",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P028",
+    "arxiv_id": "2006.01038",
+    "title": "DocBank: A Benchmark Dataset for Document Layout Analysis",
+    "authors": [
+      "Li, Minghao",
+      "Xu, Yiheng",
+      "Cui, Lei",
+      "Huang, Shaohan",
+      "Wei, Furu",
+      "Li, Zhoujun",
+      "Zhou, Ming"
+    ],
+    "date": "2020/06/01",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2006.01038",
+    "pdf_url": "https://arxiv.org/pdf/2006.01038",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P029",
+    "arxiv_id": "2206.01062",
+    "title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
+    "authors": [
+      "Pfitzmann, Birgit",
+      "Auer, Christoph",
+      "Dolfi, Michele",
+      "Nassar, Ahmed S",
+      "Staar, Peter W J"
+    ],
+    "date": "2022/06/02",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2206.01062",
+    "pdf_url": "https://arxiv.org/pdf/2206.01062",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  },
+  {
+    "paper_id": "P030",
+    "arxiv_id": "2407.01449",
+    "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+    "authors": [
+      "Faysse, Manuel",
+      "Sibille, Hugues",
+      "Wu, Tony",
+      "Omrani, Bilel",
+      "Viaud, Gautier",
+      "Hudelot, C\u00e9line",
+      "Colombo, Pierre"
+    ],
+    "date": "2024/06/27",
+    "group": "benchmarks_and_retrieval",
+    "abstract_url": "https://arxiv.org/abs/2407.01449",
+    "pdf_url": "https://arxiv.org/pdf/2407.01449",
+    "metadata_verified": true,
+    "full_text_reviewed": false
+  }
+]

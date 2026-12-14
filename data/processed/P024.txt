@@ -1,0 +1,1969 @@
+
+=== PAGE 1 ===
+Hierarchical multimodal transformers for Multi-Page DocVQA
+
+Rub`en Tito
+Dimosthenis Karatzas
+Ernest Valveny
+
+Computer Vision Center, UAB
+
+{rperez, dimos, ernest}@cvc.uab.es
+
+Abstract
+
+arXiv:2212.05935v2  [cs.CV]  1 Apr 2023
+
+Document Visual Question Answering (DocVQA) refers
+to the task of answering questions from document images.
+Existing work on DocVQA only considers single-page doc-
+uments. However, in real scenarios documents are mostly
+composed of multiple pages that should be processed al-
+together.
+In this work we extend DocVQA to the multi-
+page scenario. For that, we ﬁrst create a new dataset, MP-
+DocVQA, where questions are posed over multi-page doc-
+uments instead of single pages. Second, we propose a new
+hierarchical method, Hi-VT5, based on the T5 architecture,
+that overcomes the limitations of current methods to pro-
+cess long multi-page documents. The proposed method is
+based on a hierarchical transformer architecture where the
+encoder summarizes the most relevant information of every
+page and then, the decoder takes this summarized informa-
+tion to generate the ﬁnal answer. Through extensive exper-
+imentation, we demonstrate that our method is able, in a
+single stage, to answer the questions and provide the page
+that contains the relevant information to ﬁnd the answer,
+which can be used as a kind of explainability measure.
+
+1. Introduction
+
+Automatically
+managing
+document
+workﬂows
+is
+paramount in various sectors including Banking, Insurance,
+Public Administration, and the running of virtually every
+business.
+For example, only in the UK more than 1
+million home insurance claims are processed every year.
+Document Image Analysis and Recognition (DIAR) is at
+the meeting point between computer vision and NLP. For
+the past 50 years, DIAR methods have focused on speciﬁc
+information extraction and conversion tasks. Recently, the
+concept of Visual Question Answering was introduced in
+DIAR [15–17]. This resulted in a paradigm shift, giving
+rise to end-to-end methods that condition the information
+extraction pipeline on the natural-language deﬁned task.
+DocVQA is a complex task that requires reasoning over
+typed or handwritten text, layout, graphical elements such
+as diagrams and ﬁgures, tabular structures, signatures and
+the semantics that these convey.
+
+Q: What was the gross proﬁt in the year 2009?
+A: $19,902
+
+Figure 1. In the MP-DocVQA task, questions are posed over
+multi-page documents where methods are required to understand
+the text, layout and visual elements of each page in the document
+to identify the correct page (blue in the ﬁgure) and answer the
+question.
+
+All existing datasets and methods for DocVQA focus on
+single page documents, which is far from real life scenar-
+ios. Documents are typically composed of multiple pages
+and therefore, in a real document management workﬂow all
+pages of a document need to be processed as a single set.
+In this work we aim at extending single-page DocVQA
+to the more realistic multi-page setup. Consequently, we de-
+ﬁne a new task and propose a novel dataset, MP-DocVQA,
+designed for Multi-Page Document Visual Question An-
+swering.
+MP-DocVQA is an extension of the Single-
+DocVQA [16] dataset where the questions are posed on
+documents with between 1 and 20 pages.
+Dealing with multiple pages largely increases the
+amount of input data to be processed. This is particularly
+challenging for current state-of-the-art DocVQA methods
+[9, 18, 28, 29] based on the Transformer architecture [25]
+that take as input textual, layout and visual features obtained
+from the words recognized by an OCR. As the complexity
+of the transformer scales up quadratically with the length
+of the input sequence, all these methods ﬁx some limit on
+the number of input tokens which, for long multi-page doc-
+uments, can lead to truncating a signiﬁcant part of the input
+
+1
+
+=== PAGE 2 ===
+Dataset
+Questions
+Documents
+Pages (Images)
+Avg. pages
+Question
+Answer
+Document Avg.
+per question
+Avg. length
+Avg. length
+OCR Tokens
+
+SingleDocVQA [16]
+50K
+6K
+12K
+1.00
+9.49
+2.43
+151.46
+VisualMRC [22]
+30K
+10K
+10K
+1.00
+10.55
+9.55
+182.75
+InfographicsVQA [15]
+30K
+5.4K
+5.4K
+1.00
+11.54
+1.60
+217.89
+DuReaderVis [19]
+15K
+158K
+158K
+1.3K
+9.87
+180.54
+1968.21
+DocCVQA [23]
+20
+14K
+14K
+14K
+14.00
+12.75
+509.06
+TAT-DQA [31]
+16K
+2.7K
+3K
+1.07
+12.54
+3.44
+550.27
+MP-DocVQA (ours)
+46K
+6K
+48K
+8.27
+9.90
+2.20
+2026.59
+
+Table 1. Comparison between MP-DocVQA and main DocVQA datasets.
+
+data. We will empirically show the limitations of current
+methods in this context.
+As an alternative, we propose the Hierarchical Visual
+T5 (Hi-VT5), a multimodal hierarchical encoder-decoder
+transformer build on top of T5 [20] which is capable to
+naturally process multiple pages by extending the input se-
+quence length up to 20480 tokens without increasing the
+model complexity.
+In our architecture, the encoder pro-
+cesses separately each page of the document, providing a
+summary of the most relevant information conveyed by the
+page conditioned on the question. This information is en-
+coded in a number of special [PAGE] tokens, inspired in
+the [CLS] token of the BERT model [7]. Subsequently,
+the decoder generates the ﬁnal answer by taking as input the
+concatenation of all these summary [PAGE] tokens for all
+pages. Furthermore, the model includes an additional head
+to predict the index of the page where the answer has been
+found. This can be used to locate the context of the answer
+within long documents, but also as a measure of explain-
+ability, following recent works in the literature [23, 26].
+Correct page identiﬁcation can be used as a way to distin-
+guish which answers are the result of reasoning over the
+input data, and not dictated from model biases.
+To summarize, the key contributions of our work are:
+1. We introduce the novel dataset MP-DocVQA contain-
+ing questions over multi-page documents.
+2. We evaluate state-of-the-art methods on this new
+dataset and show their limitations when facing multi-
+page documents.
+3. We propose Hi-VT5,
+a multimodal hierarchical
+encoder-decoder method that can answer questions on
+multi-page documents and predict the page where the
+answer is found.
+4. We provide extensive experimentation to show the ef-
+fectiveness of each component of our framework and
+explore the relation between the accuracy of the an-
+swer and the page identiﬁcation result.
+The dataset, baselines and Hi-VT5 model code and weights
+are publicly available through the DocVQA Web portal1
+
+and GitHub project2.
+
+1rrc.cvc.uab.es/?ch=17
+2github.com/rubenpt91/MP-DocVQA-Framework
+
+2. Related Work
+
+Document VQA datasets:
+DocVQA [17, 24] has
+seen numerous advances and new datasets have been re-
+leased following the publication of the SingleDocVQA [16]
+dataset. This dataset consists of 50, 000 questions posed
+over industry document images, where the answer is always
+explicitly found in the text. The questions ask for infor-
+mation in tables, forms and paragraphs among others, be-
+coming a high-level task that brought to classic DIAR al-
+gorithms an end purpose by conditionally interpreting the
+document images. Later on, InfographicsVQA [15] pro-
+posed questions on infographic images, with more visually
+rich elements and answers that can be either extractive from
+a set of multiple text spans in the image, a multiple choice
+given in the question, or the result of a discrete operation
+resulting in a numerical non-extractive answer. In parallel,
+VisualMRC [22] proposed open-domain questions on web-
+page screenshots with abstractive answers, which requires
+to generate longer answers not explicitly found in the text.
+DuReaderVis [19] is a Chinese dataset for open-domain doc-
+ument visual question answering, where the questions are
+queries from the Baidu search engine, and the images are
+screenshots of the webpages retrieved by the search engine
+results. Although the answers are extractive, 43% of them
+are non-factual and much longer on average than the ones
+in previous DocVQA datasets. In addition, each image con-
+tains on average a bigger number of text instances. How-
+ever, due to the big size of the image collection, the task is
+posed as a 2-stage retrieval and answering tasks, where the
+methods must retrieve the correct page ﬁrst, and answer the
+question in a second step. Similarly, the Document Col-
+lection Visual Question Answering (DocCVQA) [24] re-
+leased a set of 20 questions posed over a whole collection of
+14, 362 single page document images. However, due to the
+limited number of questions and the low document variabil-
+ity, it is not possible to do training on this dataset and cur-
+rent approaches need to rely on training on SingleDocVQA.
+Finally, TAT-DQA [31] contains extractive and abstractive
+questions on modern ﬁnancial reports. Despite that the doc-
+uments might be multi-page, only 306 documents have ac-
+tually more than one page, with a maximum of 3 pages.
+
+2
+
+=== PAGE 3 ===
+Instead, our proposed MP-DocVQA dataset is much big-
+ger and diverse with 46, 176 questions posed over 5, 928
+multi-page documents with its corresponding 47, 952 page
+images, which provides enough data for training and evalu-
+ating new methods on the new multi-page setting.
+Methods:
+Since the release of the SingleDocVQA
+dataset, several methods have tackled this task from dif-
+ferent perspectives.
+From NLP, Devlin et al. proposed
+BertQA [16] which consists of a BERT [7] architecture fol-
+lowed by a classiﬁcation head that predicts the start and end
+indices of the answer span from the given context. While
+many models have extended BERT obtaining better results
+[8,11,13,21] by changing key hyperparameters during train-
+ing or proposing new pre-training tasks, T5 [20] has become
+the backbone of many state-of-the-art methods [2,14,18] on
+different NLP and multimodal tasks. T5 relies on the origi-
+nal Transformer [25] by performing minimal modiﬁcations
+on the architecture, but pre-training on the novel de-noising
+task on a vast amount of data.
+On the other hand, and speciﬁcally designed for docu-
+ment tasks, LayoutLM [28] extended BERT by decoupling
+the position embedding into 2 dimensions using the token
+bounding box from the OCR and fusing visual and textual
+features during the downstream task. Alternatively, Lay-
+outLMv2 [29] and TILT [18], included visual information
+into a multimodal transformer and introduced a learnable
+bias into the self-attention scores to explicitly model relative
+position. In addition, TILT used a decoder to dynamically
+generate the answer instead of extracting it from the context.
+LayoutLMv3 [9] extended its previous version by using vi-
+sual patch embeddings instead of leveraging a CNN back-
+bone and pre-training with 3 different objectives to align
+text, layout position and image context. In contrast, while
+all the previous methods utilize the text recognized with an
+off-the-shelf OCR, Donut [10] and Dessurt [6] are end-to-
+end encoder-decoder methods where the input is the doc-
+ument image along with the question, and they implicitly
+learn to read as well as understand the semantics and layout
+of the images.
+However, the limited input sequence length of these
+methods make them unfeasible for tasks involving long doc-
+uments such as the ones in MP-DocVQA. Different meth-
+ods [1,5,30] have been proposed in the NLP domain to im-
+prove the modeling of long sequences without increasing
+the model complexity. Longformer [1] replaces the com-
+mon self-attention used in transformers where each input
+attends to every other input by a combination of global and
+local attention. The global attention is used on the ques-
+tion tokens, which attend and are attended by all the rest
+of the question and context tokens, while a sliding window
+guides the local attention over the context tokens to attend
+the other locally close context tokens. While the standard
+self-attention has a complexity of O(n2), the new combina-
+
+tion of global and local attention turns the complexity of the
+model into O(n). Following this approach, Big Bird [30]
+also includes attention on randomly selected tokens that will
+attend and be attended by all the rest of the tokens in the se-
+quence, which provides a better global representation while
+adding a marginal increase of the complexity in the atten-
+tion pattern.
+
+3. MP-DocVQA Dataset
+
+The Multi-Page DocVQA (MP-DocVQA) dataset com-
+prises 46K questions posed over 48K images of scanned
+pages that belong to 6K industry documents. The page im-
+ages contain a rich amount of different layouts including
+forms, tables, lists, diagrams and pictures among others as
+well as text in handwritten, typewritten and printed fonts.
+
+3.1. Dataset creation
+
+Documents naturally follow a hierarchical structure
+where content is structured into blocks (sections, para-
+graphs, diagrams, tables) that convey different pieces of in-
+formation. The information necessary to respond to a ques-
+tion more often than not lies in one relevant block, and is
+not spread over the whole document. This intuition was
+conﬁrmed during our annotation process in this multi-page
+setting. The information required to answer the questions
+deﬁned by the annotators was located in a speciﬁc place in
+the document. On the contrary, when we forced the anno-
+tators to use different pages as a source to answer the ques-
+tion, those become very unnatural and did not capture the
+essence of questions that we can ﬁnd in the real world.
+Consequently,
+we
+decided
+to
+use
+the
+Single-
+DocVQA [16] dataset, which already has very realistic
+questions deﬁned on single pages.
+To create the new
+MP-DocVQA dataset, we took every image-question pair
+from SingleDocVQA [16] and added to every image the
+previous and posterior pages of the document downloaded
+from the original source UCSF-IDL3. As we show in
+Fig. 2a most of documents in the dataset have between 1
+and 20 pages, followed by a long tail of documents with up
+to 793 pages. We focused on the most common scenario
+and limited the number of pages in the dataset to 20. For
+longer documents, we randomly selected a set of 20 pages
+that included the page where the answer is found
+Next, we had to analyze and ﬁlter the questions since we
+observed that some of the questions in the SingleDocVQA
+dataset became ambiguous when posed in a multi-page
+setup (e.g. asking for the page number of the document).
+Consequently, we performed an analysis detailed in Ap-
+pendix A to identify a set of key-words, such as ‘document’,
+that when included in the text of the question, can lead to
+ambiguous answers in a multi-page setting, as they origi-
+
+3https://www.industrydocuments.ucsf.edu/
+
+3
+
+=== PAGE 4 ===
+10000
+
+1600
+
+1400
+
+8000
+
+1200
+
+Documents
+
+Questions
+
+1000
+
+6000
+
+800
+
+4000
+
+600
+
+400
+
+2000
+
+200
+
+0
+
+0
+
+1
+10
+20
+30
+40
+50
+
+17500
+
+15000
+
+12500
+
+Questions
+
+10000
+
+7500
+
+5000
+
+2500
+
+0
+
+5000 +
+
+0-499
+
+500-999
+
+1000-1499
+
+1500-1999
+
+2000-2499
+
+2500-2999
+
+3000-3499
+
+3500-3999
+
+4000-4499
+
+4500-4999
+
+1
+5
+10
+15
+20
+Document Pages
+
+Pages
+
+(a)
+
+(b)
+
+Words
+
+(c)
+
+Figure 2. MP-DocVQA statistics. (a): Distribution of the document length in term of pages of the documents included in MP-DocVQA
+before applying the limit of 20 pages. (b): Distribution of the document length in term of pages along the posed questions in the dataset.
+(c): Number of recognized OCR words per question.
+
+nally referred to a speciﬁc page and not to the whole multi-
+page document.
+After removing ambiguous questions, the ﬁnal dataset
+comprises 46, 176 questions posed over 47, 952 page im-
+ages from 5, 928 documents. Notice that the dataset also
+includes documents with a single page when this is the
+case. Nevertheless, as we show in Fig. 2b, the questions
+posed over multi-page documents represent the 85.95% of
+the questions in the dataset.
+Finally, we split the dataset into train, validation and test
+sets keeping the same distribution as in SingleDocVQA.
+However, following this distribution some pages would ap-
+pear in more than one split as they originate from the same
+document. To prevent this, we trim the number of pages
+used as context for such speciﬁc cases to ensure that no
+documents are repeated between training and validation/test
+splits. In Fig. 2b we show the number of questions accord-
+ing to the ﬁnal document length.
+To facilitate research and fair comparison between dif-
+ferent methods on this dataset, along with the images and
+questions we also provide the OCR annotations extracted
+with Amazon Textract4 for all the 47, 952 document images
+(including page images beyond the 20 page limit to not limit
+future research on longer documents).
+
+3.2. Dataset statistics
+
+As we show in Tab. 1, given that MP-DocVQA is an
+extension of SingleDocVQA, the average question and an-
+swer lengths are very similar to this dataset in contrast to
+the long answers that can be found in the open-domain
+datasets VisualMRC and DuReaderVis. On the contrary, the
+main difference lies in the number of OCR tokens per doc-
+ument, which is even superior to the Chinese DuReaderVis.
+In addition, MP-DocVQA adopts the multi-page concept,
+which means that not all documents have the same num-
+ber of pages (Fig. 2b), but also that each page of the docu-
+ment may contain a different content distribution, with var-
+ied text density, different layout and visual elements that
+raise unique challenges. Moreover, as we show in Figs. 2b
+
+4https://aws.amazon.com/textract/
+
+and 2c the variability between documents is high, with doc-
+uments comprising between 1 and 20 pages, and between 1
+and 42, 313 recognized OCR words.
+
+4. Hi-VT5
+
+Although documents contain dense information, not all
+of them is necessary to answer a given question. Follow-
+ing this idea, we propose the Hierarchical Visual T5 (Hi-
+VT5), a hierarchical encoder-decoder multimodal trans-
+former where given a question, the encoder extracts the
+most relevant information from each page conditioned to
+the question and then, the decoder generates the answer
+from the summarized relevant information extracted from
+the encoder. Figure 3 shows an overview of the model. We
+can see that each page is independently processed by the en-
+coder taking as input the sequence of OCR tokens (encod-
+ing both text semantics and layout features), a set of patch-
+based visual features and the encoded question tokens. In
+addition, a number of learnable [PAGE] tokens are intro-
+duced to embed at the output of the encoder the summary
+of every page. These [PAGE] tokens are concatenated and
+passed through the decoder to get the ﬁnal answer. More-
+over, in parallel to the answer generation, the answer page
+identiﬁcation module predicts the page index where the in-
+formation to answer the question is found, which can be
+used as a kind of explainability measure. We utilize the
+T5 architecture as the backbone for our method since the
+enormous amount of data and their novel de-noising task
+utilized during pretraining makes it an excellent candidate
+for the model initialization. In this section, we ﬁrst describe
+each module, then how they are integrated and ﬁnally, the
+training process followed.
+Textual representation: Following recent literature on
+document understanding [9,18] which demonstrates the im-
+portance of layout information when working with Trans-
+formers, we utilize a spatial embedding to better align the
+layout information with the semantic representation. For-
+mally, given an OCR token Oi, we deﬁne the associated
+word bounding box as (xi
+0, yi
+0, xi
+1, yi
+1). Following [2], to
+embed bounding box information, we use a lookup table
+
+4
+
+=== PAGE 5 ===
+$42
+
+Page 2
+
+Answer page 
+pred. module
+
+VT5 Decoder
+
+OCR’0..n
+
+OCR’0..n
+
+Img’0..N
+
+Q’0..m
+[PAGE]’0..M
+
+Img’0..N
+
+Q’0..m
+[PAGE]’0..M
+
+VT5 Encoder
+
+VT5 Encoder
+
+OCR0..n
+
+OCR0..n
+
+Box
+
+Box
+
++
+[PAGE]0..M
+
++
+[PAGE]0..M
+
+Img0..N
+
+Img0..N
+
+Word
+
+Word
+
+Q0..M
+
+What is the 
+average per acre 
+cost of fumigant 
+applied (telone)?
+
+OCR’0..n
+
+OCR’0..n
+
+Img’0..N
+
+Img’0..N
+
+Q’0..m
+[PAGE]’0..M
+
+Q’0..m
+[PAGE]’0..M
+
+VT5 Encoder
+
+VT5 Encoder
+
+OCR0..n
+
+OCR0..n
+
+Box
+
+Box
+
++
+[PAGE]0..M
+
++
+[PAGE]0..M
+
+Img0..N
+
+Img0..N
+
+Word
+
+Word
+
+Figure 3. Architecture of Hi-VT5 model. The architecture is based on T5 with 2D layout features. Each page passes through the
+encoder to represent in the contextualized [PAGE]’ tokens the most relevant information necessary to answer the posed question. Then,
+the [PAGE]’ tokens of all pages are concatenated to provide the decoder with a holistic representation of the document at the time of
+generating the answer. In addition, a classiﬁcation layer in the page answer page identiﬁcation module outputs the page where the answer
+to the question is found, providing the model with an explainability measure of the answers which allows, among others, to understand if
+the answer has been inferred from the actual input data, or from a prior learned bias.
+
+for continuous encoding of one-hot vectors, and sum up all
+the spatial and semantic representations together:
+
+Ei = EO(Oi) + Ex(xi
+0) + Ey(yi
+0) + Ex(xi
+1) + Ey(yi
+1)
+(1)
+
+where Ei is the encoded representation for the OCR token
+Oi, and EO, Ex and Ey are the learnable look-up tables.
+Visual representation: We leverage the Document Im-
+age Transformer (DIT) [12] pretrained on Document Intel-
+ligence tasks to represent the page image as a set of patch
+embeddings. Formally, given an image I with dimension
+H ×W ×C, is reshaped into N 2D patches of size P 2 ×C,
+where (H, W) is the height and width, C is the number of
+channels, (P, P) is the resolution of each image patch, and
+N = HW/P 2 is the ﬁnal number of patches. We map
+the ﬂattened patches to D dimensional space, feed them to
+DiT, pass the output sequence to a trainable linear projec-
+tion layer and then feed it to the transformer encoder. We
+denote the ﬁnal visual output as V = {v0, . . . , vN}.
+Hi-VT5 hierarchical paradigm:
+Inspired by the
+BERT [7] [CLS] token, which is used to represent the
+encoded sentence, we use a set of M learnable [PAGE]
+tokens to represent the page information required to an-
+swer the given question.
+Hence, we input the informa-
+tion from the different modalities along with the question
+and the learnable tokens to the encoder to represent in the
+[PAGE] tokens the most relevant information of the page
+conditioned by the question. More formally, for each page
+pj ∈P = {p0, . . . , pK}, let Vj = {v0, . . . , vN} be the
+patch visual features, Q = {q0, . . . , qm} the tokenized
+question, Oj = {o1, . . . , on} the page OCR tokens and
+Kj = {k0, . . . , kM} the learnable [PAGE] tokens. Then,
+
+we embed the OCR tokens and question using Eq. (1) to
+obtain the OCR Eo
+j and question Eq encoded features. And
+concatenate all the inputs [Kj; Vj; Eq; Eo
+j ] to feed to the
+transformer encoder. Finally, all the contextualized K
+′ out-
+put tokens of all pages are concatenated to create a holistic
+representation of the document D = [K
+′
+0; . . . ; KK′], which
+is sent to the decoder that will generate the answer, and to
+the answer page prediction module.
+
+Answer page identiﬁcation module:
+Following the
+trend to look for interpretability of the answers in
+VQA [26], in parallel to the the answer generation in the
+decoder, the contextualized [PAGE] tokens D are fed to a
+classiﬁcation layer that outputs the index of the page where
+the answer is found.
+
+Pre-training strategy: Since T5 was trained without
+layout information, inspired by [2] we propose a hier-
+archical layout-aware pretraining task to align the layout
+and semantic textual representations, while providing the
+[PAGE] tokens with the ability to attend to the other to-
+kens. Similar to the standard de-noising task, the layout-
+aware de-noising task masks a span of tokens and forces
+the model to predict the masked tokens. Unlike the normal
+de-noising task, the encoder has access to the rough location
+of the masked tokens, which encourages the model to fully
+utilize the layout information when performing this task.
+In addition, the masked tokens must be generated from the
+contextualized K
+′ [PAGE] tokens created by the encoder,
+which forces the model to embed the tokens with relevant
+information regarding the proposed task.
+
+Training strategy: Even though Hi-VT5 keeps the same
+
+5
+
+=== PAGE 6 ===
+Max Seq.
+Ans. Page
+Model
+Size
+Parameters
+Length
+Setup
+Accuracy
+ANLS
+Accuracy
+
+Oracle
+39.77
+0.5904
+100.00
+BERT [7]
+Large
+334M
+512
+Max Conf.
+34.78
+0.5347
+71.24
+Concat
+27.41
+0.4183
+51.61
+Oracle
+52.48
+0.6177
+100.00
+Longformer [1]
+Base
+148M
+4096
+Max Conf.
+45.87
+0.5506
+70.37
+Concat
+43.91
+0.5287
+71.17
+Oracle
+55.31
+0.6450
+100.00
+Big Bird [30]
+Base
+131M
+4096
+Max Conf.
+49.57
+0.5854
+72.27
+Concat
+41.06
+0.4929
+67.54
+Oracle
+58.81
+0.6729
+100.00
+LayoutLMv3 [9]
+Base
+125M
+512
+Max Conf.
+42.70
+0.5513
+74.02
+Concat
+38.47
+0.4538
+51.94
+Oracle
+59.00
+0.6814
+100.00
+T5 [20]
+Base
+223M
+512
+Max Conf.
+32.68
+0.4028
+46.05
+Concat
+41.80
+0.5050
+–
+
+Hi-VT5 (Ours)
+Base
+316M
+20480
+Oracle
+50.01
+0.6572
+100.00
+Multipage
+48.28
+0.6201
+79.23
+
+Table 2. Baselines and proposed method Hi-VT5 results on MP-DocVQA dataset. Baselines are evaluated on three
+different setups: oracle, concat and ‘max conf.’. The proposed method is evaluated only on the oracle setup and the
+realistic multi-page setting. We highlight in bold the best results for the oracle and any multi-page (oracle and ‘max
+conf.’) setup.
+
+model complexity as the sum of their independent compo-
+nents (T5BASE (223M) + DiTBASE (85M)) and despite being
+capable to accept input sequences of up to 20480 tokens,
+the amount of gradients computed at training time scales
+linearly with the number of pages since each page is passed
+separately through the encoder and the gradients are stored
+in memory. Consequently, it is similar to have a batch size
+P times bigger in the encoder compared to a single page
+setting. While this could be tackled by parallelizing the gra-
+dients corresponding to a set of pages into different GPUs,
+we offer an alternative strategy using limited resources. We
+train the model on shortened versions of the documents with
+only two pages: the page where the answer is found and the
+previous or posterior page. Even though this drops the over-
+all performance of the model, as we show in Appendix C,
+training with only 2 pages is enough to learn the hierarchi-
+cal representation of the model achieving results close to the
+ones using the whole document, and offers a good trade-off
+in terms of memory requirements. However, after the train-
+ing phase the decoder and the answer page identiﬁcation
+module can’t deal with the full version of the documents of
+up to 20 pages. For this reason, we perform a ﬁnal ﬁne-
+tuning phase using the full-length documents and freezing
+the encoder weights.
+
+5. Experiments
+
+To evaluate the performance of the methods, we use the
+standard evaluation metrics in DocVQA, accuracy and Av-
+erage Normalized Levenshtein Similarity (ANLS) [4]. To
+assess the page identiﬁcation we use accuracy.
+
+5.1. Baselines
+
+As Multi-Page DocVQA is a new task, we adapt several
+state-of-the-art methods as baselines to analyze their lim-
+itations in the multi-page setup and compare their perfor-
+mance against our proposed method. We choose BERT [7]
+because it was the ﬁrst question-answering method based on
+transformers, and it shows the performance of such a simple
+baseline. Longformer [1] and Big Bird [30] because they
+are specially designed to deal with long sequences, which
+might be beneﬁcial for the multi-page setting. In the case
+of Big Bird it can work following two different strategies.
+The former, Internal Transformer Construction (ITC) only
+sets the global attention over one single token, while the
+Extended Transformer Construction (ETC) sets the global
+attention over a set of tokens. Although the latter strategy
+is the desired setup for question-answering tasks by setting
+all the question tokens with global attention, the current re-
+leased code only supports the ITC strategy and hence, we
+limit our experiments to this attention strategy. We also
+use LayoutLMv3 [9] because it is the current public state-
+of-the-art method on the SingleDocVQA task and uses ex-
+plicit visual features by representing the document in image
+patches. Finally, T5 [20] because it is the only generative
+baseline and the backbone of our proposed method.
+However, all these methods are not directly applicable to
+a multi-page scenario. Consequently, we deﬁne three dif-
+ferent setups to allow them to be evaluated on this task.
+In the ‘oracle’ setup, only the page that contains the an-
+swer is given as input to the transformer model. Thus, this
+setup aims at mimicking the Single page DocVQA task. It
+
+6
+
+=== PAGE 7 ===
+Oracle baselines vs Hi-VT5 (oracle)
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+
+ANLS
+
+Max Conf. baselines vs Hi-VT5
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+
+ANLS
+
+Concat baselines vs Hi-VT5
+
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+
+ANLS
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+Answer page position
+
+BertQA
+Longformer
+BigBird
+LayoutLMv3
+T5
+Hi-VT5
+
+Figure 4. Methods ANLS by answer page position. The ﬁgure shows the answering performance of the different baselines and Hi-VT5
+in the oracle setup (top), and the baselines in the ‘max conf.’ (middle) and concat (bottom) setup against Hi-VT5 using its answer page
+identiﬁcation module. Notice that the breakdown of the scores is NOT performed on the number of the document pages, but in which page
+the answer is found.
+
+shows the raw answering capabilities of each model regard-
+less of the size of the input sequences they can accept. So,
+it should be seen as a theoretical maximum performance,
+assuming that the method has correctly identiﬁed the page
+where the information is found. In the ‘concat’ setup, the
+context input to the transformer model is the concatenation
+of the contexts of all the pages of the document. This can be
+considered the most realistic scenario where the whole doc-
+ument is given as a single input. It is expected that the large
+amount of input data becomes challenging for the baselines.
+The page corresponding to the predicted start index is used
+as the predicted page, except for T5, since being a gener-
+ative method it does not predict the start index. Finally,
+max conf is the third setup, which is inspired in the strategy
+that the best performing methods in the DocCVQA chal-
+lenge [23] use to tackle the big collection of documents. In
+this case, each page is processed separately by the model,
+providing an answer for every page along with a conﬁdence
+score in the form of logits. Then, the answer with the high-
+est conﬁdence is selected as the ﬁnal answer with the corre-
+sponding page as the predicted answer page.
+For BERT, Longformer, Big Bird and T5 baselines we
+create the context following the standard practice of con-
+catenating the OCR words in the image following the read-
+ing (top-left to bottom-right) order. For all the methods, we
+use the Huggingface [27] implementation and pre-trained
+weights from the most similar task available. We describe
+the speciﬁc initialization weights and training hyperparam-
+eters in Appendix D.
+
+5.2. Baseline results
+
+As we show in Tab. 2, the method with the best an-
+swering performance in the oracle setup (i.e. when the an-
+
+swer page is provided) is T5, followed by LayoutLMv3, Big
+Bird, Longformer and BERT. This result is expected since
+this setup is equivalent to the single page document setting,
+where T5 has already demonstrated its superior results. In
+contrast, in the ‘max conf.’ setup, when the logits of the
+model are used as a conﬁdence score to rank the answers
+generated for each page, T5 performs the worst because the
+softmax layer used across the vocabulary turns the logits un-
+usable as a conﬁdence to rank the answers. Finally, in the
+concat setup, when the context of all pages are concatenated
+Longformer outperforms the rest, showing its capability to
+deal with long sequences as seen in Fig. 4, which shows
+that the performance gap increases as long as the answer
+page is placed at the end of the document. The second best
+performing method in this setting is T5, which might seem
+surprising due to its reduced sequence length. However,
+looking at Fig. 4 it is possible to see that is good on ques-
+tions whose answers can ﬁt into the input sequence, while it
+is not capable to answer the rest. In contrast, Big Bird is ca-
+pable to answer questions that require long sequences since
+its maximum input length is 4096 as Longformer. Never-
+theless, it performs worse due to the ITC strategy Big Bird
+is using, which do not set global attention to all question
+tokens and consequently, as long as the question and the
+answer tokens become more distant, it is more difﬁcult to
+model the attention between the required information to an-
+swer the question.
+
+5.3. Hi-VT5 results
+
+In our experiments we ﬁxed the number of [PAGE] to-
+kens to M = 10, through experimental validation explained
+in detail in Appendix B. We observed no signiﬁcant im-
+provements beyond this number. We pretrain Hi-VT5 on
+
+7
+
+=== PAGE 8 ===
+hierarchical aware de-noising task on a subset of 200,000
+pages of OCR-IDL [3] for one epoch. Then, we Train on
+MP-DocVQA for 10 epochs with the 2-page shortened ver-
+sion of the documents and ﬁnally, perform the ﬁne-tuning
+of the decoder and answer page identiﬁcation module with
+the full length version of the documents for 1 epoch. During
+training and ﬁne-tuning all layers of the DiT visual encoder
+are frozen except a last fully connected projection layer.
+Hi-VT5 outperforms all the other methods both on an-
+swering and page identiﬁcation in the concat and ‘max conf.’
+setups, which are the most realistic scenarios. In addition,
+when looking closer at the ANLS per answer page position
+(see Fig. 4), the performance gap becomes more signiﬁcant
+when the answers are located at the end of the document,
+even compared with Longformer, which is speciﬁcally de-
+signed for long input sequences. In contrast, Hi-VT5 shows
+a performance drop in the ‘oracle’ setup compared to the
+original T5. This is because it must infer the answer from a
+compact summarized representation of the page, while T5
+has access to the whole page representation. This shows
+that the page representation obtained by the encoder has still
+margin for improvement.
+Finally, identifying the page where the answer is found
+at the same time as answering the question allows to bet-
+ter interpret the method’s results. In Tab. 2 we can see that
+Hi-VT5 obtains a better answer page identiﬁcation perfor-
+mance than all the other baseline methods. In addition, in
+Fig. 5 we show that it is capable to predict the correct page
+even when it cannot provide the correct answer. Interest-
+ingly, it answers correctly some questions for which the pre-
+dicted page is wrong, which means that the answer has been
+inferred from a prior learned bias instead of the actual input
+data. We provide more details by analyzing the attention of
+Hi-VT5 in Appendix F.
+
+anls = 1
+0.5 
+ anls < 1
+anls < 0.5
+Answer
+
+Correct
+Wrong
+Answer page prediction
+
+1613
+1286
+1098
+
+242
+284
+496
+
+Figure 5. Matrix showing the Hi-VT5 correct and wrong answered
+questions depending on the answer page prediction module result.
+
+6. Ablation studies
+
+To validate the effectiveness of each feature proposed
+in Hi-VT5, we perform an ablation study and show re-
+
+sults in Tab. 3. Without the answer page prediction module
+the model performs slightly worse on the answering task,
+showing that both tasks are complementary and the correct
+page prediction helps to answer the question. The most sig-
+niﬁcant boost comes from the hierarchical de-noising pre-
+training task, since it allows the [PAGE] tokens to learn
+better how to represent the content of the document. The
+last ﬁne-tuning phase where the decoder and the answer
+page prediction module are adapted to the 20 pages max-
+imum length of the MP-DocVQA documents, is specially
+important for the answer page prediction module because
+the classiﬁcation layer predicts only page indexes seen dur-
+ing training and hence, without ﬁnetuning it can only pre-
+dict the ﬁrst or the second page of the documents as the an-
+swer page. Finally, when removing the visual features the
+ﬁnal scores are slightly worse, which has also been show in
+other works in the literature [2,9,18], the most relevant in-
+formation is conveyed within the text and its position, while
+explicit visual features are not specially useful for grayscale
+documents.
+
+Method
+Accuracy
+ANLS
+Ans. Page Acc.
+
+Hi-VT5
+48.28
+0.6201
+79.23
+
+–2D-pos
+46.12
+0.5891
+78.21
+
+–Vis. Feat.
+46.82
+0.5999
+78.22
+
+–APPM
+47.78
+0.6130
+00.00
+
+–Pretrain
+42.10
+0.5864
+81.47
+
+–Fine-tune
+42.86
+0.6263
+55.74
+
+Table 3. Hi-VT5 ablation studies. We study the effect of remov-
+ing different components independently from Hi-VT5 namely the
+2D position embedding (2D-pos), visual features (Vis. Feat.), the
+answer page prediction module (APPM), the pretraining (Pretrain)
+and the last ﬁne-tuning (Fine-tune) phase of the decoder and an-
+swer page prediction module.
+
+7. Conclusions
+
+In this work, we propose the task of Visual Question An-
+swering on multi-page documents and make public the MP-
+DocVQA dataset. To show the challenges the task poses to
+current DocVQA methods, we convey an analysis of state-
+of-the-art methods showing that even the ones designed to
+accept long sequences are not capable to answer questions
+posed on the ﬁnal pages of a document. In order to ad-
+dress these limitations, we propose the new method Hi-VT5
+that, without increasing the model complexity, can accept
+sequences up to 20,480 tokens and answer the questions re-
+gardless of the page in which the answer is placed. Finally,
+we show the effectiveness of each of the components in the
+method, and perform an analysis of the results showing how
+the answer page prediction module can help to identify an-
+swers that might be inferred from prior learned bias instead
+of the actual input data.
+
+8
+
+=== PAGE 9 ===
+Acknowledgements
+
+This work has been supported by the UAB PIF schol-
+arship B18P0070, the Consolidated Research Group 2017-
+SGR-1783 from the Research and University Department
+of the Catalan Government, and the project PID2020-
+116298GB-I00, from the Spanish Ministry of Science and
+Innovation.
+
+References
+
+[1] Iz Beltagy, Matthew E Peters, and Arman Cohan.
+Long-
+former: The long-document transformer.
+arXiv preprint
+arXiv:2004.05150, 2020. 3, 6
+[2] Ali Furkan Biten, Ron Litman, Yusheng Xie, Srikar Ap-
+palaraju, and R Manmatha. Latr: Layout-aware transformer
+for scene-text vqa. In Proceedings of the IEEE/CVF Con-
+ference on Computer Vision and Pattern Recognition, pages
+16548–16558, 2022. 3, 4, 5, 8
+[3] Ali Furkan Biten, Ruben Tito, Lluis Gomez, Ernest Val-
+veny, and Dimosthenis Karatzas.
+Ocr-idl:
+Ocr annota-
+tions for industry document library dataset. arXiv preprint
+arXiv:2202.12985, 2022. 8
+[4] Ali Furkan Biten, Rub`en Tito, Andres Maﬂa, Lluis Gomez,
+Marc¸al Rusinol, Ernest Valveny, CV Jawahar, and Dimos-
+thenis Karatzas. Scene text visual question answering. In
+Proceedings of the IEEE/CVF International Conference on
+Computer Vision, pages 4291–4301, 2019. 6
+[5] Zihang Dai, Zhilin Yang, Yiming Yang, Jaime G Carbonell,
+Quoc Le, and Ruslan Salakhutdinov. Transformer-xl: At-
+tentive language models beyond a ﬁxed-length context. In
+Proceedings of the 57th Annual Meeting of the Association
+for Computational Linguistics, pages 2978–2988, 2019. 3
+[6] Brian Davis, Bryan Morse, Bryan Price, Chris Tensmeyer,
+Curtis Wigington, and Vlad Morariu. End-to-end document
+recognition and understanding with dessurt. arXiv e-prints,
+pages arXiv–2203, 2022. 3
+[7] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina
+Toutanova. Bert: Pre-training of deep bidirectional trans-
+formers for language understanding. In Proceedings of the
+2019 Conference of the North American Chapter of the As-
+sociation for Computational Linguistics: Human Language
+Technologies, Volume 1 (Long and Short Papers), pages
+4171–4186, 2019. 2, 3, 5, 6, 11
+[8] Łukasz Garncarek, Rafał Powalski, Tomasz Stanisławek,
+Bartosz Topolski, Piotr Halama, Michał Turski, and Filip
+Grali´nski. Lambert: layout-aware language modeling for in-
+formation extraction. In International Conference on Doc-
+ument Analysis and Recognition, pages 532–547. Springer,
+2021. 3
+[9] Yupan Huang, Tengchao Lv, Lei Cui, Yutong Lu, and Furu
+Wei. Layoutlmv3: Pre-training for document ai with uniﬁed
+text and image masking. arXiv preprint arXiv:2204.08387,
+2022. 1, 3, 4, 6, 8
+[10] Geewook Kim, Teakgyu Hong, Moonbin Yim, JeongYeon
+Nam, Jinyoung Park, Jinyeong Yim, Wonseok Hwang, Sang-
+doo Yun, Dongyoon Han, and Seunghyun Park.
+Ocr-free
+
+document understanding transformer. In European Confer-
+ence on Computer Vision, pages 498–517. Springer, 2022.
+3
+[11] Zhenzhong Lan, Mingda Chen, Sebastian Goodman, Kevin
+Gimpel, Piyush Sharma, and Radu Soricut. Albert: A lite
+bert for self-supervised learning of language representations.
+arXiv preprint arXiv:1909.11942, 2019. 3
+[12] Junlong Li, Yiheng Xu, Tengchao Lv, Lei Cui, Cha Zhang,
+and Furu Wei. Dit: Self-supervised pre-training for docu-
+ment image transformer. arXiv preprint arXiv:2203.02378,
+2022. 5
+[13] Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar
+Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettle-
+moyer, and Veselin Stoyanov. Roberta: A robustly optimized
+bert pretraining approach. arXiv preprint arXiv:1907.11692,
+2019. 3
+[14] Jiasen Lu, Christopher Clark, Rowan Zellers, Roozbeh Mot-
+taghi, and Aniruddha Kembhavi.
+Uniﬁed-io: A uniﬁed
+model for vision, language, and multi-modal tasks. arXiv
+preprint arXiv:2206.08916, 2022. 3
+[15] Minesh Mathew, Viraj Bagal, Rub`en Tito, Dimosthenis
+Karatzas, Ernest Valveny, and CV Jawahar. Infographicvqa.
+In Proceedings of the IEEE/CVF Winter Conference on Ap-
+plications of Computer Vision, pages 1697–1706, 2022. 1,
+2
+[16] Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar.
+Docvqa: A dataset for vqa on document images. In Proceed-
+ings of the IEEE/CVF Winter Conference on Applications of
+Computer Vision, pages 2200–2209, 2021. 1, 2, 3, 11
+[17] Minesh Mathew, Ruben Tito, Dimosthenis Karatzas, R Man-
+matha, and CV Jawahar. Document visual question answer-
+ing challenge 2020. arXiv preprint arXiv:2008.08899, 2020.
+1, 2
+[18] Rafał Powalski, Łukasz Borchmann, Dawid Jurkiewicz,
+Tomasz Dwojak, Michał Pietruszka, and Gabriela Pałka. Go-
+ing full-tilt boogie on document understanding with text-
+image-layout transformer.
+In International Conference
+on Document Analysis and Recognition, pages 732–747.
+Springer, 2021. 1, 3, 4, 8
+[19] Le Qi, Shangwen Lv, Hongyu Li, Jing Liu, Yu Zhang, Qiao-
+qiao She, Hua Wu, Haifeng Wang, and Ting Liu. Duread-
+ervis: A: A chinese dataset for open-domain document visual
+question answering. In Findings of the Association for Com-
+putational Linguistics: ACL 2022, pages 1338–1351, 2022.
+2
+[20] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee,
+Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, Pe-
+ter J Liu, et al.
+Exploring the limits of transfer learning
+with a uniﬁed text-to-text transformer. J. Mach. Learn. Res.,
+21(140):1–67, 2020. 2, 3, 6
+[21] Victor Sanh,
+Lysandre Debut,
+Julien Chaumond,
+and
+Thomas Wolf. Distilbert, a distilled version of bert: smaller,
+faster, cheaper and lighter. arXiv preprint arXiv:1910.01108,
+2019. 3
+[22] Ryota Tanaka, Kyosuke Nishida, and Sen Yoshida.
+Vi-
+sualmrc: Machine reading comprehension on document im-
+ages. In Proceedings of the AAAI Conference on Artiﬁcial
+Intelligence, volume 35, pages 13878–13888, 2021. 2
+
+9
+
+=== PAGE 10 ===
+[23] Rub`en Tito, Dimosthenis Karatzas, and Ernest Valveny. Doc-
+ument collection visual question answering. In International
+Conference on Document Analysis and Recognition, pages
+778–792. Springer, 2021. 2, 7
+[24] Rub`en Tito, Minesh Mathew, CV Jawahar, Ernest Valveny,
+and Dimosthenis Karatzas. Icdar 2021 competition on doc-
+ument visual question answering. In International Confer-
+ence on Document Analysis and Recognition, pages 635–
+649. Springer, 2021. 2
+[25] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-
+reit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia
+Polosukhin. Attention is all you need. Advances in neural
+information processing systems, 30, 2017. 1, 3
+[26] Xinyu Wang, Yuliang Liu, Chunhua Shen, Chun Chet Ng,
+Canjie Luo, Lianwen Jin, Chee Seng Chan, Anton van den
+Hengel, and Liangwei Wang. On the general value of ev-
+idence, and bilingual scene-text visual question answering.
+In Proceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, pages 10126–10135, 2020.
+2, 5
+[27] Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chau-
+mond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim
+Rault, R´emi Louf, Morgan Funtowicz, et al. Transformers:
+State-of-the-art natural language processing.
+In Proceed-
+ings of the 2020 conference on empirical methods in natural
+language processing: system demonstrations, pages 38–45,
+2020. 7
+[28] Yiheng Xu, Minghao Li, Lei Cui, Shaohan Huang, Furu Wei,
+and Ming Zhou. Layoutlm: Pre-training of text and layout
+for document image understanding. In Proceedings of the
+26th ACM SIGKDD International Conference on Knowledge
+Discovery & Data Mining, pages 1192–1200, 2020. 1, 3
+[29] Yang Xu, Yiheng Xu, Tengchao Lv, Lei Cui, Furu Wei,
+Guoxin Wang, Yijuan Lu, Dinei Florencio, Cha Zhang,
+Wanxiang Che, et al. Layoutlmv2: Multi-modal pre-training
+for visually-rich document understanding. In Proceedings
+of the 59th Annual Meeting of the Association for Compu-
+tational Linguistics and the 11th International Joint Confer-
+ence on Natural Language Processing (Volume 1: Long Pa-
+pers), pages 2579–2591, 2021. 1, 3
+[30] Manzil Zaheer, Guru Guruganesh, Kumar Avinava Dubey,
+Joshua Ainslie, Chris Alberti, Santiago Ontanon, Philip
+Pham, Anirudh Ravula, Qifan Wang, Li Yang, et al. Big
+bird: Transformers for longer sequences. Advances in Neu-
+ral Information Processing Systems, 33:17283–17297, 2020.
+3, 6
+[31] Fengbin Zhu, Wenqiang Lei, Fuli Feng, Chao Wang,
+Haozhou Zhang, and Tat-Seng Chua. Towards complex doc-
+ument understanding by discrete reasoning. In Proceedings
+of the 30th ACM International Conference on Multimedia,
+pages 4857–4866, 2022. 2
+
+10
+
+=== PAGE 11 ===
+A. MP-DocVQA construction process
+
+As described in Sec. 3.1, the source data of the MP-
+DocVQA dataset is the SingleDocVQA [16] dataset. The
+ﬁrst row of Tab. 4 shows the number of documents, pages
+and questions in this dataset. The ﬁrst step to create the
+MP-DocVQA dataset was to download and append to the
+existing documents their previous and posterior pages, in-
+creasing the number of page images from 12,767 to 64,057,
+as shown in the second row of Tab. 4.
+
+Documents
+Pages
+Questions
+
+SingleDocVQA
+6,071
+12,767
+50,000
+MP-DocVQA (full)
+6,071
+64,057
+50,000
+MP-DocVQA (ﬁltered)
+5,928
+60,884
+46,176
+MP-DocVQA (20 page limit)
+5,928
+47,952
+46,176
+MP-DocVQA (multi-page)
+3,824
+39,688
+39,688
+
+Table 4. Statistics of the MP-DocVQA during its construction pro-
+cess.
+
+However, not all questions are suited to be asked on
+multi-page documents. Therefore, we performed an anal-
+ysis based on manually selected key-words that appear in
+the questions, searching for those questions whose answer
+becomes ambiguous when they are posed over a multi-page
+document. Some of the selected key-words are shown in
+table Tab. 6, along with some examples of potentially am-
+biguous questions containing those key-words. The most
+clear example is with the word ’document’. When look-
+ing at each document page separately, we can observe that
+many times they start with a big text on the top that can
+be considered as the title, which is actually the answer in
+the single page DocVQA scenario when the question asks
+about the title of the document. However, this pattern is
+repeated in every page of the document, making the ques-
+tion impossible to answer when multiple pages are taken
+into account. Moreover, even if there is only one page with
+a title, the answer can still be considered wrong, since the
+title of the document is always found in the ﬁrst page like
+in the example in Fig. 1. On the other hand, when we an-
+alyzed more closely other potentially ambiguous selected
+key-words such as ’image’, ’appears’ or ’graphic’ we found
+out that the answers were not always ambiguous and also
+the amount of questions with those words was negligible
+compared to the entire dataset. Thus, we decided to keep
+those questions in our dataset. Finally, we found that the
+key-word ’title’ was mostly ambiguous only when it was
+written along with the word ’document’. Hence, we decided
+to remove only the questions with the word ’document’ in
+it, while keeping all the rest. This ﬁltered version, which is
+represented in the third row of Tab. 4 is the dataset version
+that was released and used in the experiments.
+Nevertheless, it is important to notice that not all the
+
+11
+
+questions in MP-DocVQA are posed over multi-page docu-
+ments. We keep the documents with a single page because
+they are also a possible case in a real life scenario. How-
+ever, as showed in the fourth row of Tab. 4, the questions
+posed over multiple pages represent the 85.95% of all the
+questions in the dataset.
+
+B. Number of [PAGE] tokens
+
+Hi-VT5 embeds the most relevant information from each
+page conditioned by a question into M [PAGE] tokens.
+However, we hypothesize that contrary to BERT [7], which
+represents a sentence with a single [CLS] token, Hi-VT5
+will require more than one token to represent a whole page,
+since it conveys more information. Consequently, we per-
+form an experimental study to ﬁnd the optimum number of
+[PAGE] tokens to use. We start by deﬁning the maximum
+number of tokens M that can be used, which is limited by
+the decoder input sequence length S, and the number of
+pages P that must be processed. Formally,
+
+M = int
+ S
+
+
+(2)
+
+P
+
+We can set M as an hyperparameter to select depending
+on the number of pages we need to process, where in the
+extreme cases we can represent a single page with 1024
+[PAGE] tokens, or a 1024 page document with a single
+token for each page.
+Constraining to the 20 pages documents scenario of MP-
+DocVQA, the maximum possible number of tokens M
+would be 51. We performed a set of experiments with differ-
+ent [PAGE] tokens to ﬁnd the optimal value. As we show
+in Tab. 5, the model is able to answer correctly some ques-
+tions even when using only one or two tokens. However,
+the performance increases signiﬁcantly when more tokens
+are used. Nevertheless, the model does not beneﬁt from us-
+ing more than 10 tokens, since it performs similarly either
+with 10 or 25 tokens. Moreover, the performance decreases
+when using more. This can be explained because the infor-
+mation extracted from each page can be fully represented
+by 10 tokens, while using more, not only does not provide
+any beneﬁt, but also makes the training process harder.
+
+[PAGE]
+Accuracy
+ANLS
+Ans. Page
+Tokens
+Accuracy
+
+1
+36.41
+0.4876
+79.87
+2
+37.94
+0.5282
+79.88
+5
+39.31
+0.5622
+80.77
+10
+42.10
+0.5864
+81.47
+25
+42.16
+0.5896
+81.35
+50
+30.63
+0.5768
+59.18
+
+Table 5. Results of Hi-VT5 with different [PAGE] tokens.
+
+=== PAGE 12 ===
+Document (3824)
+Image (72)
+Appears (15)
+Title (1836)
+
+What is the subject of the doc-
+ument/letter?
+What is the number of calories
+written in the image?
+Whose name appears on top of
+the schedule?
+What is the title of this docu-
+ment?
+
+What is the title of the docu-
+ment?
+What does the image say?
+What is the name of registered
+agent as it appears of record?
+What is the title of the table?
+
+In the image of the man with a
+trophy, what is the name of the
+awards given?
+
+What
+date
+is
+the
+meeting
+scheduled to develop the over-
+all structure of the document?
+
+Who appears in the photo-
+graph at the top of the doc-
+ument
+standing
+alone
+with
+Nehru?
+
+Which are prescribed earlier in
+the treatment of type 2 diabetes
+under the title of ”critical suc-
+cess factors”?
+
+What is the subject of the doc-
+ument?
+What type of product is on the
+image?
+Which company appears ﬁrst
+among the attendees?
+What is the title of the dia-
+gram?
+
+What ‘council’ is mentioned in
+the document?
+In the image of the playing
+card pack, what is the number
+on the card of diamonds?
+
+Which is the numerical rating
+that appears most number of
+times?
+
+Who prepared the controver-
+sial report entitled ”Dietary
+Goals for the United States”?
+
+What is the title of this page?
+
+Which date is mentioned at the
+end of the ‘document’?
+What is the name of the com-
+pany in the image?
+Which is the page number
+greater than 28, that appears
+only once?
+
+Table 6. Key-words used to ﬁnd inadequate questions over multi-page documents. In the title row, following each key-word is showed the
+number of questions in SingleDocVQA with that word.
+
+C. Document pages during training
+
+As described in Sec. 4, it is not feasible to train with 20
+page length documents due to training resource limitations.
+However, as we show in Tab. 7, even though the model per-
+forms signiﬁcantly worse when trained with a single page,
+the returns become diminishing when training with more
+than 2. Thus, as explained in Sec. 4 we decided to use 2
+pages in the ﬁrst stage of training.
+
+Trained pages
+Acc
+ANLS
+
+1
+22.96
+0.3860
+2
+33.37
+0.5577
+5
+34.08
+0.5730
+10
+34.25
+0.5792
+
+Table 7. Experiments showing the results when training with dif-
+ferent number of document pages and tested with the document
+original length.
+
+12
+
+D. Hyperparameters
+
+BERT
+Longformer
+BigBird
+T5
+Hi-VT5†
+
+Model size
+large
+base
+base
+base
+base
+Parameters
+334M
+148M
+131M
+223M
+316M
+Model initial weigths
+SingleDocVQA
+SQuADv1
+TrivaQA
+C4
+C4
+Max Seq. Length
+512
+4096
+4096
+512
+20480
+Training Loss
+CE
+CE
+CE
+CE
+CE
+batch size
+32
+8
+8
+20
+8
+lr
+5e-5
+1e-4
+3e-5
+2e-4
+2e-4
+optimizer
+AdamW
+AdamW
+AdamW
+AdamW
+AdamW
+scheduler
+linear
+linear
+linear
+linear
+linear
+warmup iterations
+1000
+1000
+1000
+1000
+1000
+training epochs
+1
+10
+10
+10
+1 - 10 - 1
+
+Table 8.
+Hyperparameters of the baselines and the proposed
+method that were used to train and evaluate on MP-DocVQA.
+†: Hi-VT5 refers to all three pre-training, training and ﬁne-tune
+stages. The only difference is the number of epochs: 1, 10 and 1
+respectively. Training loss CE denotes CrossEntropy loss.
+
+=== PAGE 13 ===
+Oracle baselines vs Hi-VT5 (oracle)
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+0
+20
+40
+60
+80
+100
+
+Precision
+
+Max Conf. baselines vs Hi-VT5
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+0
+20
+40
+60
+80
+100
+
+Precision
+
+Concat baselines vs Hi-VT5
+
+0
+20
+40
+60
+80
+100
+
+Precision
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+Answer page position
+
+BertQA
+Longformer
+BigBird
+LayoutLMv3
+T5
+Hi-VT5
+
+Figure 6. Accuracy of page identiﬁcation as a function of answer page position. The ﬁgure shows the page identiﬁcation accuracy
+of the different baselines and Hi-VT5 in the oracle setup (top), and the baselines in the ‘max conf.’ (middle) and concat (bottom) setup
+against Hi-VT5 using the page identiﬁcation module. Notice that the breakdown of the scores is NOT performed on the number of pages
+the document, but in which page the answer is found.
+
+E. Page identiﬁcation accuracy by answer page
+position
+
+In Fig. 6 we show the answer page identiﬁcation accu-
+racy of the different baselines and the proposed method, as
+a function of the page number of the answer. The over-
+all performance follows a similar behavior as the answer
+scores. Longformer is the baseline that performs the best
+in the concat setting, and and the performance gap between
+this and the rest of the baselines becomes more signiﬁcant
+as the answer page is located in the ﬁnal pages of the docu-
+ment. However, Hi-VT5 outperforms all the baselines by a
+big margin.
+
+13
+
+F. Hi-VT5 attention visualization
+
+To further explore the information that Hi-VT5 embeds
+into the [PAGE] tokens, we show the attention scores for
+some examples in MP-DocVQA. The attention of Fig. 7a,
+corresponds to the ﬁrst [PAGE] token, which usually per-
+forms a global attention over the whole document with a
+slight emphasis on the question tokens, which provides a
+holistic representation of the page.
+Other tokens like in
+Fig. 7c focuses its attention over the other [PAGE], and
+question tokens. More importantly, there is always a token
+that focuses its attention to the provided answer like in Figs.
+7b and 7d.
+
+=== PAGE 14 ===
+(a) Global attention over all the text in the page
+
+(c) Attention focused over the rest of the [PAGE] and question
+tokens.
+
+(b) Attention focused over the OCR tokens corresponding to the
+answer (7 June, 1988)
+
+(d) Attention focused over the OCR tokens corresponding to the
+answer ($115.872)
+
+Figure 7. Visualization of the Hi-VT5 attention scores.
+
+14

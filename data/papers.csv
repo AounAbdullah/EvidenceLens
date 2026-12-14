@@ -1,0 +1,31 @@
+﻿paper_id,title,group,arxiv_id,abstract_url,pdf_url,metadata_verified,full_text_reviewed
+P001,LayoutLM: Pre-training of Text and Layout for Document Image Understanding,layout_models,1912.13318,https://arxiv.org/abs/1912.13318,https://arxiv.org/pdf/1912.13318,True,False
+P002,LayoutLMv2: Multi-modal Pre-training for Visually-Rich Document Understanding,layout_models,2012.14740,https://arxiv.org/abs/2012.14740,https://arxiv.org/pdf/2012.14740,True,False
+P003,LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking,layout_models,2204.08387,https://arxiv.org/abs/2204.08387,https://arxiv.org/pdf/2204.08387,True,False
+P004,DocFormer: End-to-End Transformer for Document Understanding,layout_models,2106.11539,https://arxiv.org/abs/2106.11539,https://arxiv.org/pdf/2106.11539,True,False
+P010,OCR-free Document Understanding Transformer,ocr_free_and_visual_models,2111.15664,https://arxiv.org/abs/2111.15664,https://arxiv.org/pdf/2111.15664,True,False
+P005,LiLT: A Simple yet Effective Language-Independent Layout Transformer for Structured Document Understanding,layout_models,2202.13669,https://arxiv.org/abs/2202.13669,https://arxiv.org/pdf/2202.13669,True,False
+P006,BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents,layout_models,2108.04539,https://arxiv.org/abs/2108.04539,https://arxiv.org/pdf/2108.04539,True,False
+P007,StructuralLM: Structural Pre-training for Form Understanding,layout_models,2105.11210,https://arxiv.org/abs/2105.11210,https://arxiv.org/pdf/2105.11210,True,False
+P008,LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding,layout_models,2104.08836,https://arxiv.org/abs/2104.08836,https://arxiv.org/pdf/2104.08836,True,False
+P009,"Unifying Vision, Text, and Layout for Universal Document Processing",layout_models,2212.02623,https://arxiv.org/abs/2212.02623,https://arxiv.org/pdf/2212.02623,True,False
+P011,TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models,ocr_free_and_visual_models,2109.10282,https://arxiv.org/abs/2109.10282,https://arxiv.org/pdf/2109.10282,True,False
+P012,Nougat: Neural Optical Understanding for Academic Documents,ocr_free_and_visual_models,2308.13418,https://arxiv.org/abs/2308.13418,https://arxiv.org/pdf/2308.13418,True,False
+P013,Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding,ocr_free_and_visual_models,2210.03347,https://arxiv.org/abs/2210.03347,https://arxiv.org/pdf/2210.03347,True,False
+P014,MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering,ocr_free_and_visual_models,2212.09662,https://arxiv.org/abs/2212.09662,https://arxiv.org/pdf/2212.09662,True,False
+P015,DePlot: One-shot visual language reasoning by plot-to-table translation,ocr_free_and_visual_models,2212.10505,https://arxiv.org/abs/2212.10505,https://arxiv.org/pdf/2212.10505,True,False
+P016,End-to-end Document Recognition and Understanding with Dessurt,ocr_free_and_visual_models,2203.16618,https://arxiv.org/abs/2203.16618,https://arxiv.org/pdf/2203.16618,True,False
+P017,DocLLM: A layout-aware generative language model for multimodal document understanding,ocr_free_and_visual_models,2401.00908,https://arxiv.org/abs/2401.00908,https://arxiv.org/pdf/2401.00908,True,False
+P018,mPLUG-DocOwl: Modularized Multimodal Large Language Model for Document Understanding,ocr_free_and_visual_models,2307.02499,https://arxiv.org/abs/2307.02499,https://arxiv.org/pdf/2307.02499,True,False
+P019,mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding,ocr_free_and_visual_models,2403.12895,https://arxiv.org/abs/2403.12895,https://arxiv.org/pdf/2403.12895,True,False
+P020,"Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",ocr_free_and_visual_models,2308.12966,https://arxiv.org/abs/2308.12966,https://arxiv.org/pdf/2308.12966,True,False
+P021,Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution,ocr_free_and_visual_models,2409.12191,https://arxiv.org/abs/2409.12191,https://arxiv.org/pdf/2409.12191,True,False
+P022,DocVQA: A Dataset for VQA on Document Images,benchmarks_and_retrieval,2007.00398,https://arxiv.org/abs/2007.00398,https://arxiv.org/pdf/2007.00398,True,False
+P023,InfographicVQA,benchmarks_and_retrieval,2104.12756,https://arxiv.org/abs/2104.12756,https://arxiv.org/pdf/2104.12756,True,False
+P024,Hierarchical multimodal transformers for Multi-Page DocVQA,benchmarks_and_retrieval,2212.05935,https://arxiv.org/abs/2212.05935,https://arxiv.org/pdf/2212.05935,True,False
+P025,FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents,benchmarks_and_retrieval,1905.13538,https://arxiv.org/abs/1905.13538,https://arxiv.org/pdf/1905.13538,True,False
+P026,PubTables-1M: Towards comprehensive table extraction from unstructured documents,benchmarks_and_retrieval,2110.00061,https://arxiv.org/abs/2110.00061,https://arxiv.org/pdf/2110.00061,True,False
+P027,PubLayNet: largest dataset ever for document layout analysis,benchmarks_and_retrieval,1908.07836,https://arxiv.org/abs/1908.07836,https://arxiv.org/pdf/1908.07836,True,False
+P028,DocBank: A Benchmark Dataset for Document Layout Analysis,benchmarks_and_retrieval,2006.01038,https://arxiv.org/abs/2006.01038,https://arxiv.org/pdf/2006.01038,True,False
+P029,DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis,benchmarks_and_retrieval,2206.01062,https://arxiv.org/abs/2206.01062,https://arxiv.org/pdf/2206.01062,True,False
+P030,ColPali: Efficient Document Retrieval with Vision Language Models,benchmarks_and_retrieval,2407.01449,https://arxiv.org/abs/2407.01449,https://arxiv.org/pdf/2407.01449,True,False

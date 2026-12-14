@@ -1,0 +1,15 @@
+{
+  "total_questions": 30,
+  "answerable": 27,
+  "status_counts": {
+    "answered": 25,
+    "support_check_failed": 5
+  },
+  "mean_elapsed_seconds": 3.4211666666666667,
+  "raw_recall_at6": 0.43209876543209874,
+  "gated_recall_at6": 0.43209876543209874,
+  "raw_mrr_at6": 0.31790123456790126,
+  "gated_mrr_at6": 0.31790123456790126,
+  "selected_span_chunk_recall": 0.345679012345679,
+  "metric_note": "Chunk metrics are computed over answerable questions with listed gold chunks; gold set is not exhaustive. Status counts are not correctness. Human/AI-assisted quality scoring and section metrics pending."
+}

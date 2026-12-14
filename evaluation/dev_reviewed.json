@@ -1,0 +1,323 @@
+[
+  {
+    "id": "Q05",
+    "split": "dev",
+    "kind": "single",
+    "paper_ids": [
+      "P005"
+    ],
+    "question": "How does LiLT transfer layout knowledge across languages?",
+    "answerable": "yes",
+    "reference_answer": "LiLT learns layout structure from documents in one language. The pretrained layout model can then be fine-tuned for another language together with an appropriate existing monolingual or multilingual text model.",
+    "gold_chunk_ids": "P005_V2_C00002",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "dev",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P005_V2_C00002",
+        "paper_id": "P005",
+        "title": "LiLT: A Simple yet Effective Language-Independent Layout Transformer for Structured Document Understanding",
+        "page": 1,
+        "section": "Abstract",
+        "text": "Structured document understanding has attracted considerable attention and made signiﬁcant progress recently, owing to its crucial role in intelligent document processing. However, most existing related models can only deal with the document data of speciﬁc language(s) (typically English) included in the pre-training collection, which is extremely limited. To address this issue, we propose a simple yet effective Language-independent Layout Transformer (LiLT) for structured document understanding. LiLT can be pretrained on the structured documents of a single language and then directly ﬁne-tuned on other languages with the corresponding offthe-shelf monolingual/multilingual pre-trained textual models. Experimental results on eight languages have shown that LiLT can achieve competitive or even superior performance on diverse widely-used downstream benchmarks, which enables language-independent beneﬁt from the pre-training of document layout structure. Code and model are publicly available at https://github.com/jpWang/LiLT. arXiv:2202.13669v1 [cs.CL] 28 Feb 2022 1"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q06",
+    "split": "dev",
+    "kind": "single",
+    "paper_ids": [
+      "P006"
+    ],
+    "question": "How does BROS encode relative spatial relationships?",
+    "answerable": "yes",
+    "reference_answer": "BROS normalizes bounding-box coordinates, calculates relative differences between corresponding corners of text boxes, and encodes them with sinusoidal functions. It combines the corner representations and incorporates the resulting spatial relationships into attention.",
+    "gold_chunk_ids": "P006_V2_C00014,P006_V2_C00015,P006_V2_C00016",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "test",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P006_V2_C00014",
+        "paper_id": "P006",
+        "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+        "page": 3,
+        "section": "Related Work",
+        "text": "relations. As shown in Figure 3, relative positions provides co-modality of spatial relations between text blocks regardless of their absolute position. This property can make the model better recognize entities which have similar key-value structures. For formal description, we use p = (x, y) to denote a (a) Encodes absolute spatial information. (b) Encodes relative spatial information. Figure 3: Comparison between absolute and relative positions. “Project #” and “Total Sample” have their paired values, “72-31” and “285”, respectively. In (a), the paired text blocks have different modalities based their absolute positions. On the other hand, in (b), they can hold co-modality to represent positions of their semantically coupled text blocks. point on 2D space and a bounding box of a text block consists of four vertices, such as ptl, ptr, pbr, and pbl, that indicate top-left, top-right, bottom-right, and bottom-left points, respectively. BROS ﬁrst normalizes all the 2D points of the text blocks using the size of the image. Then, BROS calculates relative positions of the vertices from the same vertices of the other bounding boxes of text blocks and applies sinusoidal functions as ¯pi,j = [f sinu(xi −xj); f sinu(yi −yj)]. Here, f sinu : R →RDs indicates a sinusoidal function, which is used in Vaswani et al. (2017), Ds is the dimensions of sinusoid embedding, and the semicolon"
+      },
+      {
+        "chunk_id": "P006_V2_C00015",
+        "paper_id": "P006",
+        "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+        "page": 3,
+        "section": "Related Work",
+        "text": "applies sinusoidal functions as ¯pi,j = [f sinu(xi −xj); f sinu(yi −yj)]. Here, f sinu : R →RDs indicates a sinusoidal function, which is used in Vaswani et al. (2017), Ds is the dimensions of sinusoid embedding, and the semicolon (;) indicates concatenation. Through the calculations, the relative positions of jth bounding box based on the ith bounding box are represented with the four vectors, such as ¯ptl i,j, ¯ptr i,j, ¯pbr i,j, and ¯pbl i,j. Finally, BROS combines the four relative positions by applying a linear transformation, bbi,j = W tl ¯ptl i,j + W tr ¯ptr i,j + W br ¯pbr i,j + W bl ¯pbl i,j. (1) where W tl, W tr, W br, W bl ∈R(H/A)×2Ds are linear transition matrices, H is a hidden size of BERT, and A is the"
+      },
+      {
+        "chunk_id": "P006_V2_C00016",
+        "paper_id": "P006",
+        "title": "BROS: A Pre-trained Language Model Focusing on Text and Layout for Better Key Information Extraction from Documents",
+        "page": 4,
+        "section": "Related Work",
+        "text": "(a) Random token selection (red) and token masking (gray) (b) Random area selection (red) and block masking (gray) Figure 4: Illustrations of two masking strategies. The blue boxes represent text blocks including masked tokens. In both ﬁgures, 15% of tokens are masked. number of self-attention heads. In the process of identifying the relative positional vector, bbi,j, we carefully apply two components: the sinusoidal function, f sinu, and the shared embeddings to multiple heads of the attention module. First, the sinusoidal function can encode continuous distances more naturally than using a grid embedding that split a real-valued space into ﬁnite number of grids. Second, the multi-head attention modules in Transformer share the same relative positional embeddings to impose the common spatial relationships between text blocks to multiple semantic features identiﬁed by the multiple heads. BROS directly encodes the spatial relations to the contextualization of text blocks. In detail, it calculates an attention logit combining both semantic and spatial features as follows; ah i,j = (W q hti)⊤(W k htj) + (W q hti)⊤bbi,j, (2) where ti and tj are context representations for ith and jth tokens and both W q h and W k h are linear transition matrices for hth head. The former is the same as the original attention mechanism in Transformer (Vaswani et al. 2017). The latter, motivated"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q08",
+    "split": "dev",
+    "kind": "single",
+    "paper_ids": [
+      "P008"
+    ],
+    "question": "What languages are covered by the XFUND dataset introduced with LayoutXLM?",
+    "answerable": "yes",
+    "reference_answer": "XFUND covers Chinese, Japanese, Spanish, French, Italian, German and Portuguese.",
+    "gold_chunk_ids": "P008_V2_C00007",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "dev",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P008_V2_C00007",
+        "paper_id": "P008",
+        "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+        "page": 2,
+        "section": "Introduction",
+        "text": "the internet, which helps the LayoutXLM model to learn from realworld documents. In this way, the model obtains textual and visual signals from a variety of document templates/layouts/formats in different languages, thereby taking advantage of the local invariance property from both textual, visual and linguistic perspectives. Furthermore, to facilitate the evaluation of the pre-trained LayoutXLM model, we employ human annotators to label a multilingual form understanding dataset, which contains 7 languages, including Chinese, Japanese, Spanish, French, Italian, German, Portuguese, and introduces a multilingual benchmark dataset named XFUND for each language where key-value pairs are annotated. Experiment results show that the pre-trained LayoutXLM outperforms several SOTA cross-lingual pre-trained models on the XFUND benchmark dataset, which also demonstrates the potential of the multimodal pre-training strategy for multilingual document understanding. The contributions of this paper are summarized as follows: • We propose LayoutXLM, a multimodal pretrained model for multilingual document understanding, which is trained with large-scale real-world scanned/digital-born documents. • We also introduce XFUND, a multilingual form understanding benchmark dataset that includes human-labeled forms with key-value pairs in 7 languages (Chinese, Japanese, Spanish, French, Italian, German, Portuguese). • LayoutXLM has outperformed other SOTA multilingual baseline models on the XFUND dataset, which demonstrates the great potential for the multimodal pre-training for the multilingual VrDU task. The pre-trained LayoutXLM model and the XFUND dataset are"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q12",
+    "split": "dev",
+    "kind": "single",
+    "paper_ids": [
+      "P012"
+    ],
+    "question": "What output format does Nougat produce from academic documents?",
+    "answerable": "yes",
+    "reference_answer": "Nougat converts images of academic document pages into formatted markup text, a lightweight markup language. In its data-processing pipeline, each paper's LaTeX source is converted to HTML and then to Markdown, which is paired with the corresponding PDF pages",
+    "gold_chunk_ids": "P012_V2_C00004,P012_V2_C00012",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "test",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P012_V2_C00004",
+        "paper_id": "P012",
+        "title": "Nougat: Neural Optical Understanding for Academic Documents",
+        "page": 1,
+        "section": "Introduction",
+        "text": "not be fully accessed because they are locked behind an unreadable format. Existing corpora, such as the S2ORC dataset [3], capture the text of 12M2 papers using GROBID [4], but are missing meaningful representations of the mathematical equations. To this end, we introduce Nougat, a transformer based model that can convert images of document pages to formatted markup text. The primary contributions in this paper are • Release of a pre-trained model capable of converting a PDF to a lightweight markup language. We release the code and the model on GitHub3 • We introduce a pipeline to create dataset for pairing PDFs to source code • Our method is only dependent on the image of a page, allowing access to scanned papers and books ∗Correspondence to: lblecher@meta.com 2The paper reports 8.1M papers but the authors recently updated the numbers on the GitHub page https://github.com/allenai/s2orc 3https://github.com/facebookresearch/nougat"
+      },
+      {
+        "chunk_id": "P012_V2_C00012",
+        "paper_id": "P012",
+        "title": "Nougat: Neural Optical Understanding for Academic Documents",
+        "page": 4,
+        "section": "3.2 Data Augmentation",
+        "text": "Nougat Blecher et al. <h2><span>1 </span>Title</h2> <p> We study the formula </p> <math><mrow> <mi>E</mi><mo>= <mo>...</math> <p> as in </p> <cite>[1]</cite> \\section{Title} We study the formula \\begin{equation} E=mc^{2} \\label{einstein} \\end{equation} as in \\cite{ein} a) tex b) html # 1 Title We study the formula \\[E=mc^{2}\\] (1) as in [1] d) pdf c) markdown Figure 3: Data processing. The source file is converted into HTML which is then converted to Markdown. a) The LaTeX source provided by the authors. b) The HTML file computed form the LaTeX source using LaTeXML. c) The Markdown file parsed from the HTML file. d) The PDF file provided by the authors 4 Datasets To the best of our knowledge there is no paired dataset of PDF pages and corresponding source code out there, so we created our own from the open access articles on arXiv.4 For layout diversity we also include a subset of the PubMed Central 5 (PMC) open access non-commercial dataset. During the pretraining, a portion of the Industry Documents Library 6 (IDL) is included. See Table A.1 for the dataset composition. arXiv We collected the source code and compiled PDFs from 1,748,201 articles released on arXiv. To ensure consistent formatting, we first process the source files using LaTeXML7 and convert them into HTML5 files. This step was important as it standardized and removed"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q15",
+    "split": "dev",
+    "kind": "single",
+    "paper_ids": [
+      "P015"
+    ],
+    "question": "What intermediate representation does DePlot produce before reasoning?",
+    "answerable": "yes",
+    "reference_answer": "DePlot converts a plot or chart image into a linearized table, which can then be passed to a language model for reasoning.",
+    "gold_chunk_ids": "P015_V2_C00002,P015_V2_C00003",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "test",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P015_V2_C00002",
+        "paper_id": "P015",
+        "title": "DePlot: One-shot visual language reasoning by plot-to-table translation",
+        "page": 1,
+        "section": "Abstract",
+        "text": "Visual language such as charts and plots is ubiquitous in the human world. Comprehending plots and charts requires strong reasoning skills. Prior state-of-the-art (SOTA) models require at least tens of thousands of training examples and their reasoning capabilities are still much limited, especially on complex human-written queries. This paper presents the first few(one)- shot solution to visual language reasoning. We decompose the challenge of visual language reasoning into two steps: (1) plot-to-text translation, and (2) reasoning over the translated text. The key in this method is a modality conversion module, named as DEPLOT, which translates the image of a plot or chart to a linearized table. The output of DEPLOT can then be directly used to prompt a pretrained large language model (LLM), exploiting the few-shot reasoning capabilities of LLMs. To obtain DE- PLOT, we standardize the plot-to-table task by establishing unified task formats and metrics, and train DEPLOT end-to-end on this task. DE- PLOT can then be used off-the-shelf together with LLMs in a plug-and-play fashion. Compared with a SOTA model finetuned on thousands of data points, DEPLOT+LLM with just one-shot prompting achieves a 29.4% improvement over finetuned SOTA on human-written queries from the task of chart QA.12 arXiv:2212.10505v2 [cs.CL] 23 May 2023 1"
+      },
+      {
+        "chunk_id": "P015_V2_C00003",
+        "paper_id": "P015",
+        "title": "DePlot: One-shot visual language reasoning by plot-to-table translation",
+        "page": 1,
+        "section": "Introduction",
+        "text": "Multimodal reasoning on visual language such as plots and charts is an extremely complex task. For downstream tasks such as question answering (QA) on plots/charts, a model needs to first extract relevant information from the image, organize them in a sensible manner, then perform reasoning over the entries extracted. Previous studies have proposed ∗Work done during Google internship. §Equal contributions. 1Code and models: github.com/google-research/googleresearch/tree/master/deplot 2For questions please contact fl399@cam.ac.uk and eisenjulian@google.com. end-to-end solutions to such methods (Lee et al., 2023; Liu et al., 2023a). Whilst being an effective solution, end-to-end methods need to be finetuned on large amounts of task data and they still lag behind on queries that require complex reasoning even after finetuning. As an example, the current SOTA model MATCHA (Liu et al., 2023a) achieves only 38.2% accuracy on ChartQA (Masry et al., 2022) (human written queries). In the meantime, large language models (LLMs) such as GPT-3 (Brown et al., 2020) and PaLM (Chowdhery et al., 2022) have demonstrated exceptional few-shot reasoning skills, without requiring expensive human annotations. However, it is an open question how multimodal reasoning tasks could benefit from LLMs. In this work, we propose to decompose the multimodal visual language reasoning problem into: (1) converting the input plot image to a linearized table and (2) passing the linearized table to LLMs for one-shot reasoning."
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q20",
+    "split": "dev",
+    "kind": "single",
+    "paper_ids": [
+      "P020"
+    ],
+    "question": "How does Qwen-VL represent bounding boxes in its output?",
+    "answerable": "yes",
+    "reference_answer": "Qwen-VL normalizes bounding-box coordinates to the range [0, 1000) and writes them as the text string \"(Xtopleft, Ytopleft), (Xbottomright, Ybottomright)\", which is tokenized as ordinary text without any additional positional vocabulary. The string is wrapped in <box> and </box> tokens to distinguish it from regular text, and <ref> and </ref> tokens mark the descriptive text that the box refers to.",
+    "gold_chunk_ids": "P020_V2_C00011",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "dev",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P020_V2_C00011",
+        "paper_id": "P020",
+        "title": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",
+        "page": 4,
+        "section": "2.2 Inputs and Outputs",
+        "text": "Image Input: Images are processed through the visual encoder and adapter, yielding fixed-length sequences of image features. To differentiate between image feature input and text feature input, two special tokens (<img> and </img>) are appended to the beginning and end of the image feature sequence respectively, signifying the start and end of image content. Bounding Box Input and Output: To enhance the model’s capacity for fine-grained visual understanding and grounding, Qwen-VL’s training involves data in the form of region descriptions, questions, and detections. Differing from conventional tasks involving image-text descriptions or questions, this task necessitates the model’s accurate understanding and generation of region descriptions in a designated format. For any given bounding box, a normalization process is applied (within the range [0, 1000)) and transformed into a specified string format: \"(Xtopleft, Ytopleft), (Xbottomright, Ybottomright)\". The string is tokenized as text and does not require an additional positional vocabulary. To distinguish between detection strings and regular text strings, two special tokens (<box> and </box> are added at the beginning and end of the bounding box string. Additionally, to appropriately associate bounding boxes with their corresponding descriptive words or sentences, another set of special tokens (<ref> and </ref>) is introduced, marking the content referred to by the bounding box. 4"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q31",
+    "split": "dev",
+    "kind": "comparison",
+    "paper_ids": [
+      "P012",
+      "P015"
+    ],
+    "question": "Compare the output representations produced by Nougat and DePlot.",
+    "answerable": "yes",
+    "reference_answer": "Nougat converts images of document pages (academic documents, including mathematical equations) into formatted markup text, a lightweight markup language. DePlot translates the image of a plot or chart into a linearized table. The two differ in input and output: Nougat produces markup text from full document pages, while DePlot produces a table from a chart, which can be used to prompt an LLM for reasoning.",
+    "gold_chunk_ids": "P012_V2_C00004,P015_V2_C00002",
+    "reviewer": "Aoun Abdullah",
+    "approved": true,
+    "original_split": "dev",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P012_V2_C00004",
+        "paper_id": "P012",
+        "title": "Nougat: Neural Optical Understanding for Academic Documents",
+        "page": 1,
+        "section": "Introduction",
+        "text": "not be fully accessed because they are locked behind an unreadable format. Existing corpora, such as the S2ORC dataset [3], capture the text of 12M2 papers using GROBID [4], but are missing meaningful representations of the mathematical equations. To this end, we introduce Nougat, a transformer based model that can convert images of document pages to formatted markup text. The primary contributions in this paper are • Release of a pre-trained model capable of converting a PDF to a lightweight markup language. We release the code and the model on GitHub3 • We introduce a pipeline to create dataset for pairing PDFs to source code • Our method is only dependent on the image of a page, allowing access to scanned papers and books ∗Correspondence to: lblecher@meta.com 2The paper reports 8.1M papers but the authors recently updated the numbers on the GitHub page https://github.com/allenai/s2orc 3https://github.com/facebookresearch/nougat"
+      },
+      {
+        "chunk_id": "P015_V2_C00002",
+        "paper_id": "P015",
+        "title": "DePlot: One-shot visual language reasoning by plot-to-table translation",
+        "page": 1,
+        "section": "Abstract",
+        "text": "Visual language such as charts and plots is ubiquitous in the human world. Comprehending plots and charts requires strong reasoning skills. Prior state-of-the-art (SOTA) models require at least tens of thousands of training examples and their reasoning capabilities are still much limited, especially on complex human-written queries. This paper presents the first few(one)- shot solution to visual language reasoning. We decompose the challenge of visual language reasoning into two steps: (1) plot-to-text translation, and (2) reasoning over the translated text. The key in this method is a modality conversion module, named as DEPLOT, which translates the image of a plot or chart to a linearized table. The output of DEPLOT can then be directly used to prompt a pretrained large language model (LLM), exploiting the few-shot reasoning capabilities of LLMs. To obtain DE- PLOT, we standardize the plot-to-table task by establishing unified task formats and metrics, and train DEPLOT end-to-end on this task. DE- PLOT can then be used off-the-shelf together with LLMs in a plug-and-play fashion. Compared with a SOTA model finetuned on thousands of data points, DEPLOT+LLM with just one-shot prompting achieves a 29.4% improvement over finetuned SOTA on human-written queries from the task of chart QA.12 arXiv:2212.10505v2 [cs.CL] 23 May 2023 1"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q34",
+    "split": "dev",
+    "kind": "comparison",
+    "paper_ids": [
+      "P005",
+      "P008"
+    ],
+    "question": "Compare the approaches to multilingual transfer in LiLT and LayoutXLM.",
+    "answerable": "yes",
+    "reference_answer": "LiLT is pretrained on structured documents of a single language, then directly fine-tuned on other languages together with off-the-shelf monolingual or multilingual pre-trained textual models. LayoutXLM instead performs multimodal pre-training on multilingual documents, with an architecture initialized from the multilingual pre-trained InfoXLM model, so it learns from documents with different templates and formats in different languages.",
+    "gold_chunk_ids": "P005_V2_C00002,P008_V2_C00006,P008_V2_C00007",
+    "reviewer": "Aoun",
+    "approved": true,
+    "original_split": "test",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [
+      {
+        "chunk_id": "P005_V2_C00002",
+        "paper_id": "P005",
+        "title": "LiLT: A Simple yet Effective Language-Independent Layout Transformer for Structured Document Understanding",
+        "page": 1,
+        "section": "Abstract",
+        "text": "Structured document understanding has attracted considerable attention and made signiﬁcant progress recently, owing to its crucial role in intelligent document processing. However, most existing related models can only deal with the document data of speciﬁc language(s) (typically English) included in the pre-training collection, which is extremely limited. To address this issue, we propose a simple yet effective Language-independent Layout Transformer (LiLT) for structured document understanding. LiLT can be pretrained on the structured documents of a single language and then directly ﬁne-tuned on other languages with the corresponding offthe-shelf monolingual/multilingual pre-trained textual models. Experimental results on eight languages have shown that LiLT can achieve competitive or even superior performance on diverse widely-used downstream benchmarks, which enables language-independent beneﬁt from the pre-training of document layout structure. Code and model are publicly available at https://github.com/jpWang/LiLT. arXiv:2202.13669v1 [cs.CL] 28 Feb 2022 1"
+      },
+      {
+        "chunk_id": "P008_V2_C00006",
+        "paper_id": "P008",
+        "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+        "page": 2,
+        "section": "Introduction",
+        "text": "None None KV Relation Extraction Semantic Biaffine Attention Classifier E1 & E2 E1 & E3 E2 & E3 O B-Header I-Header I-Header B-Question O B-Answer I-Answer I-Answer O Entity Recognition Multi-Modal Transformer Encoder Layers with Spatial-Aware Self-Attention 1 2 3 4 5 6 7 8 9 0 1 2 3 0 Position Embedding 2D Position Embedding <s> ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? </s> Visual & Text Embedding Feature Map Text Visual Encoder OCR System Layout Figure 1: Architecture of the LayoutXLM Model, where the semantic entity recognition and relation extraction tasks are also demonstrated. way, the pre-trained models absorb cross-modal knowledge from different document types, where the local invariance among the layout and formats is preserved. Inspired by the LayoutLMv2 model, LayoutXLM adopts the same architecture for the multimodal pre-training initialized by a SOTA multilingual pre-trained InfoXLM model (Chi et al., 2020). In addition, we pre-train the model with the IIT-CDIP dataset (Lewis et al., 2006) as well as a great number of publicly available digital-born multilingual PDF ﬁles from the internet, which helps the LayoutXLM model to learn from realworld documents. In this way, the model obtains textual and visual signals from a variety of document templates/layouts/formats in different languages, thereby taking advantage of the local invariance property from"
+      },
+      {
+        "chunk_id": "P008_V2_C00007",
+        "paper_id": "P008",
+        "title": "LayoutXLM: Multimodal Pre-training for Multilingual Visually-rich Document Understanding",
+        "page": 2,
+        "section": "Introduction",
+        "text": "the internet, which helps the LayoutXLM model to learn from realworld documents. In this way, the model obtains textual and visual signals from a variety of document templates/layouts/formats in different languages, thereby taking advantage of the local invariance property from both textual, visual and linguistic perspectives. Furthermore, to facilitate the evaluation of the pre-trained LayoutXLM model, we employ human annotators to label a multilingual form understanding dataset, which contains 7 languages, including Chinese, Japanese, Spanish, French, Italian, German, Portuguese, and introduces a multilingual benchmark dataset named XFUND for each language where key-value pairs are annotated. Experiment results show that the pre-trained LayoutXLM outperforms several SOTA cross-lingual pre-trained models on the XFUND benchmark dataset, which also demonstrates the potential of the multimodal pre-training strategy for multilingual document understanding. The contributions of this paper are summarized as follows: • We propose LayoutXLM, a multimodal pretrained model for multilingual document understanding, which is trained with large-scale real-world scanned/digital-born documents. • We also introduce XFUND, a multilingual form understanding benchmark dataset that includes human-labeled forms with key-value pairs in 7 languages (Chinese, Japanese, Spanish, French, Italian, German, Portuguese). • LayoutXLM has outperformed other SOTA multilingual baseline models on the XFUND dataset, which demonstrates the great potential for the multimodal pre-training for the multilingual VrDU task. The pre-trained LayoutXLM model and the XFUND dataset are"
+      }
+    ],
+    "review_note": "Read the supporting passages below; section labels and PDF page correspondence still require student checking. Listed chunks support the draft but are not an exhaustive relevance set."
+  },
+  {
+    "id": "Q36",
+    "split": "dev",
+    "kind": "refusal",
+    "paper_ids": [],
+    "question": "What is the current price of gold in Karachi?",
+    "answerable": "no",
+    "reference_answer": "The indexed research papers do not provide a current gold price for Karachi. The assistant should say it cannot answer from this collection.",
+    "gold_chunk_ids": "",
+    "reviewer": "aoun",
+    "approved": true,
+    "original_split": "dev",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [],
+    "review_note": "Unanswerable from the indexed collection; no answer-supporting gold chunks. This is an easy refusal case, not evidence of robust refusal on difficult in-domain questions."
+  },
+  {
+    "id": "Q37",
+    "split": "dev",
+    "kind": "refusal",
+    "paper_ids": [],
+    "question": "What is the exact accuracy of TrOCR on the fictional PurpleInvoice-2099 dataset?",
+    "answerable": "no",
+    "reference_answer": "The question refers to a dataset, PurpleInvoice-2099, that does not appear in the indexed collection, and no passage reports a TrOCR result on it. The assistant should state that it cannot give an accuracy figure.",
+    "gold_chunk_ids": "",
+    "reviewer": "aoun",
+    "approved": true,
+    "original_split": "dev",
+    "draft_author": "AI assistant",
+    "review_status": "student_reviewed",
+    "evidence": [],
+    "review_note": "Unanswerable from the indexed collection; no answer-supporting gold chunks. This is an easy refusal case, not evidence of robust refusal on difficult in-domain questions.",
+    "absence_check": {
+      "literal_term": "PurpleInvoice-2099",
+      "matches_in_corpus": 0,
+      "scope": "Literal corpus text check, not exhaustive semantic verification"
+    }
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "total_chunks": 1313,
+  "eligible_chunks": 1072,
+  "excluded_chunks": 241,
+  "papers": [
+    {
+      "paper_id": "P001",
+      "total_chunks": 45,
+      "eligible_chunks": 34,
+      "first_references_page": 9,
+      "section_boundaries": 19
+    },
+    {
+      "paper_id": "P002",
+      "total_chunks": 34,
+      "eligible_chunks": 30,
+      "first_references_page": 9,
+      "section_boundaries": 10
+    },
+    {
+      "paper_id": "P003",
+      "total_chunks": 49,
+      "eligible_chunks": 39,
+      "first_references_page": 9,
+      "section_boundaries": 12
+    },
+    {
+      "paper_id": "P004",
+      "total_chunks": 62,
+      "eligible_chunks": 54,
+      "first_references_page": 20,
+      "section_boundaries": 22
+    },
+    {
+      "paper_id": "P010",
+      "total_chunks": 46,
+      "eligible_chunks": 37,
+      "first_references_page": 15,
+      "section_boundaries": 14
+    },
+    {
+      "paper_id": "P005",
+      "total_chunks": 44,
+      "eligible_chunks": 31,
+      "first_references_page": 9,
+      "section_boundaries": 23
+    },
+    {
+      "paper_id": "P006",
+      "total_chunks": 37,
+      "eligible_chunks": 29,
+      "first_references_page": 8,
+      "section_boundaries": 5
+    },
+    {
+      "paper_id": "P007",
+      "total_chunks": 35,
+      "eligible_chunks": 31,
+      "first_references_page": 9,
+      "section_boundaries": 18
+    },
+    {
+      "paper_id": "P008",
+      "total_chunks": 35,
+      "eligible_chunks": 27,
+      "first_references_page": 9,
+      "section_boundaries": 13
+    },
+    {
+      "paper_id": "P009",
+      "total_chunks": 46,
+      "eligible_chunks": 37,
+      "first_references_page": 10,
+      "section_boundaries": 22
+    },
+    {
+      "paper_id": "P011",
+      "total_chunks": 37,
+      "eligible_chunks": 33,
+      "first_references_page": 8,
+      "section_boundaries": 7
+    },
+    {
+      "paper_id": "P012",
+      "total_chunks": 40,
+      "eligible_chunks": 34,
+      "first_references_page": 9,
+      "section_boundaries": 15
+    },
+    {
+      "paper_id": "P013",
+      "total_chunks": 42,
+      "eligible_chunks": 38,
+      "first_references_page": 9,
+      "section_boundaries": 20
+    },
+    {
+      "paper_id": "P014",
+      "total_chunks": 42,
+      "eligible_chunks": 38,
+      "first_references_page": 10,
+      "section_boundaries": 15
+    },
+    {
+      "paper_id": "P015",
+      "total_chunks": 42,
+      "eligible_chunks": 36,
+      "first_references_page": 10,
+      "section_boundaries": 18
+    },
+    {
+      "paper_id": "P016",
+      "total_chunks": 49,
+      "eligible_chunks": 40,
+      "first_references_page": 16,
+      "section_boundaries": 21
+    },
+    {
+      "paper_id": "P017",
+      "total_chunks": 49,
+      "eligible_chunks": 42,
+      "first_references_page": 12,
+      "section_boundaries": 15
+    },
+    {
+      "paper_id": "P018",
+      "total_chunks": 26,
+      "eligible_chunks": 23,
+      "first_references_page": 11,
+      "section_boundaries": 12
+    },
+    {
+      "paper_id": "P019",
+      "total_chunks": 68,
+      "eligible_chunks": 57,
+      "first_references_page": 22,
+      "section_boundaries": 19
+    },
+    {
+      "paper_id": "P020",
+      "total_chunks": 34,
+      "eligible_chunks": 26,
+      "first_references_page": 10,
+      "section_boundaries": 16
+    },
+    {
+      "paper_id": "P021",
+      "total_chunks": 60,
+      "eligible_chunks": 51,
+      "first_references_page": 17,
+      "section_boundaries": 22
+    },
+    {
+      "paper_id": "P022",
+      "total_chunks": 41,
+      "eligible_chunks": 32,
+      "first_references_page": 9,
+      "section_boundaries": 18
+    },
+    {
+      "paper_id": "P023",
+      "total_chunks": 55,
+      "eligible_chunks": 47,
+      "first_references_page": 11,
+      "section_boundaries": 17
+    },
+    {
+      "paper_id": "P024",
+      "total_chunks": 43,
+      "eligible_chunks": 37,
+      "first_references_page": 9,
+      "section_boundaries": 15
+    },
+    {
+      "paper_id": "P025",
+      "total_chunks": 19,
+      "eligible_chunks": 5,
+      "first_references_page": 5,
+      "section_boundaries": 1
+    },
+    {
+      "paper_id": "P026",
+      "total_chunks": 39,
+      "eligible_chunks": 37,
+      "first_references_page": 9,
+      "section_boundaries": 10
+    },
+    {
+      "paper_id": "P027",
+      "total_chunks": 50,
+      "eligible_chunks": 35,
+      "first_references_page": 7,
+      "section_boundaries": 13
+    },
+    {
+      "paper_id": "P028",
+      "total_chunks": 39,
+      "eligible_chunks": 32,
+      "first_references_page": 10,
+      "section_boundaries": 22
+    },
+    {
+      "paper_id": "P029",
+      "total_chunks": 58,
+      "eligible_chunks": 43,
+      "first_references_page": 8,
+      "section_boundaries": 26
+    },
+    {
+      "paper_id": "P030",
+      "total_chunks": 47,
+      "eligible_chunks": 37,
+      "first_references_page": 11,
+      "section_boundaries": 19
+    }
+  ]
+}
