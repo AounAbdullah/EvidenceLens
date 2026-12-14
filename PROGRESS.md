@@ -42,7 +42,7 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
 | Matched base vs adapter RAG eval | Runner + notebook + comparison/blind-judging tools ready. GPU run PENDING |
 | Metrics definitions | DONE (`docs/METRICS.md`) |
 | Bonus: hybrid (+4) | DONE with honest ablation |
-| Bonus: UI (+3) | IN PROGRESS (agent building `app/`) |
+| Bonus: UI (+3) | DONE: `app/app.py` saved-results mode verified locally (HTTP + render tests); live GPU mode untested |
 | Bonus: verifier on human labels (+3) | Package ready (`analysis/verifier_eval/human_labeling.html`); human labels PENDING |
 | Report, videos, viva notes | NOT STARTED (requirements unverified) |
 
@@ -59,6 +59,6 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
 Handbook; baseline_v4 original code (optional now); Phase 1 files; Colab runs; human labels (verifier page ≈40 min; validation review page `datasets/v2/human_review/validation_review_v2.html`).
 
 ## Next actions for me
-1. Review the demo agent's output; commit.
+1. (done) Demo committed; local venv pins huggingface-hub<1.0 (gradio had upgraded it and broken transformers 4.48.3).
 2. Write README (setup, structure, reproduction), report skeleton (IEEE), video scripts, viva notes, filling in only measured numbers.
 3. On GPU results: comparison, blind AI judging, error analysis, report numbers.
