@@ -1,0 +1,11 @@
+{
+  "best_val_loss": 0.3911513847447731,
+  "best_step": 37,
+  "final_step": 111,
+  "train_seconds_this_session": 1502.8,
+  "peak_gpu_mem_gb": 5.78,
+  "trainable_params": 29933568,
+  "total_params_as_loaded": 1728606208,
+  "trainable_fraction": 0.01731659174973876,
+  "note": "total counts 4-bit packed base weights as stored; see also base_param_count"
+}

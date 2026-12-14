@@ -1,0 +1,35 @@
+{
+  "max_len": 2048,
+  "splits": {
+    "train": {
+      "rows": 585,
+      "template_matches_frozen_pipeline": 585,
+      "token_boundary_consistent": 585,
+      "tokens_min": 155,
+      "tokens_median": 254,
+      "tokens_p95": 411,
+      "tokens_max": 563,
+      "answer_tokens_max": 57,
+      "answer_tokens_mean": 18.1,
+      "dropped_over_max_len": []
+    },
+    "validation": {
+      "rows": 65,
+      "template_matches_frozen_pipeline": 65,
+      "token_boundary_consistent": 65,
+      "tokens_min": 162,
+      "tokens_median": 262,
+      "tokens_p95": 408,
+      "tokens_max": 534,
+      "answer_tokens_max": 48,
+      "answer_tokens_mean": 17.1,
+      "dropped_over_max_len": []
+    }
+  },
+  "masking_example": {
+    "assistant_target": "INSUFFICIENT_EVIDENCE",
+    "decoded_loss_tokens": "INSUFFICIENT_EVIDENCE<|im_end|>",
+    "prompt_tokens": 245,
+    "loss_tokens": 7
+  }
+}

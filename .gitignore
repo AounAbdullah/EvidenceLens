@@ -17,3 +17,6 @@ _scratch/
 # Local secrets
 .env
 *.token
+
+# Colab downloads (raw; curated copies live under results/)
+colab_results/

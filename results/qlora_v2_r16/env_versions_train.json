@@ -1,0 +1,7 @@
+{
+  "torch": "2.14.1+cu130",
+  "transformers": "5.6.0",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.51.0",
+  "accelerate": "1.16.0"
+}
