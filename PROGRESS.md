@@ -53,7 +53,12 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
    - Cell 6, base fp16: 12/12 attempt-1 prompts and generations identical to the frozen run, 10/10 final statuses identical. Precision fp16 is fixed for all runs.
    - Cell 7, adapter (sha e2c77769…): same status counts as base (7 answered, 2 support_check_failed, 1 insufficient).
    - Q05 (LiLT transfer): base answered about LayoutXLM (off-target); adapter gives a LiLT result, not the mechanism (partial). Q34 adapter answer is also result-focused.
-   - Nothing was tuned on dev. Next: cell 8 final test, run once.
+   - Nothing was tuned on dev.
+4. FINAL TEST DONE 2026-12-14 (run once): see `results/rag_test/RESULTS.md`.
+   - Base strict accuracy 10/27 (partial 0.556); adapter 7/27 (0.481). Paired diff -0.074, CI [-0.185, 0.037], not significant.
+   - Adapter citation precision 0.88 vs 0.67. Adapter answered unanswerable Q39 (fictional benchmark) with a real FUNSD score.
+   - Judge: blind AI subagent, labelled ai_assisted. A human blind review page is at analysis/final_comparison/blind/blind_review.html (optional; do not open BLIND_KEY.json first).
+   - Colab work is COMPLETE.
    `phase3_peft/RAG_Eval_Colab.ipynb`: cell 6 (dev reproduction check; choose dtype), cell 7 (dev adapter), then cell 8 (FINAL test, once). Download `MyDrive/EvidenceLens/rag_runs.zip` into `c:\Evidence lens\`.
 
 ## After GPU results arrive

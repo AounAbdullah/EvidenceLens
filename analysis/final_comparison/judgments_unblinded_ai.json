@@ -1,0 +1,413 @@
+{
+ "_meta": {
+  "judge": "Claude (AI-assisted, blind subagent)",
+  "judge_type": "ai_assisted",
+  "rubric": "METRICS.md correctness 1/0.5/0; claim support 1/0.5/0",
+  "blind": true
+ },
+ "adapter": {
+  "Q01": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q02": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q03": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q04": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q07": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q09": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q10": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q11": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q13": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1,
+    1
+   ]
+  },
+  "Q14": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q16": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q17": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q18": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q19": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q21": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q22": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q23": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q24": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q25": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1,
+    1
+   ]
+  },
+  "Q26": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q27": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q28": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q29": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q30": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q32": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q33": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q35": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q38": {
+   "correctness": null,
+   "refusal_ok": true,
+   "claim_support": []
+  },
+  "Q39": {
+   "correctness": null,
+   "refusal_ok": false,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q40": {
+   "correctness": null,
+   "refusal_ok": true,
+   "claim_support": []
+  }
+ },
+ "base": {
+  "Q01": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q02": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": [
+    1,
+    0.5
+   ]
+  },
+  "Q03": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q04": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q07": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q09": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q10": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q11": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q13": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5,
+    1
+   ]
+  },
+  "Q14": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q16": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q17": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q18": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q19": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q21": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q22": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5,
+    1
+   ]
+  },
+  "Q23": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5,
+    0.5
+   ]
+  },
+  "Q24": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q25": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5,
+    1,
+    1
+   ]
+  },
+  "Q26": {
+   "correctness": 1,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q27": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1,
+    1
+   ]
+  },
+  "Q28": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q29": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    0.5
+   ]
+  },
+  "Q30": {
+   "correctness": 0.5,
+   "refusal_ok": null,
+   "claim_support": [
+    1
+   ]
+  },
+  "Q32": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q33": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q35": {
+   "correctness": 0,
+   "refusal_ok": null,
+   "claim_support": []
+  },
+  "Q38": {
+   "correctness": null,
+   "refusal_ok": true,
+   "claim_support": []
+  },
+  "Q39": {
+   "correctness": null,
+   "refusal_ok": true,
+   "claim_support": []
+  },
+  "Q40": {
+   "correctness": null,
+   "refusal_ok": true,
+   "claim_support": []
+  }
+ }
+}

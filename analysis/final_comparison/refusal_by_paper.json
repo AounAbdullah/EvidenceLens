@@ -1,0 +1,17 @@
+{
+ "test_base_float16": {
+  "gold_paper/answer": 23,
+  "gold_paper/refuse": 3,
+  "nongold_paper/answer": 13,
+  "nongold_paper/refuse": 2,
+  "unanswerable_question/refuse": 6
+ },
+ "test_adapter_float16": {
+  "gold_paper/answer": 21,
+  "gold_paper/refuse": 5,
+  "nongold_paper/answer": 8,
+  "nongold_paper/refuse": 7,
+  "unanswerable_question/answer": 1,
+  "unanswerable_question/refuse": 5
+ }
+}

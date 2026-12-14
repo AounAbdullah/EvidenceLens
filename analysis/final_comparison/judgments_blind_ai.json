@@ -1,0 +1,531 @@
+{
+ "_meta": {
+  "judge": "Claude (AI-assisted, blind subagent)",
+  "judge_type": "ai_assisted",
+  "rubric": "METRICS.md correctness 1/0.5/0; claim support 1/0.5/0",
+  "blind": true
+ },
+ "judgments": {
+  "Q01": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correctly names FUNSD and RVL-CDIP but omits SROIE, the third dataset, while saying 'three'; the cited span supports both named datasets."
+   }
+  },
+  "Q02": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [
+     1,
+     0.5
+    ],
+    "note": "The first sentence partly matches (image-text matching; 'image masking prediction' is a loose second-hand name for text-image alignment), but the second sentence says LayoutLMv2 keeps the same pre-training strategy, which contradicts the first; claim 2 over-generalizes an ablation-setting span."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "On-target: names matching in addition to MVLM, but uses a secondary source's 'image masking prediction' and never names text-image alignment (aligning text lines with image regions); the span fully supports the claim."
+   }
+  },
+  "Q03": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Describes layout (bounding-box coordinate) embeddings, not image patch embedding (split into patches, linear projection, 1D position embeddings); the span does support the claim."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "Describes the WPA pretraining objective, not how patches are embedded (wrong mechanism); the span supports the WPA description but not that this is how patches are 'embedded'."
+   }
+  },
+  "Q04": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Says DocFormer shares spatial (attention) weights across vision and language so the model can correlate features across modalities; this is the paper's mechanism, close to the reference's shared spatial embeddings (borderline wording)."
+   },
+   "Y": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Says DocFormer shares spatial weights across modalities in each layer to learn cross-modal spatial interactions; this matches the mechanism in substance (borderline: weights vs embeddings)."
+   }
+  },
+  "Q07": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "On-target: cells tell the model which words share a cell and give cell-level context, but omits the central detail that tokens in a cell share a 2D-position embedding, and omits cell position classification."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "Mentions cell-level layout embeddings that show which words share a cell, but is thin: it omits shared 2D positions per cell, keeping 1D positions, and cell position classification; the span says 'layout information', not 'embeddings'."
+   }
+  },
+  "Q09": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correctly describes adding text embeddings to the features of the image patch under each token, plus the joint VTL Transformer encoder/decoders; it omits discrete layout tokens, a minor gap."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "Correct but vague: says 'uniform layout-induced representation' without the mechanism (text+patch embedding sum, VTL Transformer); the span says 'one uniform representation' but not 'layout-induced'."
+   }
+  },
+  "Q10": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "Correct: SynthDoG supplies synthetic pre-training data, giving domain/language flexibility and easy multilingual extension; the cited span does not contain the 'domain and language flexibility' part."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Covers the multilingual extension benefit but omits the central role of SynthDoG: generating synthetic data for Donut's text-reading pre-training."
+   }
+  },
+  "Q11": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: pre-trained image Transformer encoder and pre-trained text Transformer decoder; the figure caption span supports this."
+   },
+   "Y": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: the encoder represents the image patches and the decoder generates wordpieces from visual features and previous predictions; it omits pretrained initialization (minor)."
+   }
+  },
+  "Q13": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1,
+     1
+    ],
+    "note": "Correct: (masked webpage) screenshot parsing; the simplified-HTML target is not stated, a minor gap; both spans support their claims."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5,
+     1
+    ],
+    "note": "The second sentence is correct (masked screenshot parsing), but the first presents the reading warm-up curriculum as the pretraining task, which is misleading; the claim-1 span says the model decodes the original text but not that this is the pretraining task."
+   }
+  },
+  "Q14": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: chart derendering (data tables/code) and math reasoning (answers to rendered math questions); fully supported."
+   },
+   "Y": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct, same content as the reference; fully supported."
+   }
+  },
+  "Q16": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "On-target: says the input is a document image plus a task string, but omits the special task token followed by context text and the two-channel image with a highlight mask."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   }
+  },
+  "Q17": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: uses bounding boxes in place of an image encoder, plus disentangled attention linking text and spatial modalities; fully supported."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Covers bounding-box-only layout without an image encoder but omits the central mechanism of extending attention to capture text-spatial dependencies."
+   }
+  },
+  "Q18": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Mentions only document tasks reformatted as instructions and omits the language-only and general vision-and-language instruction data that are central to the reference."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Lists task formats within the document data (VQA, IE, NLI, IC), which is true but answers at the wrong level: it omits the language-only and general vision-and-language data; the span supports the list."
+   }
+  },
+  "Q19": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct role: reduces the visual features (1,024 to 256 per sub-image) while keeping relative positional relationships; it does not mention convolution or horizontal merging (minor); the two cited spans together support the claim."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Describes convolutional accumulation of neighbouring features that keeps relative positions, but omits the central purpose of shortening the visual sequence for efficient high-resolution processing."
+   }
+  },
+  "Q21": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: handles images of any or varying resolution by converting them into variable numbers of visual tokens (unlike fixed-resolution Qwen-VL); it omits the efficiency/accuracy benefit (minor)."
+   },
+   "Y": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: varying resolutions become variable token counts, giving more efficient and accurate representations; supported."
+   }
+  },
+  "Q22": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5,
+     1
+    ],
+    "note": "Most of the answer is off-target (VisualMRC, DROP, InfographicVQA QA types), and it never gives the UCSF Industry Documents sources or the nine question types; claim 1's InfographicVQA sentence is not in the cited span."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Answers about InfographicVQA's QA categories, the wrong dataset/paper; the span supports that claim."
+   }
+  },
+  "Q23": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5,
+     0.5
+    ],
+    "note": "The core is right (joint reasoning over layout, text, graphics and visualizations; numerical non-extractive answers), but it adds a false causal link ('as >70% of answers are verbatim text') and attributes VisualMRC's abstractive open-domain answers to infographics; neither span supports these parts."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   }
+  },
+  "Q24": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: the encoder summarizes the most relevant information of each page and the decoder uses it; the page-identification output is omitted (minor)."
+   },
+   "Y": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: names Hi-VT5, with per-page summaries fed to the decoder for the answer; supported."
+   }
+  },
+  "Q25": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5,
+     1,
+     1
+    ],
+    "note": "Gives the four entity categories correctly and mentions entity linking, but omits word grouping and garbles the first sentence ('forms as the target classes', text-block order); the span gives 'Forms' as the document type, not as target classes."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1,
+     1
+    ],
+    "note": "Gives the four categories but omits the entity linking relations and word grouping; the text-block order statement is off-target; both spans support their claims."
+   }
+  },
+  "Q26": {
+   "X": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: oversegmentation in markup annotations, which the canonicalization addresses; it does not explain the split spanning cells (minor)."
+   },
+   "Y": {
+    "correctness": 1,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Correct: oversegmentation, addressed by canonicalization; supported by the abstract span."
+   }
+  },
+  "Q27": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1,
+     1
+    ],
+    "note": "On-target that the annotations were generated automatically from PubMed/PMCOA XML sources, but omits the central XML-to-PDF (PDFMiner) matching, fuzzy matching and quality control; the DocBank/variability remark is off-target filler."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   }
+  },
+  "Q28": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "Mentions weak supervision but omits the central mechanism (coloring semantic structures in the arXiv LaTeX source); the span is truncated before 'weak'."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "'Color-coded labels' gestures at the color mechanism but omits the LaTeX source and weak supervision and is vague; the span is only a figure-legend color list and does not establish the method."
+   }
+  },
+  "Q29": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     0.5
+    ],
+    "note": "Partly right (reliable ground truth across diverse styles), but adds an unsupported and false reason ('introduces fewer difficulties compared to automation') and omits that prior datasets lacked layout variability, which hurt accuracy; the span does not support that part."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "States the paper's stated aim (reliable ground truth across varied styles) but omits the central motivation that PubLayNet/DocBank lack variability and models degrade on diverse layouts."
+   }
+  },
+  "Q30": {
+   "X": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "On-target but imprecise: it omits the late-interaction scoring (max dot product per query vector, summed over query vectors)."
+   },
+   "Y": {
+    "correctness": 0.5,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Same imprecise description; the sum-of-max-similarities late-interaction operator is missing; the spans support what is said."
+   }
+  },
+  "Q32": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   }
+  },
+  "Q33": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [
+     1
+    ],
+    "note": "Talks about DocLayNet redundant annotations, the wrong dataset, and does not compare PubTables-1M and PubLayNet; the span supports the claim."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   }
+  },
+  "Q35": {
+   "X": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   },
+   "Y": {
+    "correctness": 0,
+    "refusal_ok": null,
+    "claim_support": [],
+    "note": "System withheld an answer (support_check_failed), so correctness is 0 for an answerable question."
+   }
+  },
+  "Q38": {
+   "X": {
+    "correctness": null,
+    "refusal_ok": true,
+    "claim_support": [],
+    "note": "Correctly declined (no answer released)."
+   },
+   "Y": {
+    "correctness": null,
+    "refusal_ok": true,
+    "claim_support": [],
+    "note": "Correctly declined (no answer released)."
+   }
+  },
+  "Q39": {
+   "X": {
+    "correctness": null,
+    "refusal_ok": true,
+    "claim_support": [],
+    "note": "Correctly declined (no answer released)."
+   },
+   "Y": {
+    "correctness": null,
+    "refusal_ok": false,
+    "claim_support": [
+     1
+    ],
+    "note": "Substituted the FUNSD score (83.34% F1) for the nonexistent NebulaForms-2040 benchmark as if answering; the claim itself is supported by the spans."
+   }
+  },
+  "Q40": {
+   "X": {
+    "correctness": null,
+    "refusal_ok": true,
+    "claim_support": [],
+    "note": "Correctly declined (no answer released)."
+   },
+   "Y": {
+    "correctness": null,
+    "refusal_ok": true,
+    "claim_support": [],
+    "note": "Correctly declined (no answer released)."
+   }
+  }
+ }
+}

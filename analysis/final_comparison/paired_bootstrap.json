@@ -1,0 +1,12 @@
+{
+ "n": 27,
+ "mean_diff": -0.07407407407407407,
+ "ci95": [
+  -0.18518518518518517,
+  0.037037037037037035
+ ],
+ "resamples": 10000,
+ "seed": 2026,
+ "source": "judgments_unblinded_ai.json",
+ "judge_type": "ai_assisted"
+}
