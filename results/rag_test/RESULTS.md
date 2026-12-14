@@ -71,3 +71,28 @@ The relevance labels may be incomplete.
    - The checker tests support, not whether the claim answers the question.
    - The fix belongs in the pipeline: an answer-relevance or entity-match check, for example requiring the named benchmark to appear in the evidence.
 4. **Overall:** this run is evidence that fine-tuning on this synthetic dataset did not improve end-to-end answer quality. It traded coverage for precision. The base model remains the better default for the demo, with the adapter shown as a comparison.
+
+## Handbook Track-1 metrics (`analysis/final_comparison/extra_metrics.py` → `extra_metrics.json`)
+Metrics are computed over the 27 answerable test questions. Definitions are in the script header.
+
+| Metric | Frozen (reference) | Base | Adapter |
+|---|---|---|---|
+| ROUGE-L F1, answered questions only | 0.230 (n=25) | 0.233 (n=23) | 0.217 (n=22) |
+| ROUGE-L F1, all 27 (withheld = 0) | 0.213 | 0.199 | 0.177 |
+| ROUGE-1 F1, all 27 | 0.297 | 0.280 | 0.224 |
+| Paper-level Recall@6 | 0.944 | 0.944 | 0.944 |
+| Section-level Recall@6 | 0.568 | 0.568 | 0.568 |
+| Chunk-level Recall@6 / MRR@6 | 0.432 / 0.318 | 0.432 / 0.318 | 0.432 / 0.318 |
+| [PaperID] citation precision | 23/33 (0.697) | 22/30 (0.733) | 18/24 (0.750) |
+| [PaperID, Sec] citation precision (lower bound) | 0.242 | 0.267 | 0.292 |
+| Cross-paper conflation (answers citing a non-gold paper) | 8/25 | 6/23 | 5/22 |
+
+- **Citation precision:** the [PaperID, Sec] value is a strict lower bound. Gold labels usually mark one or two chunks, and section labels are heuristic, so a correct citation from another section of the right paper counts as a miss.
+- **Conflation:** base and adapter differ on Q23 and Q27 (base only) and Q33 (adapter only). Q02, Q13, Q22 and Q25 are shared.
+- **Retrieval depth:** recall rises steadily with k, while MRR saturates early (`analysis/retrieval_ablation/results.json`, test, hybrid):
+
+  | k | 1 | 3 | 5 | 6 | 10 | 30 |
+  |---|---|---|---|---|---|---|
+  | Recall@k | 0.130 | 0.265 | 0.358 | 0.432 | 0.617 | 0.858 |
+
+  At k = 6, BM25 alone reaches 0.457 and dense alone 0.364.
