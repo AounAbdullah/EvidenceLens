@@ -1,0 +1,190 @@
+{
+  "note": "Mechanical numbers computed from frozen run files. Fields under AI_assisted come from judgments_ai_assisted.json (AI assessor, not human review). No GPU memory was measured during these runs; memory figures are parameter-count estimates.",
+  "questions": [
+    "Q05",
+    "Q06",
+    "Q08",
+    "Q12",
+    "Q15",
+    "Q20",
+    "Q31",
+    "Q34",
+    "Q36",
+    "Q37"
+  ],
+  "evidence_identical_across_models": {
+    "Q05": true,
+    "Q06": true,
+    "Q08": true,
+    "Q12": true,
+    "Q15": true,
+    "Q20": true,
+    "Q31": true,
+    "Q34": true,
+    "Q36": true,
+    "Q37": true
+  },
+  "all_evidence_identical": true,
+  "runtime_config_identical": {
+    "prompt_sha256": true,
+    "corpus_sha256": true,
+    "decoding": true,
+    "max_new_tokens": true,
+    "max_input_tokens": true,
+    "nli_threshold": true,
+    "verifier_model": true,
+    "pipeline": true,
+    "gpu": true,
+    "max_attempts": true
+  },
+  "evidence_ceiling_AI": {
+    "Q05": 1,
+    "Q06": 0.5,
+    "Q08": 1,
+    "Q12": 1,
+    "Q15": 1,
+    "Q20": 0.5,
+    "Q31": 0,
+    "Q34": 1,
+    "Q36": null,
+    "Q37": null
+  },
+  "models": {
+    "Qwen__Qwen2.5-1.5B-Instruct": {
+      "pipeline_status_counts": {
+        "answered": 7,
+        "support_check_failed": 2,
+        "insufficient_evidence": 1
+      },
+      "attempt_status_counts": {
+        "accepted": 9,
+        "support_check_failed": 6,
+        "format_failed": 1
+      },
+      "generation_calls": 16,
+      "retry_calls (attempt 2)": 4,
+      "format_problems_in_raw_attempts": {
+        "citation_or_id_in_text": 0,
+        "multiple_sentences": 3,
+        "over_60_words": 0,
+        "abstention_not_exact_token": 1,
+        "hit_token_cap": 0
+      },
+      "mean_generation_seconds_per_question_with_generation": 2.399,
+      "total_generation_seconds": 21.59,
+      "first_call_generation_seconds (warm-up, excluded from tok/s)": 5.822,
+      "tokens_per_second_aggregate_excl_first_call": 27.52,
+      "tokens_per_second_median_calls_ge15_tokens": 29.29,
+      "mean_output_tokens_per_call": 29.2,
+      "mean_released_answer_words": 28.6,
+      "invalid_citation_ids": 0,
+      "est_fp16_weight_memory_GB (params x 2 bytes, estimate)": 3.0,
+      "est_nf4_weight_memory_GB (params x 0.5 bytes, estimate, excl. overhead)": 0.75,
+      "AI_assisted": {
+        "answerable_questions": 8,
+        "released_correctness_sum": 5.0,
+        "released_correctness_mean": 0.625,
+        "released_fully_correct": 3,
+        "raw_attempt1_correctness_sum": 4.5,
+        "raw_attempt1_correctness_mean": 0.5625,
+        "released_claims": 9,
+        "claim_support_mean": 0.6667,
+        "claims_fully_supported": 6,
+        "answers_with_material_error": 3,
+        "unanswerable_refused": "2/2"
+      },
+      "params_billion_public_approx": 1.5
+    },
+    "Qwen__Qwen2.5-3B-Instruct": {
+      "pipeline_status_counts": {
+        "answered": 7,
+        "support_check_failed": 2,
+        "insufficient_evidence": 1
+      },
+      "attempt_status_counts": {
+        "support_check_failed": 2,
+        "accepted": 7,
+        "model_abstained": 4,
+        "format_failed": 2
+      },
+      "generation_calls": 15,
+      "retry_calls (attempt 2)": 3,
+      "format_problems_in_raw_attempts": {
+        "citation_or_id_in_text": 0,
+        "multiple_sentences": 0,
+        "over_60_words": 0,
+        "abstention_not_exact_token": 2,
+        "hit_token_cap": 0
+      },
+      "mean_generation_seconds_per_question_with_generation": 1.763,
+      "total_generation_seconds": 15.867,
+      "first_call_generation_seconds (warm-up, excluded from tok/s)": 1.591,
+      "tokens_per_second_aggregate_excl_first_call": 19.89,
+      "tokens_per_second_median_calls_ge15_tokens": 20.94,
+      "mean_output_tokens_per_call": 21.1,
+      "mean_released_answer_words": 21.6,
+      "invalid_citation_ids": 0,
+      "est_fp16_weight_memory_GB (params x 2 bytes, estimate)": 6.2,
+      "est_nf4_weight_memory_GB (params x 0.5 bytes, estimate, excl. overhead)": 1.55,
+      "AI_assisted": {
+        "answerable_questions": 8,
+        "released_correctness_sum": 4.5,
+        "released_correctness_mean": 0.5625,
+        "released_fully_correct": 3,
+        "raw_attempt1_correctness_sum": 5.0,
+        "raw_attempt1_correctness_mean": 0.625,
+        "released_claims": 7,
+        "claim_support_mean": 1.0,
+        "claims_fully_supported": 7,
+        "answers_with_material_error": 1,
+        "unanswerable_refused": "2/2"
+      },
+      "params_billion_public_approx": 3.1
+    },
+    "Qwen__Qwen3-4B-Instruct-2507": {
+      "pipeline_status_counts": {
+        "answered": 7,
+        "support_check_failed": 2,
+        "insufficient_evidence": 1
+      },
+      "attempt_status_counts": {
+        "support_check_failed": 3,
+        "accepted": 7,
+        "model_abstained": 4
+      },
+      "generation_calls": 14,
+      "retry_calls (attempt 2)": 2,
+      "format_problems_in_raw_attempts": {
+        "citation_or_id_in_text": 0,
+        "multiple_sentences": 0,
+        "over_60_words": 0,
+        "abstention_not_exact_token": 0,
+        "hit_token_cap": 0
+      },
+      "mean_generation_seconds_per_question_with_generation": 2.752,
+      "total_generation_seconds": 24.767,
+      "first_call_generation_seconds (warm-up, excluded from tok/s)": 2.589,
+      "tokens_per_second_aggregate_excl_first_call": 15.65,
+      "tokens_per_second_median_calls_ge15_tokens": 16.93,
+      "mean_output_tokens_per_call": 28,
+      "mean_released_answer_words": 24.4,
+      "invalid_citation_ids": 0,
+      "est_fp16_weight_memory_GB (params x 2 bytes, estimate)": 8.0,
+      "est_nf4_weight_memory_GB (params x 0.5 bytes, estimate, excl. overhead)": 2.0,
+      "AI_assisted": {
+        "answerable_questions": 8,
+        "released_correctness_sum": 5.5,
+        "released_correctness_mean": 0.6875,
+        "released_fully_correct": 4,
+        "raw_attempt1_correctness_sum": 5.0,
+        "raw_attempt1_correctness_mean": 0.625,
+        "released_claims": 7,
+        "claim_support_mean": 0.7143,
+        "claims_fully_supported": 4,
+        "answers_with_material_error": 1,
+        "unanswerable_refused": "2/2"
+      },
+      "params_billion_public_approx": 4.0
+    }
+  }
+}
