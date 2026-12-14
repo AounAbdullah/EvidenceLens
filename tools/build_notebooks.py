@@ -113,7 +113,7 @@ prompt, greedy decoding and the NLI support checker are identical; only the gene
 
 **Files needed in `MyDrive/EvidenceLens/`:** `EvidenceLens_colab_bundle.zip` and the trained run folder `runs/qlora_v2_r16/adapter_best/`.
 '''),
-*COMMON_SETUP,
+*[(t, c.replace("_train.", "_eval.")) for t, c in COMMON_SETUP],
 ("code", r'''
 # 5. Retrieval/verifier versions used by the frozen baseline
 !pip -q install "sentence-transformers==6.3.0" "faiss-cpu==1.10.0"
