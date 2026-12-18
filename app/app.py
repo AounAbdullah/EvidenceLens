@@ -36,11 +36,17 @@ QUESTIONS = R.load_questions(ROOT)
 NONE_RUN = '(none)'
 
 INTRO = (
-    '<div class="el-intro"><h1>EvidenceLens</h1>'
-    '<p>A grounded research assistant over 30 Document AI papers. Hybrid retrieval (BM25 + BGE dense, fused '
-    'with reciprocal rank fusion) finds passages; Qwen2.5-3B-Instruct writes one short answer from evidence '
-    'spans; an NLI support checker attaches citations, and the answer is withheld when the evidence is '
-    'insufficient or the check fails.</p></div>')
+    '<div class="el-hero"><div class="el-hero-top"><div class="el-logo">EL</div><div>'
+    '<h1>EvidenceLens</h1><p class="el-tag-line">Cited answers from 30 Document&#8209;AI papers, '
+    'checked sentence by sentence, or withheld when the evidence is not there.</p></div></div>'
+    '<div class="el-flow">'
+    '<span class="el-step"><b>1</b> Hybrid retrieval<small>BM25 + BGE dense, RRF</small></span><i>&rarr;</i>'
+    '<span class="el-step"><b>2</b> Evidence gate<small>cosine &ge; 0.55</small></span><i>&rarr;</i>'
+    '<span class="el-step"><b>3</b> Qwen2.5&#8209;3B<small>base or QLoRA adapter</small></span><i>&rarr;</i>'
+    '<span class="el-step"><b>4</b> NLI claim check<small>entailment &ge; 0.80</small></span><i>&rarr;</i>'
+    '<span class="el-step"><b>5</b> Cited answer<small>or safe refusal</small></span></div>'
+    '<div class="el-stats"><span><b>30</b> papers</span><span><b>1,072</b> indexed passages</span>'
+    '<span><b>40</b> reviewed benchmark questions</span><span><b>r = 16</b> QLoRA adapter</span></div></div>')
 
 FOOTER = (
     '<div class="el-footer">Automatic support checks are not proof of correctness: a sentence can be entailed by '
@@ -49,9 +55,34 @@ FOOTER = (
     'the RAG pipeline is a documented reconstruction (docs/RAG_V4_RECONSTRUCTION.md).</div>')
 
 EXTRA_CSS = """
-.el-intro h1{font-size:1.6em;margin:0 0 4px;font-weight:650}
-.el-intro p{margin:0;color:#4a5562;max-width:900px}
-.gradio-container{max-width:1500px !important}
+.gradio-container{max-width:1480px !important;background:#f4f6fb !important}
+body{background:#f4f6fb}
+.el-hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 30px 22px;margin:4px 0 6px;color:#fff;
+  background:radial-gradient(1200px 300px at 85% -20%,rgba(236,72,153,.35),transparent 60%),
+             radial-gradient(900px 300px at 0% 120%,rgba(56,189,248,.35),transparent 60%),
+             linear-gradient(120deg,#0f172a 0%,#312e81 55%,#4c1d95 100%);
+  box-shadow:0 18px 40px -20px rgba(49,46,129,.6)}
+.el-hero-top{display:flex;gap:16px;align-items:center}
+.el-logo{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.15em;
+  letter-spacing:.02em;background:linear-gradient(135deg,#818cf8,#c084fc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.el-hero h1{margin:0;font-size:2em;font-weight:800;letter-spacing:-.025em;color:#fff}
+.el-tag-line{margin:2px 0 0;color:#c7d2fe;font-size:1.02em}
+.el-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:18px}
+.el-flow i{font-style:normal;color:#a5b4fc;font-weight:700}
+.el-step{display:inline-flex;flex-direction:column;padding:7px 12px 7px 34px;position:relative;border-radius:12px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);font-weight:650;font-size:.9em;backdrop-filter:blur(4px)}
+.el-step b{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-size:.72em;background:#fff;color:#312e81}
+.el-step small{font-weight:500;color:#c7d2fe;font-size:.82em}
+.el-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.el-stats span{font-size:.84em;color:#e0e7ff;background:rgba(15,23,42,.35);border-radius:999px;padding:4px 12px}
+.el-stats b{color:#fff}
+.tab-nav button, button[role="tab"]{font-weight:650 !important;font-size:1em !important}
+button[role="tab"][aria-selected="true"]{color:#4f46e5 !important;border-color:#4f46e5 !important}
+button.primary, .primary{background:linear-gradient(90deg,#4f46e5,#7c3aed) !important;border:none !important;color:#fff !important;
+  box-shadow:0 6px 16px -8px rgba(79,70,229,.8) !important}
+.block, .form{border-radius:14px !important}
+.el-footer{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px}
 """
 
 FORCE_LIGHT_JS = """
@@ -423,7 +454,7 @@ def main(argv=None):
     demo = build_ui(args)
     demo.queue(default_concurrency_limit=1)
     demo.launch(share=args.share, server_name=args.host, server_port=args.port,
-                theme=gr.themes.Base(primary_hue='slate', neutral_hue='slate',
+                theme=gr.themes.Soft(primary_hue='indigo', secondary_hue='violet', neutral_hue='slate',
                                      font=['system-ui', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif']),
                 css=R.CSS + EXTRA_CSS, js=FORCE_LIGHT_JS)
 
