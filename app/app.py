@@ -74,6 +74,7 @@ def discover_runs(extra=()) -> dict:
     candidates = [ROOT / 'frozen' / 'baseline_3b']
     candidates += sorted((ROOT / 'frozen' / 'model_selection').glob('*'))
     candidates += sorted((ROOT / 'rag_runs').glob('*'))
+    candidates += sorted((ROOT / 'results' / 'rag_runs').glob('*'))
     for e in extra:
         e = Path(e)
         candidates += [e] if _has_results(e) else sorted(e.glob('*'))
@@ -313,7 +314,7 @@ def build_ui(args) -> gr.Blocks:
     runs = discover_runs(args.runs or [])
     labels = list(runs)
     adapter_runs = [lab for lab in labels if 'adapter' in lab.lower() and 'test' in lab.lower()]
-    base_runs = [lab for lab in labels if lab.startswith('rag_runs/test_base')]
+    base_runs = [lab for lab in labels if 'rag_runs/test_base' in lab]
     default_a = (base_runs or [lab for lab in labels if lab.startswith('frozen/baseline_3b')] or labels or [None])[0]
     default_b = adapter_runs[0] if adapter_runs else NONE_RUN
     q_choices = question_choices(runs, default_a, default_b)
