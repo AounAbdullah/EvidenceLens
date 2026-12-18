@@ -6,8 +6,8 @@ import hashlib, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDE_DIRS = {"data/pdfs", "data/processed", ".git", "__pycache__", ".pytest_cache", "runs", "_scratch"}
-EXCLUDE_SUFFIX = {".pyc"}
+EXCLUDE_DIRS = {"data/pdfs", "data/processed", ".git", "__pycache__", ".pytest_cache", "runs", "_scratch", "colab_results"}
+EXCLUDE_SUFFIX = {".pyc", ".pt", ".safetensors", ".bin"}
 
 def included(p: Path) -> bool:
     rel = p.relative_to(ROOT).as_posix()

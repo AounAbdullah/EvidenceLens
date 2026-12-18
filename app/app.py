@@ -245,6 +245,9 @@ class _AdapterDisabled:
             return self.gen.generate(messages, max_new_tokens)
 
 
+# Curated for the demo video: normal questions (Q16, Q01, Q15), a two-paper comparison (Q34), an unanswerable
+# question naming a fictional benchmark (Q39) and two out-of-scope requests (Q38, Q40).
+DEMO_EXAMPLES = ['Q16', 'Q01', 'Q15', 'Q34', 'Q39', 'Q38', 'Q40']
 SYSTEM_BASE, SYSTEM_FT, SYSTEM_BOTH = 'Base model', 'Fine-tuned (QLoRA adapter)', 'Both side by side'
 NO_GPU = 'Live generation needs a GPU; use saved-results mode.'
 
@@ -380,9 +383,10 @@ def build_ui(args) -> gr.Blocks:
                                               label='System',
                                               info=None if args.adapter else
                                               'Start the app with --adapter PATH to enable the fine-tuned model.')
-                    examples = [q['question'] for q in QUESTIONS.values() if q['split'] == 'dev'][:6]
+                    examples = [QUESTIONS[q]['question'] for q in DEMO_EXAMPLES if q in QUESTIONS]
                     if examples:
-                        gr.Examples([[e] for e in examples], inputs=[question], label='Example questions (dev split)')
+                        gr.Examples([[e] for e in examples], inputs=[question],
+                                    label='Demo questions: normal, comparison, fictional-benchmark edge case, out-of-scope')
                     go = gr.Button('Ask', variant='primary')
                     progress = gr.Markdown('')
                     l_question = gr.HTML('')
