@@ -2,7 +2,7 @@
 
 This is chat-format data for QLoRA fine-tuning of Qwen2.5-3B-Instruct. The model learns to answer a question about one Document AI paper from the passages it is given. It writes either **one grounded sentence of at most 60 words**, or exactly **`INSUFFICIENT_EVIDENCE`** when the passages do not contain the answer.
 
-> **Review status:** the dataset was built and reviewed by an AI (Claude). **No row is human-verified.** The validation decisions in `human_review/` are AI proposals. Human verification is pending until the student reviews `human_review/validation_review_v2.html` and exports a decisions file.
+> **Review status:** the dataset was built and audited by an AI (Claude). Two people reviewed all 65 validation rows on 2026-12-20: 65 approved, 0 edited, 0 rejected (not blind to the AI proposals; see `human_review/human_review_merged.json`). The 585 training rows are AI-reviewed only. The `human_verified: false` flags in the data files are kept as they were at training time, so the file hashes still match the training run.
 
 ## Files
 | File | Content |
@@ -44,7 +44,7 @@ python tools/data/check_dataset.py datasets/v2                    # exits 1 on a
 
 ## Known limitations
 See `docs/DATASET_AUDIT.md`. In short:
-- **AI-authored and AI-reviewed only.** Nothing has been checked by a human.
+- **AI-authored; training rows AI-reviewed only.** Humans checked the validation split, not the 585 training rows.
 - **Small validation set.** It has 65 rows from 3 papers.
 - **Random filler passages can be noisy.** Same-paper passages are full PDF-extracted sentences and can include fragments of captions or tables.
 - **Leakage screening is not exhaustive.** It checks for topic overlap with the evaluation set using a similarity threshold, not by proof.

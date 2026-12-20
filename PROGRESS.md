@@ -37,7 +37,7 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
 | Frozen test benchmark | DONE (30 test + 10 dev, student-reviewed) |
 | Three-model selection analysis | DONE (`docs/MODEL_SELECTION.md`, AI-assisted judgments) |
 | Phase 1 from-scratch Transformers (3 variants) | MISSING: groupmates |
-| PEFT dataset | v2 DONE (650 rows, AI-audited, `docs/DATASET_AUDIT.md`); HUMAN validation review PENDING (user) |
+| PEFT dataset | v2 DONE (650 rows, AI-audited, `docs/DATASET_AUDIT.md`); HUMAN validation review DONE 2026-12-20 (two reviewers, 65/65 approved, not blind) |
 | QLoRA training | DONE 2026-12-14 on Colab T4: `results/qlora_v2_r16/RESULTS.md`. Best = step 37 (end of epoch 1, val loss 0.391); val false refusals 13/43 -> 0/43, token-F1 0.403 -> 0.695. Adapter (120 MB, not in Git) at `colab_results/extracted/qlora_v2_r16/adapter_best/`, sha256 e2c77769… |
 | Matched base vs adapter RAG eval | Runner + notebook + comparison/blind-judging tools ready. GPU run PENDING |
 | Metrics definitions | DONE (`docs/METRICS.md`) |

@@ -1,0 +1,599 @@
+{
+  "kind": "evidencelens_v2_validation_human_review",
+  "reviewer": "Aoun Abdullah",
+  "exported_at": "2026-12-20T10:27:04.587Z",
+  "dataset_files_sha256": {
+    "train.jsonl": "3f8e10f03082c555d065356b53f6a0b732e4df0d6e6fbae3545753a706276aa7",
+    "validation.jsonl": "aa75e83990eafc0f545ebe5a89113f22c6e831f31c9f5bcd302eed5fdf6fe101",
+    "provenance.jsonl": "933ae5e963812823f59f8f32143933cc89eb9d53a1d354414ace9a0de9b4f6f6"
+  },
+  "complete": false,
+  "statement": "Decisions below were made by the named human reviewer. Rows with prefilled_from_ai=true were pre-filled from the AI proposal.",
+  "decisions": [
+    {
+      "id": "N031-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T09:49:35.346Z"
+    },
+    {
+      "id": "N031-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T09:56:10.220Z"
+    },
+    {
+      "id": "N031-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T09:56:30.469Z"
+    },
+    {
+      "id": "N032-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T09:58:21.282Z"
+    },
+    {
+      "id": "N032-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:00:13.696Z"
+    },
+    {
+      "id": "N032-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:00:47.713Z"
+    },
+    {
+      "id": "N033-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:01:12.834Z"
+    },
+    {
+      "id": "N033-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:03:22.304Z"
+    },
+    {
+      "id": "N033-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:06:32.833Z"
+    },
+    {
+      "id": "S037-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:06:50.554Z"
+    },
+    {
+      "id": "S037-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:06:59.682Z"
+    },
+    {
+      "id": "S038-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:07:21.683Z"
+    },
+    {
+      "id": "S038-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:07:28.828Z"
+    },
+    {
+      "id": "S039-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:07:44.948Z"
+    },
+    {
+      "id": "S039-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:11:13.838Z"
+    },
+    {
+      "id": "S039-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:11:23.663Z"
+    },
+    {
+      "id": "S040-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:12:38.194Z"
+    },
+    {
+      "id": "S040-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:12:43.242Z"
+    },
+    {
+      "id": "S041-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:12:59.691Z"
+    },
+    {
+      "id": "S041-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:13:08.100Z"
+    },
+    {
+      "id": "S042-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:13:23.988Z"
+    },
+    {
+      "id": "S042-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:15:02.393Z"
+    },
+    {
+      "id": "S043-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:15:11.769Z"
+    },
+    {
+      "id": "S043-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:15:15.017Z"
+    },
+    {
+      "id": "S044-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:16:16.428Z"
+    },
+    {
+      "id": "S044-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:16:19.996Z"
+    },
+    {
+      "id": "S098-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:16:28.813Z"
+    },
+    {
+      "id": "S098-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:16:36.541Z"
+    },
+    {
+      "id": "S099-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:25:22.870Z"
+    },
+    {
+      "id": "S099-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:25:32.422Z"
+    },
+    {
+      "id": "S100-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:26:32.001Z"
+    },
+    {
+      "id": "S100-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:26:45.226Z"
+    },
+    {
+      "id": "S101-direct",
+      "ai_decision": "approve",
+      "human_decision": "approve",
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": "2026-12-20T10:26:55.994Z"
+    },
+    {
+      "id": "S101-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S101-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S102-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S102-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S103-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S103-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S104-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S104-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S105-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S105-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S105-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S162-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S162-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S163-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S163-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S163-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S164-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S164-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S165-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S165-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S166-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S166-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S167-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S167-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S167-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S168-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S168-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S169-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S169-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S169-with_distractors",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S170-direct",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    },
+    {
+      "id": "S170-missing_evidence",
+      "ai_decision": "approve",
+      "human_decision": null,
+      "edited_target": null,
+      "notes": "",
+      "prefilled_from_ai": false,
+      "decided_at": null
+    }
+  ]
+}

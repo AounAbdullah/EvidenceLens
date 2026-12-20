@@ -2,6 +2,8 @@
 
 **Disclosure.** Claude, an AI, did this audit as an independent reviewer. It wrote the scripts, read the rows and made the decisions. No human has verified any row yet: every row keeps `human_verified: false`. For the validation split, the AI decisions are proposals, and human verification is pending until the student exports a decisions file from `datasets/v2/human_review/validation_review_v2.html`.
 
+**Update, 2026-12-20 (after this audit).** Two people reviewed all 65 validation rows on 2026-12-20: 65 approved, 0 edited, 0 rejected (not blind to the AI proposals; see `datasets/v2/human_review/human_review_merged.json`). The 585 training rows are AI-reviewed only.
+
 ## Method
 1. **Automatic audit of v1** (`tools/data/audit_v1.py`). It checks:
    - that passage offsets and hashes match the current corpus

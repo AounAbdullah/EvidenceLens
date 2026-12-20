@@ -265,10 +265,13 @@ The validation split consists of three whole held-out papers.
 
 \paragraph*{Leakage checks}
 Exact, shingle, lexical and embedding checks against the 40 benchmark questions found no overlap.
-The maximum semantic cosine is 0.85, and those pairs were manually confirmed to be topic neighbours, not the same fact.
+The maximum semantic cosine is 0.85, and those pairs were judged in the AI-assisted audit to be topic neighbours, not the same fact.
 
 \paragraph*{Validation verification}
-\PH{Validation-split manual verification: report the number of rows reviewed by a human, and how many were approved, edited or rejected (from \code{validation\_human\_review\_v2.json}). Until then: the validation split has AI-proposed decisions only.}
+Two human reviewers checked all 65 validation rows (43 answerable, 22 refusals) against their passages, splitting the rows between them.
+All 65 were approved, with no edits or rejections.
+The review was not blind: each card also showed an AI proposal (``approve'' for every row), and one reviewer discussed four cards with an AI assistant.
+Only one row was seen by both reviewers, so no agreement statistic is reported.
 
 \subsection{Training configuration}
 Table~\ref{tab:hp} lists the configuration.
@@ -464,7 +467,7 @@ The retry prompt was reconstructed.
 
 \paragraph*{Training data}
 The instruction data is LLM-assisted and synthetic.
-\PH{State human verification status of the validation split.}
+Humans verified the validation split, in a non-blind review; the 585 training rows were audited by AI only.
 
 \paragraph*{AI assistance}
 AI tools (Claude) assisted with code, dataset auditing, analysis scripts, LLM-as-a-judge scoring and drafting of this report.
