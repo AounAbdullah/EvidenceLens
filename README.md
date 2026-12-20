@@ -31,6 +31,13 @@ question ─► BM25 ranking ─┐
 | Demo | `app/` | Gradio UI: answers, clickable citations, evidence spans, base vs fine-tuned |
 | From-scratch Transformers | `phase1_transformers/` | Group members' component (see that folder) |
 
+## View the demo (no GPU needed)
+```bash
+pip install gradio==6.33.0
+python app/app.py          # then open http://127.0.0.1:7860
+```
+This shows the saved outputs of the evaluated runs. To ask live questions, use `app/Demo_Colab.ipynb` on a Colab T4. It needs the trained adapter (120 MB), which is not in this repository.
+
 ## Reproduce
 **Local CPU** (retrieval, replay of the pipeline, data checks, analyses). Python 3.10+:
 ```bash
