@@ -77,6 +77,7 @@ body{background:#f4f6fb}
 .el-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .el-stats span{font-size:.84em;color:#e0e7ff;background:rgba(15,23,42,.35);border-radius:999px;padding:4px 12px}
 .el-stats b{color:#fff}
+.gradio-container .el-hero .el-step,.gradio-container .el-hero .el-logo,.gradio-container .el-hero h1{color:#fff!important}
 .tab-nav button, button[role="tab"]{font-weight:650 !important;font-size:1em !important}
 button[role="tab"][aria-selected="true"]{color:#4f46e5 !important;border-color:#4f46e5 !important}
 button.primary, .primary{background:linear-gradient(90deg,#4f46e5,#7c3aed) !important;border:none !important;color:#fff !important;
