@@ -44,7 +44,7 @@ Last updated: 2026-12-14 (session 1). Deadline ≈ 2026-12-16 evening (44–48 h
 | Bonus: hybrid (+4) | DONE with honest ablation |
 | Bonus: UI (+3) | DONE: `app/app.py` saved-results mode verified locally (HTTP + render tests); live GPU mode untested |
 | Bonus: verifier on human labels (+3) | Package ready (`analysis/verifier_eval/human_labeling.html`); human labels PENDING |
-| Report, videos, viva notes | NOT STARTED (requirements unverified) |
+| Report, videos, viva notes | Report drafted (placeholders remain); talking points and viva questions in `docs/VIDEO_GUIDE.md`; videos NOT RECORDED |
 
 ## GPU runbook (user, Colab T4)
 1. Upload `C:\Evidence lens\EvidenceLens_colab_bundle.zip` to `MyDrive/EvidenceLens/` (latest sha256 prefix in the last `make_colab_bundle.py` output).

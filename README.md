@@ -50,7 +50,7 @@ Results are filled in only from saved outputs; see `docs/` and `analysis/`.
 - **Retrieval** (test, 27 answerable): hybrid Recall@6 0.432, MRR@6 0.318. Hybrid beats dense-only on MRR@6 (+0.15, 95% CI [0.03, 0.28]) but is not better than BM25-only ([ablation](docs/RETRIEVAL_ABLATION.md)).
 - **Model selection** (10 dev questions, AI-assisted judgments): [MODEL_SELECTION.md](docs/MODEL_SELECTION.md).
 - **Frozen base model** (test, AI-assisted assessment): strict correctness 9/27, strict citation-set precision 22/33, 3/3 unanswerable withheld.
-- **Fine-tuned vs base**: pending the GPU run.
+- **Fine-tuned vs base** (test, one run each, blind AI judge): strict correctness 7/27 vs 10/27 (difference not statistically significant), citation precision 22/25 vs 20/30, unanswerable withheld 2/3 vs 3/3 ([full results](results/rag_test/RESULTS.md)).
 
 ## Honesty notes
 - The instruction data and several analyses were AI-assisted. Human verification is recorded only where a person actually exported decisions.
