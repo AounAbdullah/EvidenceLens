@@ -22,7 +22,7 @@
 
 \title{EvidenceLens: Claim-Verified Retrieval-Augmented Question Answering over Document-AI Papers, with a QLoRA Ablation}
 
-\author{\IEEEauthorblockN{\PH{Author names and registration numbers}}
+\author{\IEEEauthorblockN{Muhammad Aoun Abdullah (2023381) and Ahmed Abdullah (2023299)}
 \IEEEauthorblockA{DS462 Generative AI with LLMs, GIK Institute of Engineering Sciences and Technology}}
 
 \maketitle
@@ -268,10 +268,10 @@ Exact, shingle, lexical and embedding checks against the 40 benchmark questions 
 The maximum semantic cosine is 0.85, and those pairs were judged in the AI-assisted audit to be topic neighbours, not the same fact.
 
 \paragraph*{Validation verification}
-Two human reviewers checked all 65 validation rows (43 answerable, 22 refusals) against their passages, splitting the rows between them.
+The two authors checked all 65 validation rows (43 answerable, 22 refusals) against their passages, splitting the rows between them.
 All 65 were approved, with no edits or rejections.
-The review was not blind: each card also showed an AI proposal (``approve'' for every row), and one reviewer discussed four cards with an AI assistant.
-Only one row was seen by both reviewers, so no agreement statistic is reported.
+The review was not blind: each card also showed an AI proposal (``approve'' for every row), and one author discussed four cards with an AI assistant.
+Only one row was seen by both authors, so no agreement statistic is reported.
 
 \subsection{Training configuration}
 Table~\ref{tab:hp} lists the configuration.
@@ -329,7 +329,7 @@ These rows come from the same generator as the training data, so they are in-dis
 \subsection{Benchmark and protocol}
 \paragraph*{Benchmark}
 The benchmark has 40 questions: 10 dev and 30 test (24 single-paper, 3 comparison, 3 unanswerable).
-Each question has a reference answer and gold chunk IDs, reviewed by the student.
+The questions, reference answers and gold chunk IDs were drafted with an AI assistant, then reviewed and approved by one of the authors.
 
 \paragraph*{Protocol}
 \begin{itemize}
@@ -341,7 +341,7 @@ Each question has a reference answer and gold chunk IDs, reviewed by the student
 \paragraph*{Judging}
 Correctness (1 / 0.5 / 0) and claim support were judged against the reference answer with an LLM-as-a-judge.
 A separate model instance saw each pair of answers in random order, without system labels.
-\PH{If the human blind review is completed: add human--AI agreement (Cohen's $\kappa$) here.}
+No human graded these answers, so human--AI agreement is not reported.
 
 \subsection{Retrieval}
 Table~\ref{tab:ret} compares the retrievers on the 27 answerable test questions.
@@ -470,9 +470,10 @@ The instruction data is LLM-assisted and synthetic.
 Humans verified the validation split, in a non-blind review; the 585 training rows were audited by AI only.
 
 \paragraph*{AI assistance}
-AI tools (Claude) assisted with code, dataset auditing, analysis scripts, LLM-as-a-judge scoring and drafting of this report.
+AI assistants, mainly Claude, were used extensively.
+They wrote most of the code in all three phases and the demo, generated and audited the instruction data, drafted the benchmark questions, wrote the analysis scripts, acted as the LLM judge, and drafted this report.
+The authors selected the base model using the AI-assisted comparison, reviewed the benchmark and the validation split, ran the GPU training and evaluation on Colab, and reviewed the results.
 All reported numbers come from executed runs whose raw outputs are in the repository.
-\PH{Adjust this statement to describe exactly how your group used AI assistance.}
 
 % ---------------------------------------------------------------------------------------------
 \section{Conclusion}
